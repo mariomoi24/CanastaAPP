@@ -6,10 +6,12 @@ package com.example.canastaapp.home.presentation
  * Dispone las acciones en una columna centrada, con tarjetas más grandes y mayor separación
  * para mejorar la accesibilidad y legibilidad en dispositivos móviles.
  *
+ * @author Diego Rubi
  * @created 2025-10-27
  * @modified 2025-10-27
  */
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,12 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Settings
 
 /**
  * Composable que renderiza la pantalla Home con acciones en tarjetas grandes (una columna).
@@ -43,22 +39,16 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     actions: HomeActions = HomeActions()
 ) {
-    val items = listOf(
-        HomeActionItem("Autenticarse", Icons.Filled.Person, Color(0xFF00A2E8), actions.onAuthenticate),
-        HomeActionItem("Crear quedan", Icons.Filled.Add, Color(0xFF5FE400), actions.onCreateQuedan),
-        HomeActionItem("Quedan creados", Icons.AutoMirrored.Filled.List, Color(0xFF5FE400), actions.onQuedansCreated),
-        HomeActionItem("Catálogos", Icons.Filled.Book, Color(0xFF5FE400), actions.onCatalogs),
-        HomeActionItem("Configuración", Icons.Filled.Settings, Color(0xFFF2E800), actions.onSettings)
-    )
+    val items = defaultHomeItems(actions)
 
     Column(
         modifier = modifier
             .fillMaxSize()
+            .background(Color.White)
             .padding(vertical = 24.dp, horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp, alignment = Alignment.Top),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Mostrar cada tarjeta en una sola columna, tarjetas más anchas
         items.forEach { item ->
             HomeActionCard(
                 label = item.label,
