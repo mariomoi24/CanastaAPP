@@ -1,5 +1,17 @@
 package com.example.canastaapp.core.domain.navigation
 
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.canastaapp.home.presentation.HomeScreen
+
 /**
  * Archivo que define el NavHost principal de la aplicación.
  *
@@ -8,17 +20,6 @@ package com.example.canastaapp.core.domain.navigation
  * @created 2025-10-27
  * @modified 2025-10-27
  */
-
-import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.navigation.compose.NavHost  /* 📚 Navigation host for Compose */
-import androidx.navigation.compose.composable  /* 📚 Route definition for navigation */
-import androidx.navigation.compose.rememberNavController  /* 📚 State holder for navigation */
 
 /**
  * Composable que configura el NavHost de navegación de la aplicación.
@@ -41,8 +42,7 @@ fun NavHost(
                 .consumeWindowInsets(innerPadding)
         ) {
             composable(AppRoutes.HOME) { backStackEntry ->
-                Text(
-                    text = "Home",
+                HomeScreen(
                     modifier = Modifier.padding(innerPadding)
                 )
             }

@@ -1,5 +1,12 @@
 package com.example.canastaapp
 
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import com.example.canastaapp.core.domain.navigation.NavHost
+import com.example.canastaapp.core.presentation.ui.theme.CanastaAppTheme
+
 /**
  * Archivo que define la actividad principal de la aplicación CanastaApp.
  *
@@ -8,13 +15,6 @@ package com.example.canastaapp
  * @created 2025-10-27
  * @modified 2025-10-27
  */
-
-import android.os.Bundle  /* 📚 Contenedor de datos para el estado de la actividad */
-import androidx.activity.ComponentActivity  /* 📚 Clase base para actividades con Compose */
-import androidx.activity.compose.setContent  /* 📚 Establece el contenido composable */
-import androidx.activity.enableEdgeToEdge  /* 📚 Habilita la visualización borde a borde */
-import com.example.canastaapp.core.domain.navigation.NavHost
-import com.example.canastaapp.core.presentation.ui.theme.CanastaAppTheme
 
 /**
  * Actividad principal de la aplicación CanastaApp.
