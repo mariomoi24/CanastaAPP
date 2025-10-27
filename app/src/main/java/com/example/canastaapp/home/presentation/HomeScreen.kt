@@ -1,16 +1,5 @@
 package com.example.canastaapp.home.presentation
 
-/**
- * Pantalla principal (Home) que muestra acciones principales como tarjetas en una sola columna.
- *
- * Dispone las acciones en una columna centrada, con tarjetas más grandes y mayor separación
- * para mejorar la accesibilidad y legibilidad en dispositivos móviles.
- *
- * @author Diego Rubi
- * @created 2025-10-27
- * @modified 2025-10-27
- */
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,6 +11,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+/**
+ * Pantalla principal (Home) que muestra acciones principales como tarjetas en una sola columna.
+ *
+ * Dispone las acciones en una columna centrada, con tarjetas más grandes y mayor separación
+ * para mejorar la accesibilidad y legibilidad en dispositivos móviles.
+ *
+ * @created 2025-10-27
+ * @modified 2025-10-27
+ */
 
 /**
  * Composable que renderiza la pantalla Home con acciones en tarjetas grandes (una columna).
@@ -37,9 +35,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
-    actions: HomeActions = HomeActions()
+    items : List<HomeActionItem>
 ) {
-    val items = defaultHomeItems(actions)
 
     Column(
         modifier = modifier

@@ -7,6 +7,8 @@ import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.graphics.Color
+import androidx.navigation.NavController
+import com.example.canastaapp.core.domain.navigation.AppRoutes
 
 /**
  * Lista predeterminada de acciones para la pantalla Home.
@@ -59,5 +61,15 @@ fun defaultHomeItems(actions: HomeActions): List<HomeActionItem> {
             color = Color(0xFFF2E800),
             action = actions.onSettings
         )
+    )
+}
+
+fun homeActionsList(navController: NavController, finish: () -> Unit): HomeActions {
+    return HomeActions(
+        onAuthenticate = { navController.navigate(AppRoutes.AUTH) },
+        onCreateQuedan = { navController.navigate(AppRoutes.CREATE) },
+        onQuedansCreated = { navController.navigate(AppRoutes.LIST) },
+        onCatalogs = { navController.navigate(AppRoutes.CATALOG) },
+        onSettings = { navController.navigate(AppRoutes.SETTINGS) },
     )
 }
