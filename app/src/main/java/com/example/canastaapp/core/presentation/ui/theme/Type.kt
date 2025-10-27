@@ -1,4 +1,4 @@
-package com.example.canastaapp.ui.theme
+package com.example.canastaapp.core.presentation.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
