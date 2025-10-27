@@ -10,10 +10,17 @@ import org.koin.core.context.startKoin
  * Esta clase arranca el contexto de Koin con el logger y el contexto Android.
  * Agregar los módulos de la aplicación en la sección indicada.
  *
- * @since 1.0.0
+ * @created 2025-10-27
+ * @modified 2025-10-27
  * @see org.koin.core.context.startKoin
  */
 class CanastaApp : Application() {
+    /**
+     * Inicializa la aplicación y configura el contenedor de dependencias.
+     *
+     * Método llamado automáticamente por el sistema Android al crear la aplicación.
+     * Configura Koin con el contexto Android y registra los módulos necesarios.
+     */
     override fun onCreate() {
         super.onCreate()
         startKoin {
