@@ -7,10 +7,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.canastaapp.auth.presentation.AuthViewModel
+
 /**
  * Pantalla principal (Home) que muestra acciones principales como tarjetas en una sola columna.
  *
@@ -24,19 +28,27 @@ import androidx.compose.ui.unit.dp
 /**
  * Composable que renderiza la pantalla Home con acciones en tarjetas grandes (una columna).
  *
+ * Ahora soporta elementos con estado dual: si `item.toggleStateProvider` está presente
+ * y devuelve `true`, se usará la versión alterna del item (altLabel/altIcon/altColor/altAction).
+ * Esto permite, por ejemplo, cambiar la tarjeta de "Autenticarse" a "Cerrar sesión" según
+ * el estado de autenticación del usuario.
+ *
  * @param modifier Modifier opcional para personalizar la disposición
- * @param actions Agrupación de callbacks para cada acción (ver `HomeActions`)
+ * @param items Lista de `HomeActionItem` (soporta dual-state)
+ * @param authViewModel ViewModel de autenticación para consultar estado si es necesario
  *
  * @example
  * ```kotlin
- * HomeScreen(actions = HomeActions(onAuthenticate = { /*navigate*/ }))
+ * HomeScreen(items = defaultHomeItems(homeActionsList(navController, {}), authViewModel = authViewModel))
  * ```
  */
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
-    items : List<HomeActionItem>
+    items : List<HomeActionItem>,
+    authViewModel: AuthViewModel,
 ) {
+    val state by authViewModel.state.collectAsState()
 
     Column(
         modifier = modifier
@@ -47,11 +59,16 @@ fun HomeScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         items.forEach { item ->
+            val useAlt = item.toggleStateProvider?.invoke() ?: false
+            val label = if (useAlt) item.altLabel ?: item.label else item.label
+            val icon = if (useAlt) item.altIcon ?: item.icon else item.icon
+            val color = if (useAlt) item.altColor ?: item.color else item.color
+            val action = if (useAlt) item.altAction ?: item.action else item.action
             HomeActionCard(
-                label = item.label,
-                icon = item.icon,
-                backgroundColor = item.color,
-                onClick = item.action,
+                label = label,
+                icon = icon,
+                backgroundColor = color,
+                onClick = action,
                 modifier = Modifier.fillMaxWidth(0.92f),
                 height = 84.dp
             )

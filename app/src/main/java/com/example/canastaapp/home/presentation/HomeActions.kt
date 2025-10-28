@@ -24,5 +24,6 @@ data class HomeActions(
     val onCreateQuedan: () -> Unit = {},
     val onQuedansCreated: () -> Unit = {},
     val onCatalogs: () -> Unit = {},
-    val onSettings: () -> Unit = {}
+    val onSettings: () -> Unit = {},
+    val onLogout: () -> Unit = {},
 )

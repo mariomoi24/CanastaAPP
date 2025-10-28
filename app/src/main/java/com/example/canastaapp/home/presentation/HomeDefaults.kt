@@ -29,13 +29,28 @@ import com.example.canastaapp.core.domain.navigation.AppRoutes
  * @created 2025-10-27
  * @modified 2025-10-27
  */
-fun defaultHomeItems(actions: HomeActions): List<HomeActionItem> {
+
+/**
+ * Versión de `defaultHomeItems` que recibe un proveedor de estado de autenticación.
+ *
+ * Esto permite que el elemento de "Autenticarse" tenga una representación alterna
+ * (por ejemplo: "Cerrar sesión") cuando `authStateProvider()` retorna true.
+ *
+ * @param actions Contenedor de callbacks
+ * @param authStateProvider Proveedor que retorna true si el usuario está autenticado
+ */
+fun defaultHomeItems(actions: HomeActions, authStateProvider: (() -> Boolean)?): List<HomeActionItem> {
     return listOf(
         HomeActionItem(
             label = "Autenticarse",
             icon = Icons.Filled.Person,
             color = Color(0xFF00A2E8),
-            action = actions.onAuthenticate
+            action = actions.onAuthenticate,
+            toggleStateProvider = authStateProvider,
+            altLabel = "Cerrar sesión",
+            altIcon = Icons.Filled.Person,
+            altColor = Color(0xFFD32F2F),
+            altAction = actions.onLogout
         ),
         HomeActionItem(
             label = "Crear quedan",
@@ -64,12 +79,17 @@ fun defaultHomeItems(actions: HomeActions): List<HomeActionItem> {
     )
 }
 
-fun homeActionsList(navController: NavController, finish: () -> Unit): HomeActions {
+fun homeActionsList(
+    navController: NavController,
+    onLogout: () -> Unit,
+    finish: () -> Unit,
+): HomeActions {
     return HomeActions(
         onAuthenticate = { navController.navigate(AppRoutes.AUTH) },
         onCreateQuedan = { navController.navigate(AppRoutes.CREATE) },
         onQuedansCreated = { navController.navigate(AppRoutes.LIST) },
         onCatalogs = { navController.navigate(AppRoutes.CATALOG) },
         onSettings = { navController.navigate(AppRoutes.SETTINGS) },
+        onLogout = onLogout
     )
 }

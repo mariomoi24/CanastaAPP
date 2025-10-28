@@ -1,5 +1,6 @@
 package com.example.canastaapp.core.domain.navigation
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,15 +10,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.canastaapp.auth.presentation.AuthScreen
+import com.example.canastaapp.auth.presentation.AuthViewModel
 import com.example.canastaapp.home.presentation.HomeScreen
 import com.example.canastaapp.home.presentation.defaultHomeItems
 import com.example.canastaapp.home.presentation.homeActionsList
+import org.koin.androidx.compose.koinViewModel
 
 /**
  * Archivo que define el NavHost principal de la aplicación.
@@ -38,9 +45,20 @@ import com.example.canastaapp.home.presentation.homeActionsList
 fun NavHost(
     finish: () -> Unit
 ) {
+    val context = LocalContext.current
+    val authViewModel = koinViewModel<AuthViewModel>()
+    val state by authViewModel.state.collectAsState()
+    val isAuthenticated = state.isAuthenticated
     val navController = rememberNavController()
-    val actions = homeActionsList(navController, finish)
-    val homeItems = defaultHomeItems(actions)
+    val actions = homeActionsList(
+        navController,
+        onLogout = {
+            Toast.makeText(context, "Cerrando sesión", Toast.LENGTH_SHORT).show()
+            authViewModel.signOut()
+        },
+        finish
+    )
+    val homeItems = defaultHomeItems(actions) { isAuthenticated }
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
@@ -56,19 +74,18 @@ fun NavHost(
             composable(AppRoutes.HOME) { backStackEntry ->
                 HomeScreen(
                     modifier = Modifier.padding(innerPadding),
-                    items = homeItems
+                    items = homeItems,
+                    authViewModel = authViewModel,
                 )
             }
             composable(AppRoutes.AUTH) { backStackEntry ->
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text(text = "Autenticarse")
-                }
+                AuthScreen(
+                    modifier = Modifier.padding(innerPadding),
+                    authViewModel = authViewModel,
+                    onAuthSuccess = {
+                        navController.navigate(AppRoutes.HOME)
+                    }
+                )
             }
             composable(AppRoutes.CREATE) { backStackEntry ->
                 Column(

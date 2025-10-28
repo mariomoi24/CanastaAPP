@@ -1,6 +1,7 @@
 package com.example.canastaapp
 
 import android.app.Application
+import com.example.canastaapp.KoinAppModule.viewModels
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 
@@ -25,7 +26,9 @@ class CanastaApp : Application() {
         super.onCreate()
         startKoin {
             androidContext(this@CanastaApp)
-            modules(listOf())
+            modules(
+                viewModels
+            )
         }
     }
 }
