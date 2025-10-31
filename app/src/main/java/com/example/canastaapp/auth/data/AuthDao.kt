@@ -5,6 +5,14 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 
+/**
+ * DAO para operaciones básicas de autenticación en la base de datos (AuthEntity)
+ *
+ * Provee operaciones CRUD mínimas: insertar, obtener por username y eliminar.
+ *
+ * @created 2025-10-27
+ * @modified 2025-10-31
+ */
 @Dao
 interface AuthDao {
 
@@ -16,6 +24,4 @@ interface AuthDao {
 
     @Query("DELETE FROM AuthEntity WHERE username = :username")
     suspend fun delete(username: String)
-
-
 }
