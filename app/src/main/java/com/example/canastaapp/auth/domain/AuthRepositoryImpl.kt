@@ -1,0 +1,27 @@
+package com.example.canastaapp.auth.domain
+
+import com.example.canastaapp.auth.data.AuthDao
+import com.example.canastaapp.auth.data.AuthEntity
+import com.example.canastaapp.core.domain.Result
+
+/**
+ * Implementación de AuthRepository que delega en AuthDao.
+ *
+ * Aplica manejo de errores y transforma resultados de Room a [com.example.canastaapp.core.domain.Result].
+ *
+ * @created 2025-10-27
+ * @modified 2025-10-31
+ */
+class AuthRepositoryImpl(
+    private val dao: AuthDao
+) : AuthRepository {
+
+    override suspend fun insertAuth(entity: AuthEntity): Result<Long> {
+        return try {
+            val id = dao.insert(entity)
+            Result.Success(id)
+        } catch (e: Exception) {
+            Result.Error(e)
+        }
+    }
+}

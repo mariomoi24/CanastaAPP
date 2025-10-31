@@ -12,8 +12,8 @@ import com.example.canastaapp.producer.data.ProducerDao
 import com.example.canastaapp.producer.data.ProducerEntity
 import com.example.canastaapp.product.data.ProductDao
 import com.example.canastaapp.product.data.ProductEntity
-import com.example.unit_of_measure.data.UnitOfMeasureDao
-import com.example.unit_of_measure.data.UnitOfMeasureEntity
+import com.example.canastaapp.unit_of_measure.data.UnitOfMeasureDao
+import com.example.canastaapp.unit_of_measure.data.UnitOfMeasureEntity
 
 /**
  * Base de datos Room que agrupa todas las entidades y DAOs de la aplicación.

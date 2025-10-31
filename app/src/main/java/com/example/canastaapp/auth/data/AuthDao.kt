@@ -17,7 +17,8 @@ import androidx.room.Query
 interface AuthDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(auth: AuthEntity)
+    suspend fun insert(auth: AuthEntity) : Long
+
 
     @Query("SELECT * FROM AuthEntity WHERE username = :username")
     suspend fun getAuth(username: String): AuthEntity?

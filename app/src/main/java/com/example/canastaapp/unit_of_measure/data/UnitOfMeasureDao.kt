@@ -1,4 +1,4 @@
-package com.example.unit_of_measure.data
+package com.example.canastaapp.unit_of_measure.data
 
 import androidx.room.Dao
 import androidx.room.Insert

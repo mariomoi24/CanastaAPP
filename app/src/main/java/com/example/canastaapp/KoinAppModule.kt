@@ -2,13 +2,15 @@ package com.example.canastaapp
 
 import androidx.room.Room
 import com.example.canastaapp.auth.data.AuthDao
+import com.example.canastaapp.auth.domain.AuthRepository
+import com.example.canastaapp.auth.domain.AuthRepositoryImpl
 import com.example.canastaapp.auth.presentation.AuthViewModel
 import com.example.canastaapp.community.data.CommunityDao
 import com.example.canastaapp.core.data.database.AppDatabase
 import com.example.canastaapp.delivery.data.DeliveryDao
 import com.example.canastaapp.producer.data.ProducerDao
 import com.example.canastaapp.product.data.ProductDao
-import com.example.unit_of_measure.data.UnitOfMeasureDao
+import com.example.canastaapp.unit_of_measure.data.UnitOfMeasureDao
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
@@ -34,13 +36,16 @@ object KoinAppModule {
             ).build()
         }
 
-        // Provee el AuthDao obtenido desde AppDatabase
+        // Provee los DAOs obtenidos desde AppDatabase
         single<AuthDao> { get<AppDatabase>().authDao() }
         single<CommunityDao> { get<AppDatabase>().communityDao() }
         single<DeliveryDao> { get<AppDatabase>().deliveryDao() }
         single<ProducerDao> { get<AppDatabase>().producerDao() }
         single<ProductDao> { get<AppDatabase>().productDao() }
         single<UnitOfMeasureDao> { get<AppDatabase>().unitOfMeasureDao() }
+
+        // Repositorios basados en DAOs
+        single<AuthRepository> { AuthRepositoryImpl(get()) }
     }
 
     // Módulo de ViewModels

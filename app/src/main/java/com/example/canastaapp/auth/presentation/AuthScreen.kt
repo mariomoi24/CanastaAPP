@@ -1,10 +1,8 @@
 package com.example.canastaapp.auth.presentation
 
-import android.widget.Button
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
@@ -15,12 +13,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.example.canastaapp.core.presentation.CustomOutlinedInput
+import com.example.canastaapp.core.domain.Result
 
 @Composable
 fun AuthScreen(
     modifier: Modifier = Modifier,
     authViewModel: AuthViewModel,
-    onAuthSuccess : () -> Unit,
+    onAuthSuccess: () -> Unit,
 ) {
     val state by authViewModel.state.collectAsState()
     Box(
@@ -51,11 +50,24 @@ fun AuthScreen(
             Button(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 onClick = {
-                    authViewModel.signIn()
-                    onAuthSuccess()
+                    // Crear entidad con los datos actuales y solicitar insert
+                    val entity = com.example.canastaapp.auth.data.AuthEntity(
+                        username = state.username,
+                        password = state.password
+                    )
+                    authViewModel.insertAuth(entity) { result ->
+                        when (result) {
+                            is Result.Success -> onAuthSuccess()
+                            is Result.Error -> {}
+                        }
+                    }
                 }
             ){
                 Text(text = "Ingresar")
+            }
+
+            state.error?.let { err ->
+                Text(text = err, color = Color.Red)
             }
         }
     }
