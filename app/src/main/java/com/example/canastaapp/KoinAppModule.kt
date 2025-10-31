@@ -1,18 +1,50 @@
 package com.example.canastaapp
 
+import androidx.room.Room
+import com.example.canastaapp.auth.data.AuthDao
 import com.example.canastaapp.auth.presentation.AuthViewModel
+import com.example.canastaapp.community.data.CommunityDao
 import com.example.canastaapp.core.data.database.AppDatabase
-import com.example.canastaapp.core.data.database.DatabaseModule
-import org.koin.core.module.dsl.singleOf
+import com.example.canastaapp.delivery.data.DeliveryDao
+import com.example.canastaapp.producer.data.ProducerDao
+import com.example.canastaapp.product.data.ProductDao
+import com.example.unit_of_measure.data.UnitOfMeasureDao
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
+/**
+ * Módulos Koin de la aplicación: provisión de base de datos y ViewModels
+ *
+ * Define los módulos necesarios para inyectar AppDatabase, DAOs y ViewModels
+ * utilizando Koin y el contexto de la aplicación.
+ *
+ * @created 2025-10-27
+ * @modified 2025-10-31
+ */
 object KoinAppModule {
-    val viewModels = module {
-        singleOf(::AuthViewModel)
-    }
-    val database = module {
-        singleOf(::DatabaseModule)
+    // Módulo de datos: AppDatabase y DAOs
+    val dataModule = module {
+        // Provee la instancia de Room AppDatabase como singleton
+        single {
+            Room.databaseBuilder(
+                androidContext(),
+                AppDatabase::class.java,
+                "CanastaApp"
+            ).build()
+        }
+
+        // Provee el AuthDao obtenido desde AppDatabase
+        single<AuthDao> { get<AppDatabase>().authDao() }
+        single<CommunityDao> { get<AppDatabase>().communityDao() }
+        single<DeliveryDao> { get<AppDatabase>().deliveryDao() }
+        single<ProducerDao> { get<AppDatabase>().producerDao() }
+        single<ProductDao> { get<AppDatabase>().productDao() }
+        single<UnitOfMeasureDao> { get<AppDatabase>().unitOfMeasureDao() }
     }
 
-
+    // Módulo de ViewModels
+    val viewModelModule = module {
+        viewModelOf(::AuthViewModel)
+    }
 }
