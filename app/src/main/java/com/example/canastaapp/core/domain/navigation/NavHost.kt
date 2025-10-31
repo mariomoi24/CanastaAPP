@@ -73,14 +73,16 @@ fun NavHost(
         ) {
             composable(AppRoutes.HOME) { backStackEntry ->
                 HomeScreen(
-                    modifier = Modifier.padding(innerPadding),
+                    modifier = Modifier
+                        .fillMaxSize(),
                     items = homeItems,
                     authViewModel = authViewModel,
                 )
             }
             composable(AppRoutes.AUTH) { backStackEntry ->
                 AuthScreen(
-                    modifier = Modifier.padding(innerPadding),
+                    modifier = Modifier
+                        .fillMaxSize(),
                     authViewModel = authViewModel,
                     onAuthSuccess = {
                         navController.navigate(AppRoutes.HOME)
@@ -90,8 +92,7 @@ fun NavHost(
             composable(AppRoutes.CREATE) { backStackEntry ->
                 Column(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
+                        .fillMaxSize(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
@@ -101,8 +102,7 @@ fun NavHost(
             composable(AppRoutes.LIST) { backStackEntry ->
                 Column(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
+                        .fillMaxSize(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
@@ -112,8 +112,7 @@ fun NavHost(
             composable(AppRoutes.CATALOG) { backStackEntry ->
                 Column(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
+                        .fillMaxSize(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
@@ -123,8 +122,7 @@ fun NavHost(
             composable(AppRoutes.SETTINGS) { backStackEntry ->
                 Column(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
+                        .fillMaxSize(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
