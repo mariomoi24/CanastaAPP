@@ -1,0 +1,30 @@
+package com.example.canastaapp.producer.data
+
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+/**
+ * Entidad Room para representar un productor (res.partner filtrado por is_productor=true)
+ *
+ * Incluye los campos mínimos: id, name y comunidad_id. La bandera `isProducer` permite
+ * identificar la entidad como productor según el filtro del backend.
+ *
+ * @created 2025-10-31
+ * @modified 2025-10-31
+ */
+@Entity(tableName = "producers")
+data class ProducerEntity(
+    @PrimaryKey
+    @ColumnInfo(name = "id")
+    val id: Long,
+
+    @ColumnInfo(name = "name")
+    val name: String,
+
+    @ColumnInfo(name = "comunidad_id")
+    val communityId: Long? = null,
+
+    @ColumnInfo(name = "is_productor")
+    val isProducer: Boolean = true
+)
