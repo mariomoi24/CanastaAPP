@@ -7,6 +7,7 @@ import com.example.canastaapp.auth.domain.AuthRepositoryImpl
 import com.example.canastaapp.auth.presentation.AuthViewModel
 import com.example.canastaapp.community.data.CommunityDao
 import com.example.canastaapp.core.data.database.AppDatabase
+import com.example.canastaapp.core.presentation.NavHostViewModel
 import com.example.canastaapp.delivery.data.DeliveryDao
 import com.example.canastaapp.producer.data.ProducerDao
 import com.example.canastaapp.product.data.ProductDao
@@ -50,6 +51,7 @@ object KoinAppModule {
 
     // Módulo de ViewModels
     val viewModelModule = module {
+        viewModelOf(::NavHostViewModel)
         viewModelOf(::AuthViewModel)
     }
 }

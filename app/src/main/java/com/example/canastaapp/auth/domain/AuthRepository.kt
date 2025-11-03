@@ -13,4 +13,6 @@ import com.example.canastaapp.core.domain.Result
  */
 interface AuthRepository {
     suspend fun insertAuth(entity: AuthEntity): Result<Long>
+    suspend fun isAuthenticated(): Result<Boolean>
+    suspend fun logout(): Result<Boolean>
 }

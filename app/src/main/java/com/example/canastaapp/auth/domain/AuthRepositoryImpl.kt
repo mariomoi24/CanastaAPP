@@ -18,8 +18,26 @@ class AuthRepositoryImpl(
 
     override suspend fun insertAuth(entity: AuthEntity): Result<Long> {
         return try {
-            val id = dao.insert(entity)
+            val id = dao.upsertSingle(entity)
             Result.Success(id)
+        } catch (e: Exception) {
+            Result.Error(e)
+        }
+    }
+
+    override suspend fun isAuthenticated(): Result<Boolean> {
+        return try {
+            val isAuthenticated = dao.getAuth() != null
+            Result.Success(isAuthenticated)
+        } catch (e: Exception) {
+            Result.Error(e)
+        }
+    }
+
+    override suspend fun logout(): Result<Boolean> {
+        return try {
+            dao.deleteAll()
+            Result.Success(true)
         } catch (e: Exception) {
             Result.Error(e)
         }

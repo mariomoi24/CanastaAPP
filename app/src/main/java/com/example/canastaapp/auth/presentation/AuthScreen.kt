@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import com.example.canastaapp.auth.data.AuthEntity
 import com.example.canastaapp.core.presentation.CustomOutlinedInput
 import com.example.canastaapp.core.domain.Result
 
@@ -51,9 +52,9 @@ fun AuthScreen(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 onClick = {
                     // Crear entidad con los datos actuales y solicitar insert
-                    val entity = com.example.canastaapp.auth.data.AuthEntity(
+                    val entity = AuthEntity(
                         username = state.username,
-                        password = state.password
+                        token = state.password
                     )
                     authViewModel.insertAuth(entity) { result ->
                         when (result) {

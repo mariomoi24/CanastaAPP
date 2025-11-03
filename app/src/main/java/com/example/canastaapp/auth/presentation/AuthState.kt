@@ -1,5 +1,8 @@
 package com.example.canastaapp.auth.presentation
 
+import androidx.compose.runtime.Immutable
+
+@Immutable
 data class AuthState(
     val username: String = "",
     val password: String = "",

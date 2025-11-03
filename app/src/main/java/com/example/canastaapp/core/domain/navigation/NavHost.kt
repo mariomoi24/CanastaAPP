@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +20,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.canastaapp.auth.presentation.AuthScreen
 import com.example.canastaapp.auth.presentation.AuthViewModel
+import com.example.canastaapp.core.presentation.NavHostViewModel
 import com.example.canastaapp.home.presentation.HomeScreen
 import com.example.canastaapp.home.presentation.defaultHomeItems
 import com.example.canastaapp.home.presentation.homeActionsList
@@ -43,13 +43,14 @@ import org.koin.androidx.compose.koinViewModel
  */
 @Composable
 fun NavHost(
+    navHostViewModel: NavHostViewModel = koinViewModel(),
     finish: () -> Unit
 ) {
+    val navState by navHostViewModel.state.collectAsState()
     val context = LocalContext.current
-    val authViewModel = koinViewModel<AuthViewModel>()
-    val state by authViewModel.state.collectAsState()
-    val isAuthenticated = state.isAuthenticated
+    val isAuthenticated = navState.isAuthenticated
     val navController = rememberNavController()
+    val authViewModel = koinViewModel<AuthViewModel>()
     val actions = homeActionsList(
         navController,
         onLogout = {

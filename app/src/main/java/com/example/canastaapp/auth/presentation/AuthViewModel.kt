@@ -2,6 +2,7 @@ package com.example.canastaapp.auth.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.canastaapp.auth.data.AuthEntity
 import com.example.canastaapp.auth.domain.AuthRepository
 import com.example.canastaapp.core.domain.Result
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,7 +33,10 @@ class AuthViewModel(
         _state.update { it.copy(password = password) }
     }
 
-    fun insertAuth(entity: com.example.canastaapp.auth.data.AuthEntity, callback: (Result<Long>) -> Unit) {
+    fun insertAuth(
+        entity: AuthEntity,
+        callback: (Result<Long>) -> Unit
+    ) {
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
             when (val result = repository.insertAuth(entity)) {
@@ -40,16 +44,13 @@ class AuthViewModel(
                     _state.update { it.copy(isLoading = false) }
                     callback(result)
                 }
+
                 is Result.Error -> {
                     _state.update { it.copy(isLoading = false, error = result.error.message) }
                     callback(result)
                 }
             }
         }
-    }
-
-    fun signIn() {
-        _state.update { it.copy(isAuthenticated = true) }
     }
 
     fun signOut() {
