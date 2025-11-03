@@ -54,7 +54,20 @@ class AuthViewModel(
     }
 
     fun signOut() {
-        _state.update { it.copy(isAuthenticated = false) }
+        viewModelScope.launch {
+            _state.update { it.copy(isLoading = true, error = null) }
+            _state.update {
+                when (val result = repository.logout()) {
+                    is Result.Success -> {
+                        it.copy(isLoading = false)
+                    }
+
+                    is Result.Error -> {
+                        it.copy(error = result.error.message)
+                    }
+                }
+            }
+        }
     }
 
 }

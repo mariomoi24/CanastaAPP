@@ -4,9 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.canastaapp.auth.domain.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
-import com.example.canastaapp.core.domain.Result
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.stateIn
 
 class NavHostViewModel(
     private val authRepository: AuthRepository
@@ -15,25 +17,14 @@ class NavHostViewModel(
     private val _state = MutableStateFlow(NavHostState())
     val state = _state.asStateFlow()
 
-    init {
-        verifyAuthState()
-    }
+    private val _isLoggedIn: StateFlow<Boolean> = authRepository.isAuthenticated()
+        .distinctUntilChanged()                      // evitar emisiones repetidas
+        .stateIn(                                    // convertir a StateFlow compartido
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = false
+        )
 
-    fun verifyAuthState(){
-        viewModelScope.launch {
-            when (val result = authRepository.isAuthenticated()){
-                is Result.Success -> {
-                    _state.value = _state.value.copy(
-                        isAuthenticated = result.data
-                    )
-                }
-                is Result.Error -> {
-                    _state.value = _state.value.copy(
-                        isAuthenticated = false
-                    )
-                }
-            }
-        }
-    }
+    val isLoggedIn: StateFlow<Boolean> = _isLoggedIn
 
 }

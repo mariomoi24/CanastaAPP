@@ -46,11 +46,10 @@ fun NavHost(
     navHostViewModel: NavHostViewModel = koinViewModel(),
     finish: () -> Unit
 ) {
-    val navState by navHostViewModel.state.collectAsState()
-    val context = LocalContext.current
-    val isAuthenticated = navState.isAuthenticated
-    val navController = rememberNavController()
     val authViewModel = koinViewModel<AuthViewModel>()
+    val isLoggedIn by navHostViewModel.isLoggedIn.collectAsState()
+    val context = LocalContext.current
+    val navController = rememberNavController()
     val actions = homeActionsList(
         navController,
         onLogout = {
@@ -59,7 +58,7 @@ fun NavHost(
         },
         finish
     )
-    val homeItems = defaultHomeItems(actions) { isAuthenticated }
+    val homeItems = defaultHomeItems(actions) { isLoggedIn }
     Scaffold(
         modifier = Modifier
             .fillMaxSize()

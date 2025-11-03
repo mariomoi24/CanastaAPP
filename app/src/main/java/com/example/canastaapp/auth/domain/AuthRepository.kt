@@ -2,6 +2,7 @@ package com.example.canastaapp.auth.domain
 
 import com.example.canastaapp.auth.data.AuthEntity
 import com.example.canastaapp.core.domain.Result
+import kotlinx.coroutines.flow.Flow
 
 /**
  * Contrato para operaciones de autenticación a nivel de datos.
@@ -13,6 +14,6 @@ import com.example.canastaapp.core.domain.Result
  */
 interface AuthRepository {
     suspend fun insertAuth(entity: AuthEntity): Result<Long>
-    suspend fun isAuthenticated(): Result<Boolean>
     suspend fun logout(): Result<Boolean>
+    fun isAuthenticated(): Flow<Boolean>
 }

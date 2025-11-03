@@ -1,8 +1,14 @@
 package com.example.canastaapp.auth.domain
 
+import androidx.lifecycle.viewModelScope
 import com.example.canastaapp.auth.data.AuthDao
 import com.example.canastaapp.auth.data.AuthEntity
 import com.example.canastaapp.core.domain.Result
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.stateIn
 
 /**
  * Implementación de AuthRepository que delega en AuthDao.
@@ -16,19 +22,12 @@ class AuthRepositoryImpl(
     private val dao: AuthDao
 ) : AuthRepository {
 
+    override fun isAuthenticated(): Flow<Boolean> = dao.isAuthenticatedFlow()
+
     override suspend fun insertAuth(entity: AuthEntity): Result<Long> {
         return try {
             val id = dao.upsertSingle(entity)
             Result.Success(id)
-        } catch (e: Exception) {
-            Result.Error(e)
-        }
-    }
-
-    override suspend fun isAuthenticated(): Result<Boolean> {
-        return try {
-            val isAuthenticated = dao.getAuth() != null
-            Result.Success(isAuthenticated)
         } catch (e: Exception) {
             Result.Error(e)
         }
