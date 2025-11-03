@@ -3,9 +3,11 @@ package com.example.canastaapp.core.domain.navigation
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,6 +49,8 @@ fun NavHost(
     finish: () -> Unit
 ) {
     val authViewModel = koinViewModel<AuthViewModel>()
+    val state by navHostViewModel.state.collectAsState()
+    val isLoading = state.isLoading
     val isLoggedIn by navHostViewModel.isLoggedIn.collectAsState()
     val context = LocalContext.current
     val navController = rememberNavController()
@@ -64,69 +68,84 @@ fun NavHost(
             .fillMaxSize()
             .background(Color.White)
     ) { innerPadding ->
-        NavHost(
-            navController = navController,
-            startDestination = AppRoutes.HOME,
-            modifier = Modifier
-                .fillMaxSize()
-                .consumeWindowInsets(innerPadding)
-        ) {
-            composable(AppRoutes.HOME) { backStackEntry ->
-                HomeScreen(
+        when (isLoading) {
+            true -> {
+                Box(
                     modifier = Modifier
-                        .fillMaxSize(),
-                    items = homeItems,
-                    authViewModel = authViewModel,
-                )
+                        .fillMaxSize()
+                        .consumeWindowInsets(innerPadding)
+                ){
+                    CircularProgressIndicator(
+                        modifier = Modifier.align(Alignment.Center)
+                    )
+                }
             }
-            composable(AppRoutes.AUTH) { backStackEntry ->
-                AuthScreen(
+            false -> {
+                NavHost(
+                    navController = navController,
+                    startDestination = AppRoutes.HOME,
                     modifier = Modifier
-                        .fillMaxSize(),
-                    authViewModel = authViewModel,
-                    onAuthSuccess = {
-                        navController.navigate(AppRoutes.HOME)
+                        .fillMaxSize()
+                        .consumeWindowInsets(innerPadding)
+                ) {
+                    composable(AppRoutes.HOME) { backStackEntry ->
+                        HomeScreen(
+                            modifier = Modifier
+                                .fillMaxSize(),
+                            items = homeItems,
+                            authViewModel = authViewModel,
+                        )
                     }
-                )
-            }
-            composable(AppRoutes.CREATE) { backStackEntry ->
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text(text = "Crear quedan")
-                }
-            }
-            composable(AppRoutes.LIST) { backStackEntry ->
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text(text = "Quedan creados")
-                }
-            }
-            composable(AppRoutes.CATALOG) { backStackEntry ->
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text(text = "Catálogos")
-                }
-            }
-            composable(AppRoutes.SETTINGS) { backStackEntry ->
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text(text = "Configuración")
+                    composable(AppRoutes.AUTH) { backStackEntry ->
+                        AuthScreen(
+                            modifier = Modifier
+                                .fillMaxSize(),
+                            authViewModel = authViewModel,
+                            onAuthSuccess = {
+                                navController.navigate(AppRoutes.HOME)
+                            }
+                        )
+                    }
+                    composable(AppRoutes.CREATE) { backStackEntry ->
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(text = "Crear quedan")
+                        }
+                    }
+                    composable(AppRoutes.LIST) { backStackEntry ->
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(text = "Quedan creados")
+                        }
+                    }
+                    composable(AppRoutes.CATALOG) { backStackEntry ->
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(text = "Catálogos")
+                        }
+                    }
+                    composable(AppRoutes.SETTINGS) { backStackEntry ->
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(text = "Configuración")
+                        }
+                    }
                 }
             }
         }
