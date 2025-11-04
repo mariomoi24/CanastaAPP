@@ -2,6 +2,7 @@ package com.example.canastaapp.core.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.canastaapp.auth.data.AuthEntity
 import com.example.canastaapp.auth.domain.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -48,10 +49,23 @@ class NavHostViewModel(
 
     val isLoggedIn: StateFlow<Boolean> = _isLoggedIn
 
+    private val _authData: StateFlow<AuthEntity?> = authRepository.getAuth()
+        .distinctUntilChanged()                      // evitar emisiones repetidas
+        .stateIn(                                    // convertir a StateFlow compartido
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = null
+        )
+
+    val authData: StateFlow<AuthEntity?> = _authData
+
     init {
         viewModelScope.launch {
             try {
                 authRepository.isAuthenticated()
+                    .distinctUntilChanged()
+                    .first()
+                authRepository.getAuth()
                     .distinctUntilChanged()
                     .first()
             } finally {

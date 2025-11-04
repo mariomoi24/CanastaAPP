@@ -16,4 +16,5 @@ interface AuthRepository {
     suspend fun insertAuth(entity: AuthEntity): ResultDatabase<Long>
     suspend fun logout(): ResultDatabase<Boolean>
     fun isAuthenticated(): Flow<Boolean>
+    fun getAuth(): Flow<AuthEntity?>
 }

@@ -52,6 +52,7 @@ fun NavHost(
     val state by navHostViewModel.state.collectAsState()
     val isLoading = state.isLoading
     val isLoggedIn by navHostViewModel.isLoggedIn.collectAsState()
+    val authData by navHostViewModel.authData.collectAsState()
     val context = LocalContext.current
     val navController = rememberNavController()
     val actions = homeActionsList(
@@ -94,6 +95,7 @@ fun NavHost(
                                 .fillMaxSize(),
                             items = homeItems,
                             authViewModel = authViewModel,
+                            authData = authData
                         )
                     }
                     composable(AppRoutes.AUTH) { backStackEntry ->

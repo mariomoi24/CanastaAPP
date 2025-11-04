@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.MaterialTheme
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -13,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.canastaapp.auth.data.AuthEntity
 import com.example.canastaapp.auth.presentation.AuthViewModel
 
 /**
@@ -47,6 +50,7 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     items : List<HomeActionItem>,
     authViewModel: AuthViewModel,
+    authData : AuthEntity?
 ) {
     val state by authViewModel.state.collectAsState()
 
@@ -58,6 +62,12 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(18.dp, alignment = Alignment.Top),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Text(
+            text = if (authData != null) "Bienvenido ${authData.username}" else "Bienvenido",
+            color = Color.Black,
+            style = MaterialTheme.typography.h5,
+            modifier = Modifier.padding(bottom = 8.dp)
+        )
         items.forEach { item ->
             val useAlt = item.toggleStateProvider?.invoke() ?: false
             val label = if (useAlt) item.altLabel ?: item.label else item.label

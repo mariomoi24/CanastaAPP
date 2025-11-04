@@ -18,6 +18,7 @@ class AuthRepositoryImpl(
 ) : AuthRepository {
 
     override fun isAuthenticated(): Flow<Boolean> = dao.isAuthenticatedFlow()
+    override fun getAuth(): Flow<AuthEntity?> = dao.getAuthFlow()
 
     override suspend fun insertAuth(entity: AuthEntity): ResultDatabase<Long> {
         return try {
