@@ -7,13 +7,17 @@ import com.example.canastaapp.auth.domain.AuthRepositoryImpl
 import com.example.canastaapp.auth.presentation.AuthViewModel
 import com.example.canastaapp.community.data.CommunityDao
 import com.example.canastaapp.core.data.database.AppDatabase
+import com.example.canastaapp.core.data.networking.HttpClientFactory
 import com.example.canastaapp.core.presentation.NavHostViewModel
 import com.example.canastaapp.delivery.data.DeliveryDao
 import com.example.canastaapp.producer.data.ProducerDao
 import com.example.canastaapp.product.data.ProductDao
 import com.example.canastaapp.unit_of_measure.data.UnitOfMeasureDao
+import io.ktor.client.engine.cio.CIO
 import org.koin.android.ext.koin.androidContext
+import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModelOf
+import org.koin.dsl.bind
 import org.koin.dsl.module
 
 /**
@@ -46,7 +50,11 @@ object KoinAppModule {
         single<UnitOfMeasureDao> { get<AppDatabase>().unitOfMeasureDao() }
 
         // Repositorios basados en DAOs
-        single<AuthRepository> { AuthRepositoryImpl(get()) }
+        singleOf(::AuthRepositoryImpl).bind<AuthRepository>()
+    }
+
+    val netWorking = module {
+        single { HttpClientFactory.create(CIO.create()) }
     }
 
     // Módulo de ViewModels

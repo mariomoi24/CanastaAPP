@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.example.canastaapp.auth.data.AuthEntity
 import com.example.canastaapp.core.presentation.CustomOutlinedInput
-import com.example.canastaapp.core.domain.Result
+import com.example.canastaapp.core.domain.ResultDatabase
 
 @Composable
 fun AuthScreen(
@@ -58,8 +58,8 @@ fun AuthScreen(
                     )
                     authViewModel.insertAuth(entity) { result ->
                         when (result) {
-                            is Result.Success -> onAuthSuccess()
-                            is Result.Error -> {}
+                            is ResultDatabase.Success -> onAuthSuccess()
+                            is ResultDatabase.Error -> {}
                         }
                     }
                 }

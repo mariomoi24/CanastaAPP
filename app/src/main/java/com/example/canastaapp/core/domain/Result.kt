@@ -1,22 +1,43 @@
 package com.example.canastaapp.core.domain
 
-/**
- * Tipo resultado estándar para operaciones que pueden fallar.
- *
- * Proporciona una representación segura y tipada de éxito y error
- * para evitar nulos y excepciones sin capturar.
- *
- * @author Diego Rubi
- * @created 2025-10-27
- * @modified 2025-10-31
- */
-sealed class Result<T> {
-    data class Success<T>(val data: T) : Result<T>()
-    data class Error<T>(val error: Exception) : Result<T>()
 
-    fun <R> map(transform: (T) -> R): Result<R> = when (this) {
-        is Success -> Success(transform(data))
-        is Error -> Error(error)
+typealias DomainError = Error
+
+sealed interface Result<out D, out E : Error> {
+    data class Success<out D>(val data: D) : Result<D, Nothing>
+    data class Error<out E : DomainError>(val error: E) : Result<Nothing, E>
+}
+
+inline fun <T, E : Error, R> Result<T, E>.map(map: (T) -> R): Result<R, E> {
+    return when (this) {
+        is Result.Error -> Result.Error(error)
+        is Result.Success -> Result.Success(map(data))
     }
 }
 
+fun <T, E : Error> Result<T, E>.asEmptyDataResult(): EmptyResult<E> {
+    return map { }
+}
+
+inline fun <T, E : Error> Result<T, E>.onSuccess(action: (T) -> Unit): Result<T, E> {
+    return when (this) {
+        is Result.Error -> this
+        is Result.Success -> {
+            action(data)
+            this
+        }
+    }
+}
+
+inline fun <T, E : Error> Result<T, E>.onError(action: (E) -> Unit): Result<T, E> {
+    return when (this) {
+        is Result.Error -> {
+            action(error)
+            this
+        }
+
+        is Result.Success -> this
+    }
+}
+
+typealias EmptyResult<E> = Result<Unit, E>

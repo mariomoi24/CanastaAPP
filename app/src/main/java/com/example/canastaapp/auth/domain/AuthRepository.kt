@@ -1,7 +1,7 @@
 package com.example.canastaapp.auth.domain
 
 import com.example.canastaapp.auth.data.AuthEntity
-import com.example.canastaapp.core.domain.Result
+import com.example.canastaapp.core.domain.ResultDatabase
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.Flow
  * @modified 2025-10-31
  */
 interface AuthRepository {
-    suspend fun insertAuth(entity: AuthEntity): Result<Long>
-    suspend fun logout(): Result<Boolean>
+    suspend fun insertAuth(entity: AuthEntity): ResultDatabase<Long>
+    suspend fun logout(): ResultDatabase<Boolean>
     fun isAuthenticated(): Flow<Boolean>
 }

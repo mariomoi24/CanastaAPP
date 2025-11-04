@@ -102,7 +102,11 @@ fun NavHost(
                                 .fillMaxSize(),
                             authViewModel = authViewModel,
                             onAuthSuccess = {
-                                navController.navigate(AppRoutes.HOME)
+                                navController.navigate(AppRoutes.HOME){
+                                    popUpTo(AppRoutes.AUTH) {
+                                        inclusive = true
+                                    }
+                                }
                             }
                         )
                     }

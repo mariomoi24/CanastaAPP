@@ -26,6 +26,7 @@ class CanastaApp : Application() {
         startKoin {
             androidContext(this@CanastaApp)
             modules(
+                KoinAppModule.netWorking,
                 KoinAppModule.dataModule,
                 KoinAppModule.viewModelModule
             )
