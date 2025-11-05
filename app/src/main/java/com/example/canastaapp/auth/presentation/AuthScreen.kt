@@ -1,6 +1,5 @@
 package com.example.canastaapp.auth.presentation
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,8 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.example.canastaapp.auth.data.AuthEntity
-import com.example.canastaapp.core.presentation.CustomOutlinedInput
 import com.example.canastaapp.core.domain.ResultDatabase
+import com.example.canastaapp.core.presentation.CustomOutlinedInput
 
 @Composable
 fun AuthScreen(
@@ -25,7 +24,6 @@ fun AuthScreen(
     val state by authViewModel.state.collectAsState()
     Box(
         modifier = modifier.fillMaxSize()
-            .background(Color.White)
     ) {
         Column(
             modifier = Modifier.align(Alignment.Center)
@@ -63,7 +61,7 @@ fun AuthScreen(
                         }
                     }
                 }
-            ){
+            ) {
                 Text(text = "Ingresar")
             }
 

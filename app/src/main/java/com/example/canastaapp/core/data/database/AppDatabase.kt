@@ -12,6 +12,8 @@ import com.example.canastaapp.producer.data.ProducerDao
 import com.example.canastaapp.producer.data.ProducerEntity
 import com.example.canastaapp.product.data.ProductDao
 import com.example.canastaapp.product.data.ProductEntity
+import com.example.canastaapp.quedan.data.QuedanDao
+import com.example.canastaapp.quedan.data.QuedanEntity
 import com.example.canastaapp.unit_of_measure.data.UnitOfMeasureDao
 import com.example.canastaapp.unit_of_measure.data.UnitOfMeasureEntity
 
@@ -30,7 +32,8 @@ import com.example.canastaapp.unit_of_measure.data.UnitOfMeasureEntity
         DeliveryEntity::class,
         ProducerEntity::class,
         ProductEntity::class,
-        UnitOfMeasureEntity::class
+        UnitOfMeasureEntity::class,
+        QuedanEntity::class,
     ],
     version = 1
 )
@@ -42,5 +45,5 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun producerDao(): ProducerDao
     abstract fun productDao(): ProductDao
     abstract fun unitOfMeasureDao(): UnitOfMeasureDao
-
+    abstract fun quedanDao(): QuedanDao
 }

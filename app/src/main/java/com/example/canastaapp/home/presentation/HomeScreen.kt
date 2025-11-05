@@ -57,7 +57,6 @@ fun HomeScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.White)
             .padding(vertical = 24.dp, horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp, alignment = Alignment.Top),
         horizontalAlignment = Alignment.CenterHorizontally

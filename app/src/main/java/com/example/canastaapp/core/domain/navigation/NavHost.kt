@@ -26,6 +26,9 @@ import com.example.canastaapp.core.presentation.NavHostViewModel
 import com.example.canastaapp.home.presentation.HomeScreen
 import com.example.canastaapp.home.presentation.defaultHomeItems
 import com.example.canastaapp.home.presentation.homeActionsList
+import com.example.canastaapp.quedan.presentation.QuedanViewModel
+import com.example.canastaapp.quedan.presentation.create.QuedanCreateScreen
+import com.example.canastaapp.quedan.presentation.list.ListQuedanScreen
 import org.koin.androidx.compose.koinViewModel
 
 /**
@@ -49,6 +52,7 @@ fun NavHost(
     finish: () -> Unit
 ) {
     val authViewModel = koinViewModel<AuthViewModel>()
+    val quedanViewModel = koinViewModel<QuedanViewModel>()
     val state by navHostViewModel.state.collectAsState()
     val isLoading = state.isLoading
     val isLoggedIn by navHostViewModel.isLoggedIn.collectAsState()
@@ -73,25 +77,29 @@ fun NavHost(
             true -> {
                 Box(
                     modifier = Modifier
+                        .background(Color.White)
                         .fillMaxSize()
                         .consumeWindowInsets(innerPadding)
-                ){
+                ) {
                     CircularProgressIndicator(
                         modifier = Modifier.align(Alignment.Center)
                     )
                 }
             }
+
             false -> {
                 NavHost(
                     navController = navController,
                     startDestination = AppRoutes.HOME,
                     modifier = Modifier
+                        .background(Color.White)
                         .fillMaxSize()
                         .consumeWindowInsets(innerPadding)
                 ) {
                     composable(AppRoutes.HOME) { backStackEntry ->
                         HomeScreen(
                             modifier = Modifier
+                                .background(Color.White)
                                 .fillMaxSize(),
                             items = homeItems,
                             authViewModel = authViewModel,
@@ -101,10 +109,11 @@ fun NavHost(
                     composable(AppRoutes.AUTH) { backStackEntry ->
                         AuthScreen(
                             modifier = Modifier
+                                .background(Color.White)
                                 .fillMaxSize(),
                             authViewModel = authViewModel,
                             onAuthSuccess = {
-                                navController.navigate(AppRoutes.HOME){
+                                navController.navigate(AppRoutes.HOME) {
                                     popUpTo(AppRoutes.AUTH) {
                                         inclusive = true
                                     }
@@ -113,24 +122,29 @@ fun NavHost(
                         )
                     }
                     composable(AppRoutes.CREATE) { backStackEntry ->
-                        Column(
+                        QuedanCreateScreen(
                             modifier = Modifier
+                                .background(Color.White)
                                 .fillMaxSize(),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            Text(text = "Crear quedan")
-                        }
+                            viewModel = quedanViewModel,
+                            onSaved = {
+                                navController.navigate(AppRoutes.LIST) {
+                                    popUpTo(AppRoutes.CREATE) {
+                                        inclusive = true
+                                    }
+                                }
+                            }
+                        )
                     }
                     composable(AppRoutes.LIST) { backStackEntry ->
-                        Column(
+                        ListQuedanScreen(
                             modifier = Modifier
                                 .fillMaxSize(),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            Text(text = "Quedan creados")
-                        }
+                            viewModel = quedanViewModel,
+                            onItemClick = {
+
+                            }
+                        )
                     }
                     composable(AppRoutes.CATALOG) { backStackEntry ->
                         Column(

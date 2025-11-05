@@ -12,6 +12,10 @@ import com.example.canastaapp.core.presentation.NavHostViewModel
 import com.example.canastaapp.delivery.data.DeliveryDao
 import com.example.canastaapp.producer.data.ProducerDao
 import com.example.canastaapp.product.data.ProductDao
+import com.example.canastaapp.quedan.data.QuedanDao
+import com.example.canastaapp.quedan.domain.QuedanRepository
+import com.example.canastaapp.quedan.domain.QuedanRepositoryImpl
+import com.example.canastaapp.quedan.presentation.QuedanViewModel
 import com.example.canastaapp.unit_of_measure.data.UnitOfMeasureDao
 import io.ktor.client.engine.cio.CIO
 import org.koin.android.ext.koin.androidContext
@@ -48,9 +52,11 @@ object KoinAppModule {
         single<ProducerDao> { get<AppDatabase>().producerDao() }
         single<ProductDao> { get<AppDatabase>().productDao() }
         single<UnitOfMeasureDao> { get<AppDatabase>().unitOfMeasureDao() }
+        single<QuedanDao> { get<AppDatabase>().quedanDao() }
 
         // Repositorios basados en DAOs
         singleOf(::AuthRepositoryImpl).bind<AuthRepository>()
+        singleOf(::QuedanRepositoryImpl).bind<QuedanRepository>()
     }
 
     val netWorking = module {
@@ -61,5 +67,6 @@ object KoinAppModule {
     val viewModelModule = module {
         viewModelOf(::NavHostViewModel)
         viewModelOf(::AuthViewModel)
+        viewModelOf(::QuedanViewModel)
     }
 }
