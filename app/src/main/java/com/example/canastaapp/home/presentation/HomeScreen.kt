@@ -3,8 +3,10 @@ package com.example.canastaapp.home.presentation
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
@@ -52,21 +54,29 @@ fun HomeScreen(
     authViewModel: AuthViewModel,
     authData : AuthEntity?
 ) {
-    val state by authViewModel.state.collectAsState()
-
     Column(
         modifier = modifier
             .fillMaxSize()
             .padding(vertical = 24.dp, horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(18.dp, alignment = Alignment.Top),
+        verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Spacer(Modifier.height(16.dp))
         Text(
             text = if (authData != null) "Bienvenido ${authData.username}" else "Bienvenido",
             color = Color.Black,
-            style = MaterialTheme.typography.h5,
-            modifier = Modifier.padding(bottom = 8.dp)
+            style = MaterialTheme.typography.h4,
+            modifier = Modifier
         )
+        if (authData == null) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "No estás autenticado",
+                color = Color.Red,
+                style = MaterialTheme.typography.body1,
+            )
+        }
+        Spacer(Modifier.height(8.dp))
         items.forEach { item ->
             val useAlt = item.toggleStateProvider?.invoke() ?: false
             val label = if (useAlt) item.altLabel ?: item.label else item.label
