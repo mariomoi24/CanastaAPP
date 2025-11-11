@@ -22,6 +22,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.canastaapp.auth.presentation.AuthScreen
 import com.example.canastaapp.auth.presentation.AuthViewModel
+import com.example.canastaapp.catalog.presentation.CatalogosScreen
+import com.example.canastaapp.catalog.presentation.CatalogosViewModel
 import com.example.canastaapp.core.presentation.NavHostViewModel
 import com.example.canastaapp.home.presentation.HomeScreen
 import com.example.canastaapp.home.presentation.defaultHomeItems
@@ -53,6 +55,7 @@ fun NavHost(
 ) {
     val authViewModel = koinViewModel<AuthViewModel>()
     val quedanViewModel = koinViewModel<QuedanViewModel>()
+    val catalogosViewModel = koinViewModel<CatalogosViewModel>()
     val state by navHostViewModel.state.collectAsState()
     val isLoading = state.isLoading
     val isLoggedIn by navHostViewModel.isLoggedIn.collectAsState()
@@ -147,14 +150,12 @@ fun NavHost(
                         )
                     }
                     composable(AppRoutes.CATALOG) { backStackEntry ->
-                        Column(
-                            modifier = Modifier
-                                .fillMaxSize(),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            Text(text = "Catálogos")
-                        }
+                        CatalogosScreen(
+                            catalogosViewModel,
+                            onBack = {
+
+                            }
+                        )
                     }
                     composable(AppRoutes.SETTINGS) { backStackEntry ->
                         Column(

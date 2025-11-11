@@ -5,6 +5,7 @@ import com.example.canastaapp.auth.data.AuthDao
 import com.example.canastaapp.auth.domain.AuthRepository
 import com.example.canastaapp.auth.domain.AuthRepositoryImpl
 import com.example.canastaapp.auth.presentation.AuthViewModel
+import com.example.canastaapp.catalog.presentation.CatalogosViewModel
 import com.example.canastaapp.community.data.CommunityDao
 import com.example.canastaapp.core.data.database.AppDatabase
 import com.example.canastaapp.core.data.networking.HttpClientFactory
@@ -68,5 +69,6 @@ object KoinAppModule {
         viewModelOf(::NavHostViewModel)
         viewModelOf(::AuthViewModel)
         viewModelOf(::QuedanViewModel)
+        viewModelOf(::CatalogosViewModel)
     }
 }
