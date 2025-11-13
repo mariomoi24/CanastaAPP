@@ -179,6 +179,7 @@ fun NavHost(
                                 .fillMaxSize(),
                             viewModel = catalogosViewModel,
                             isLoggedIn = isLoggedIn,
+                            navController = navController,
                             onBack = {
                                 navController.navigate(AppRoutes.HOME) {
                                     popUpTo(AppRoutes.CATALOG) {

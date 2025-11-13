@@ -24,24 +24,4 @@ class CatalogosViewModel : ViewModel() {
         // 🎯 Acción pendiente: implementar sincronización de catálogos
         Log.d("CatalogosViewModel", "TODO: actualizar catálogos")
     }
-
-    fun onProductosClick() {
-        Log.d("CatalogosViewModel", "TODO: navegar a Productos")
-    }
-
-    fun onProductoresClick() {
-        Log.d("CatalogosViewModel", "TODO: navegar a Productores")
-    }
-
-    fun onComunidadesClick() {
-        Log.d("CatalogosViewModel", "TODO: navegar a Comunidades")
-    }
-
-    fun onEntregasClick() {
-        Log.d("CatalogosViewModel", "TODO: navegar a Entregas")
-    }
-
-    fun onUnidadesClick() {
-        Log.d("CatalogosViewModel", "TODO: navegar a Unidades de medida")
-    }
 }

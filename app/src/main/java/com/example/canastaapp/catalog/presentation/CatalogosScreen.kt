@@ -11,13 +11,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -27,19 +27,32 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import com.example.canastaapp.core.domain.navigation.AppRoutes
 
 /**
  * Pantalla de catálogos con botones para navegar a secciones (Productos, Productores, etc.)
  *
- * Proporciona una UI centrada con botones estilizados que, por ahora, disparan acciones TODO
- * dentro del ViewModel. Está diseñada para ser usada con Hilt y Jetpack Compose.
+ * Proporciona una UI centrada con botones estilizados que disparan navegación
+ * hacia las pantallas de Productos, Productores, Comunidades, Entregas y Unidades.
+ * Está diseñada para ser usada con Hilt y Jetpack Compose.
+ *
+ * @param modifier Modificador para posicionar la pantalla
+ * @param viewModel ViewModel que gestiona la lógica de catálogos
+ * @param isLoggedIn Indicador de autenticación del usuario
+ * @param navController Controlador de navegación para acceder a otras pantallas
+ * @param onBack Callback para volver a la pantalla anterior
  *
  * @created 2025-10-27
  * @modified 2025-10-27
  *
  * @example
  * ```kotlin
- * CatalogosScreen(viewModel = hiltViewModel(), onBack = { navController.popBackStack() })
+ * CatalogosScreen(
+ *     viewModel = hiltViewModel(),
+ *     navController = navController,
+ *     onBack = { navController.popBackStack() }
+ * )
  * ```
  */
 @Composable
@@ -47,6 +60,7 @@ fun CatalogosScreen(
     modifier: Modifier,
     viewModel: CatalogosViewModel,
     isLoggedIn: Boolean,
+    navController: NavController,
     onBack: () -> Unit = {}
 ) {
     Column(
@@ -65,7 +79,7 @@ fun CatalogosScreen(
                 Text(
                     text = "No estás autenticado",
                     color = Color.Red,
-                    style = MaterialTheme.typography.body1,
+                    style = MaterialTheme.typography.bodyMedium,
                 )
             }
 
@@ -76,7 +90,7 @@ fun CatalogosScreen(
                     .align(Alignment.CenterEnd)
             ) {
                 Icon(
-                    imageVector = Icons.Default.ArrowBack,
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = "Back",
                     tint = Color.Black
                 )
@@ -98,44 +112,44 @@ fun CatalogosScreen(
             // Botón principal de actualización
             StyledButton(
                 text = "Actualizar catálogos",
-                background = Color(0xFFc68a1a), // ámbar similar
+                background = Color(0xFFc68a1a),
                 onClick = { viewModel.onUpdateCatalogs() },
                 modifier = buttonModifier
             )
 
-            // Otros botones verdes
+            // Otros botones verdes - Navegación a pantallas específicas
             StyledButton(
                 text = "Productos",
                 background = Color(0xFF2ECC40),
-                onClick = { viewModel.onProductosClick() },
+                onClick = { navController.navigate(AppRoutes.PRODUCT) },
                 modifier = buttonModifier
             )
 
             StyledButton(
                 text = "Productores",
                 background = Color(0xFF2ECC40),
-                onClick = { viewModel.onProductoresClick() },
+                onClick = { navController.navigate(AppRoutes.PRODUCTORS) },
                 modifier = buttonModifier
             )
 
             StyledButton(
                 text = "Comunidades",
                 background = Color(0xFF2ECC40),
-                onClick = { viewModel.onComunidadesClick() },
+                onClick = { navController.navigate(AppRoutes.COMUNITY) },
                 modifier = buttonModifier
             )
 
             StyledButton(
                 text = "Entregas",
                 background = Color(0xFF2ECC40),
-                onClick = { viewModel.onEntregasClick() },
+                onClick = { navController.navigate(AppRoutes.DELIVERY) },
                 modifier = buttonModifier
             )
 
             StyledButton(
                 text = "Unidades de medida",
                 background = Color(0xFF2ECC40),
-                onClick = { viewModel.onUnidadesClick() },
+                onClick = { navController.navigate(AppRoutes.UNIT_OF_MEASURE) },
                 modifier = buttonModifier
             )
         }
