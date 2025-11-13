@@ -15,12 +15,13 @@ import androidx.compose.ui.unit.dp
 /**
  * Componente Card reutilizable para mostrar entidades de forma consistente.
  *
- * Proporciona un contenedor visual con estilo uniforme (fondo gris, elevación, etc.)
- * que puede ser usado en diferentes pantallas para mostrar distintos tipos de datos.
- * El contenido interno se define a través del parámetro [content] (lambda composable).
+ * Proporciona un contenedor visual elegante con fondo crema suave que contrasta
+ * perfectamente con fondos blancos. Incluye bordes sutiles y elevación para
+ * crear profundidad visual.
  *
- * Sigue el patrón de composición de Jetpack Compose permitiendo máxima flexibilidad
- * en los datos mostrados mientras mantiene coherencia visual en toda la aplicación.
+ * El contenido interno se define a través del parámetro [content] (lambda composable),
+ * permitiendo máxima flexibilidad en los datos mostrados mientras mantiene coherencia
+ * visual en toda la aplicación.
  *
  * @created 2025-11-13
  * @modified 2025-11-13
@@ -46,11 +47,11 @@ fun EntityCard(
         modifier = modifier
             .fillMaxWidth()
             .clickable { onClick() },
-        colors = CardDefaults.cardColors(containerColor = Color.Gray),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFFAF8F3)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         shape = MaterialTheme.shapes.medium
     ) {
-        Column(modifier = Modifier.padding(12.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             content()
         }
     }
