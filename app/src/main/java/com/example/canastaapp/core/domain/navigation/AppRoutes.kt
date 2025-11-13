@@ -7,4 +7,10 @@ object AppRoutes {
     const val LIST = "List"
     const val CATALOG = "Catalog"
     const val SETTINGS = "Settings"
+
+    const val PRODUCT = "Product"
+    const val PRODUCTORS = "Productors"
+    const val COMUNITY = "Community"
+    const val DELIVERY = "Delivery"
+    const val UNIT_OF_MEASURE = "UnitOfMeasure"
 }

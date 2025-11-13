@@ -13,6 +13,7 @@ import com.example.canastaapp.core.presentation.NavHostViewModel
 import com.example.canastaapp.delivery.data.DeliveryDao
 import com.example.canastaapp.producer.data.ProducerDao
 import com.example.canastaapp.product.data.ProductDao
+import com.example.canastaapp.product.presentation.ProductViewModel
 import com.example.canastaapp.quedan.data.QuedanDao
 import com.example.canastaapp.quedan.domain.QuedanRepository
 import com.example.canastaapp.quedan.domain.QuedanRepositoryImpl
@@ -70,5 +71,6 @@ object KoinAppModule {
         viewModelOf(::AuthViewModel)
         viewModelOf(::QuedanViewModel)
         viewModelOf(::CatalogosViewModel)
+        viewModelOf(::ProductViewModel)
     }
 }

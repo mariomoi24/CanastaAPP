@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -28,9 +29,13 @@ import com.example.canastaapp.core.presentation.NavHostViewModel
 import com.example.canastaapp.home.presentation.HomeScreen
 import com.example.canastaapp.home.presentation.defaultHomeItems
 import com.example.canastaapp.home.presentation.homeActionsList
+import com.example.canastaapp.product.presentation.ProductScreen
+import com.example.canastaapp.product.presentation.ProductViewModel
 import com.example.canastaapp.quedan.presentation.QuedanViewModel
 import com.example.canastaapp.quedan.presentation.create.QuedanCreateScreen
 import com.example.canastaapp.quedan.presentation.list.ListQuedanScreen
+import com.example.canastaapp.unit_of_measure.presentation.UOFScreen
+import com.example.canastaapp.unit_of_measure.presentation.UnitOfMeasureViewModel
 import org.koin.androidx.compose.koinViewModel
 
 /**
@@ -71,6 +76,9 @@ fun NavHost(
         finish
     )
     val homeItems = defaultHomeItems(actions) { isLoggedIn }
+    // Catalogos
+    val productViewModel = koinViewModel<ProductViewModel>()
+    val unitOfMeasureViewModel = koinViewModel<UnitOfMeasureViewModel>()
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
@@ -96,13 +104,14 @@ fun NavHost(
                     startDestination = AppRoutes.HOME,
                     modifier = Modifier
                         .background(Color.White)
-                        .fillMaxSize()
                         .consumeWindowInsets(innerPadding)
+                        .fillMaxSize()
                 ) {
                     composable(AppRoutes.HOME) { backStackEntry ->
                         HomeScreen(
                             modifier = Modifier
                                 .background(Color.White)
+                                .padding(innerPadding)
                                 .fillMaxSize(),
                             items = homeItems,
                             authViewModel = authViewModel,
@@ -113,6 +122,7 @@ fun NavHost(
                         AuthScreen(
                             modifier = Modifier
                                 .background(Color.White)
+                                .padding(innerPadding)
                                 .fillMaxSize(),
                             authViewModel = authViewModel,
                             onAuthSuccess = {
@@ -128,6 +138,7 @@ fun NavHost(
                         QuedanCreateScreen(
                             modifier = Modifier
                                 .background(Color.White)
+                                .padding(innerPadding)
                                 .fillMaxSize(),
                             viewModel = quedanViewModel,
                             onSaved = {
@@ -142,6 +153,8 @@ fun NavHost(
                     composable(AppRoutes.LIST) { backStackEntry ->
                         ListQuedanScreen(
                             modifier = Modifier
+                                .background(Color.White)
+                                .padding(innerPadding)
                                 .fillMaxSize(),
                             viewModel = quedanViewModel,
                             onItemClick = {
@@ -151,21 +164,84 @@ fun NavHost(
                     }
                     composable(AppRoutes.CATALOG) { backStackEntry ->
                         CatalogosScreen(
-                            catalogosViewModel,
+                            modifier = Modifier
+                                .background(Color.White)
+                                .padding(innerPadding)
+                                .fillMaxSize(),
+                            viewModel = catalogosViewModel,
+                            isLoggedIn = isLoggedIn,
                             onBack = {
-
+                                navController.navigate(AppRoutes.HOME) {
+                                    popUpTo(AppRoutes.CATALOG) {
+                                        inclusive = true
+                                    }
+                                }
                             }
                         )
                     }
                     composable(AppRoutes.SETTINGS) { backStackEntry ->
                         Column(
                             modifier = Modifier
+                                .background(Color.White)
+                                .padding(innerPadding)
                                 .fillMaxSize(),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
                             Text(text = "Configuración")
                         }
+                    }
+
+                    composable(AppRoutes.PRODUCT) {
+                        ProductScreen(
+                            modifier = Modifier
+                                .background(Color.White)
+                                .padding(innerPadding)
+                                .fillMaxSize(),
+                            viewModel = productViewModel,
+                            onItemClick = {}
+                        )
+                    }
+
+                    composable(AppRoutes.PRODUCTORS) {
+                        ProductScreen(
+                            modifier = Modifier
+                                .background(Color.White)
+                                .padding(innerPadding)
+                                .fillMaxSize(),
+                            viewModel = productViewModel,
+                            onItemClick = {}
+                        )
+                    }
+                    composable(AppRoutes.COMUNITY) {
+                        ProductScreen(
+                            modifier = Modifier
+                                .background(Color.White)
+                                .padding(innerPadding)
+                                .fillMaxSize(),
+                            viewModel = productViewModel,
+                            onItemClick = {}
+                        )
+                    }
+                    composable(AppRoutes.DELIVERY) {
+                        ProductScreen(
+                            modifier = Modifier
+                                .background(Color.White)
+                                .padding(innerPadding)
+                                .fillMaxSize(),
+                            viewModel = productViewModel,
+                            onItemClick = {}
+                        )
+                    }
+                    composable(AppRoutes.UNIT_OF_MEASURE) {
+                        UOFScreen(
+                            modifier = Modifier
+                                .background(Color.White)
+                                .padding(innerPadding)
+                                .fillMaxSize(),
+                            viewModel = unitOfMeasureViewModel,
+                            onItemClick = {}
+                        )
                     }
                 }
             }

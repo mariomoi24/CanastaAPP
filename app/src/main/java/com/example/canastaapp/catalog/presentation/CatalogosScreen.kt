@@ -3,6 +3,7 @@ package com.example.canastaapp.catalog.presentation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -10,14 +11,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.MaterialTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -44,98 +44,100 @@ import androidx.compose.ui.unit.sp
  */
 @Composable
 fun CatalogosScreen(
+    modifier: Modifier,
     viewModel: CatalogosViewModel,
+    isLoggedIn: Boolean,
     onBack: () -> Unit = {}
 ) {
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(horizontal = 24.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.Top,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+        ) {
+            if (!isLoggedIn) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "No estás autenticado",
+                    color = Color.Red,
+                    style = MaterialTheme.typography.body1,
+                )
+            }
+
+            IconButton(
+                onClick = onBack,
+                modifier = Modifier
+                    .size(48.dp)
+                    .align(Alignment.CenterEnd)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.ArrowBack,
+                    contentDescription = "Back",
+                    tint = Color.Black
+                )
+            }
+        }
+
+        // Espacio superior
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 24.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.Top,
-            horizontalAlignment = Alignment.CenterHorizontally
+                .fillMaxWidth()
+                .padding(top = 32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
-            // Top row: status text + back button
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-            ) {
-                Text(
-                    text = "Sin autenticar",
-                    modifier = Modifier.align(Alignment.CenterStart),
-                    fontSize = 14.sp
-                )
+            val buttonModifier = Modifier
+                .width(260.dp)
+                .height(52.dp)
 
-                IconButton(
-                    onClick = onBack,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .align(Alignment.CenterEnd)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.ArrowBack,
-                        contentDescription = "Back",
-                        tint = Color.Black
-                    )
-                }
-            }
+            // Botón principal de actualización
+            StyledButton(
+                text = "Actualizar catálogos",
+                background = Color(0xFFc68a1a), // ámbar similar
+                onClick = { viewModel.onUpdateCatalogs() },
+                modifier = buttonModifier
+            )
 
-            // Espacio superior
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 32.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(24.dp)
-            ) {
-                val buttonModifier = Modifier
-                    .width(260.dp)
-                    .height(52.dp)
+            // Otros botones verdes
+            StyledButton(
+                text = "Productos",
+                background = Color(0xFF2ECC40),
+                onClick = { viewModel.onProductosClick() },
+                modifier = buttonModifier
+            )
 
-                // Botón principal de actualización
-                StyledButton(
-                    text = "Actualizar catálogos",
-                    background = Color(0xFFc68a1a), // ámbar similar
-                    onClick = { viewModel.onUpdateCatalogs() },
-                    modifier = buttonModifier
-                )
+            StyledButton(
+                text = "Productores",
+                background = Color(0xFF2ECC40),
+                onClick = { viewModel.onProductoresClick() },
+                modifier = buttonModifier
+            )
 
-                // Otros botones verdes
-                StyledButton(
-                    text = "Productos",
-                    background = Color(0xFF2ECC40),
-                    onClick = { viewModel.onProductosClick() },
-                    modifier = buttonModifier
-                )
+            StyledButton(
+                text = "Comunidades",
+                background = Color(0xFF2ECC40),
+                onClick = { viewModel.onComunidadesClick() },
+                modifier = buttonModifier
+            )
 
-                StyledButton(
-                    text = "Productores",
-                    background = Color(0xFF2ECC40),
-                    onClick = { viewModel.onProductoresClick() },
-                    modifier = buttonModifier
-                )
+            StyledButton(
+                text = "Entregas",
+                background = Color(0xFF2ECC40),
+                onClick = { viewModel.onEntregasClick() },
+                modifier = buttonModifier
+            )
 
-                StyledButton(
-                    text = "Comunidades",
-                    background = Color(0xFF2ECC40),
-                    onClick = { viewModel.onComunidadesClick() },
-                    modifier = buttonModifier
-                )
-
-                StyledButton(
-                    text = "Entregas",
-                    background = Color(0xFF2ECC40),
-                    onClick = { viewModel.onEntregasClick() },
-                    modifier = buttonModifier
-                )
-
-                StyledButton(
-                    text = "Unidades de medida",
-                    background = Color(0xFF2ECC40),
-                    onClick = { viewModel.onUnidadesClick() },
-                    modifier = buttonModifier
-                )
-            }
+            StyledButton(
+                text = "Unidades de medida",
+                background = Color(0xFF2ECC40),
+                onClick = { viewModel.onUnidadesClick() },
+                modifier = buttonModifier
+            )
         }
     }
 }

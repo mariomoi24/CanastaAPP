@@ -9,11 +9,11 @@ import androidx.room.PrimaryKey
  *
  * Campos: id (Long), name (String), standardPrice (Double), uomId (Long)
  *
+ * @author Diego Rubi
  * @created 2025-10-31
- * @modified 2025-10-31
+ * @modified 2025-11-13
  */
 @Entity(tableName = "product")
-
 data class ProductEntity(
     @PrimaryKey
     @ColumnInfo(name = "id")
@@ -21,9 +21,6 @@ data class ProductEntity(
 
     @ColumnInfo(name = "name")
     val name: String,
-
-    @ColumnInfo(name = "standard_price")
-    val standardPrice: Double,
 
     @ColumnInfo(name = "uom_id")
     val uomId: Long
