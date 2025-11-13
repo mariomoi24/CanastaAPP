@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.dp
  * Sigue el patrón de composición de Jetpack Compose permitiendo máxima flexibilidad
  * en los datos mostrados mientras mantiene coherencia visual en toda la aplicación.
  *
- * @author Diego Rubi
  * @created 2025-11-13
  * @modified 2025-11-13
  *

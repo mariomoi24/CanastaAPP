@@ -14,7 +14,6 @@ import kotlinx.coroutines.launch
  * Maneja la lógica de presentación y el estado de la pantalla de productores
  * de manera reactiva y resistente a cambios de configuración.
  *
- * @author Diego Rubi
  * @created 2025-11-13
  * @modified 2025-11-13
  *
@@ -49,7 +48,13 @@ class ProducerViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 /* 📡 Fetch producers from repository - placeholder for actual API/DB call */
-                val producers = emptyList<ProducerEntity>() /* Replace with actual data source */
+                val producers = listOf(
+                    ProducerEntity(id = 1L, name = "Juan Pérez", communityId = 1L, isProducer = true),
+                    ProducerEntity(id = 2L, name = "María García", communityId = 2L, isProducer = true),
+                    ProducerEntity(id = 3L, name = "Carlos López", communityId = 1L, isProducer = true),
+                    ProducerEntity(id = 4L, name = "Ana Martínez", communityId = 3L, isProducer = true),
+                    ProducerEntity(id = 5L, name = "Felipe Rodríguez", communityId = 2L, isProducer = true)
+                )
                 _listProducers.value = producers
             } catch (_: Exception) {
                 /* 🎯 Log error and keep empty list to prevent UI crash */

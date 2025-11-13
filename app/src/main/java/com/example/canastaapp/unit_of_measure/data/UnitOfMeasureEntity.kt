@@ -10,7 +10,6 @@ import androidx.room.PrimaryKey
  * Contiene los campos mínimos usados por el modelo REST `/rest/models/uom.uom`:
  * id y name. Diseñada para ser usada como referencia desde productos y otros modelos.
  *
- * @author Diego Rubi
  * @created 2025-10-31
  * @modified 2025-11-13
  *

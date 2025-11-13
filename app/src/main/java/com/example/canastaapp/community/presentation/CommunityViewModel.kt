@@ -14,7 +14,6 @@ import kotlinx.coroutines.launch
  * Maneja la lógica de presentación y el estado de la pantalla de comunidades
  * de manera reactiva y resistente a cambios de configuración.
  *
- * @author Diego Rubi
  * @created 2025-11-13
  * @modified 2025-11-13
  *
@@ -49,7 +48,13 @@ class CommunityViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 /* 📡 Fetch communities from repository - placeholder for actual API/DB call */
-                val communities = emptyList<CommunityEntity>() /* Replace with actual data source */
+                val communities = listOf(
+                    CommunityEntity(id = 1L, name = "Comunidad Central"),
+                    CommunityEntity(id = 2L, name = "Comunidad Norte"),
+                    CommunityEntity(id = 3L, name = "Comunidad Sur"),
+                    CommunityEntity(id = 4L, name = "Comunidad Este"),
+                    CommunityEntity(id = 5L, name = "Comunidad Oeste")
+                )
                 _listCommunities.value = communities
             } catch (_: Exception) {
                 /* 🎯 Log error and keep empty list to prevent UI crash */

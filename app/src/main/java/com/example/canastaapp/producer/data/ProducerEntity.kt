@@ -10,7 +10,6 @@ import androidx.room.PrimaryKey
  * Incluye los campos mínimos: id, name, communityId y isProducer. La bandera `isProducer` permite
  * identificar la entidad como productor según el filtro del backend.
  *
- * @author Diego Rubi
  * @created 2025-10-31
  * @modified 2025-11-13
  *

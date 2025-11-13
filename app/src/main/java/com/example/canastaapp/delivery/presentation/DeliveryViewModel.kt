@@ -14,7 +14,6 @@ import kotlinx.coroutines.launch
  * Maneja la lógica de presentación y el estado de la pantalla de entregas
  * de manera reactiva y resistente a cambios de configuración.
  *
- * @author Diego Rubi
  * @created 2025-11-13
  * @modified 2025-11-13
  *
@@ -49,7 +48,13 @@ class DeliveryViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 /* 📡 Fetch deliveries from repository - placeholder for actual API/DB call */
-                val deliveries = emptyList<DeliveryEntity>() /* Replace with actual data source */
+                val deliveries = listOf(
+                    DeliveryEntity(id = 1L, name = "Entrega Lunes"),
+                    DeliveryEntity(id = 2L, name = "Entrega Martes"),
+                    DeliveryEntity(id = 3L, name = "Entrega Miércoles"),
+                    DeliveryEntity(id = 4L, name = "Entrega Jueves"),
+                    DeliveryEntity(id = 5L, name = "Entrega Viernes")
+                )
                 _listDeliveries.value = deliveries
             } catch (_: Exception) {
                 /* 🎯 Log error and keep empty list to prevent UI crash */

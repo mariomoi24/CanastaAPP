@@ -14,7 +14,6 @@ import kotlinx.coroutines.launch
  * Maneja la lógica de presentación y el estado de la pantalla de productos
  * de manera reactiva y resistente a cambios de configuración.
  *
- * @author Diego Rubi
  * @created 2025-11-13
  * @modified 2025-11-13
  *
@@ -49,7 +48,13 @@ class ProductViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 /* 📡 Fetch products from repository - placeholder for actual API/DB call */
-                val products = emptyList<ProductEntity>() /* Replace with actual data source */
+                val products = listOf(
+                    ProductEntity(id = 1L, name = "Tomate", standardPrice = 2.50, uomId = 2L),
+                    ProductEntity(id = 2L, name = "Lechuga", standardPrice = 1.80, uomId = 1L),
+                    ProductEntity(id = 3L, name = "Zanahoria", standardPrice = 1.20, uomId = 2L),
+                    ProductEntity(id = 4L, name = "Papa", standardPrice = 0.80, uomId = 2L),
+                    ProductEntity(id = 5L, name = "Cebolla", standardPrice = 1.50, uomId = 2L)
+                )
                 _listProducts.value = products
             } catch (_: Exception) {
                 /* 🎯 Log error and keep empty list to prevent UI crash */

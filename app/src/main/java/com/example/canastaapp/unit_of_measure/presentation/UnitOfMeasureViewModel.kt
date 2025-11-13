@@ -14,7 +14,6 @@ import kotlinx.coroutines.launch
  * Maneja la lógica de presentación y el estado de la pantalla de unidades de medida
  * de manera reactiva y resistente a cambios de configuración.
  *
- * @author Diego Rubi
  * @created 2025-11-13
  * @modified 2025-11-13
  *
@@ -49,7 +48,13 @@ class UnitOfMeasureViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 /* 📡 Fetch unit of measures from repository - placeholder for actual API/DB call */
-                val uoms = emptyList<UnitOfMeasureEntity>() /* Replace with actual data source */
+                val uoms = listOf(
+                    UnitOfMeasureEntity(id = 1L, name = "Unidad"),
+                    UnitOfMeasureEntity(id = 2L, name = "Kilogramo (kg)"),
+                    UnitOfMeasureEntity(id = 3L, name = "Litro (L)"),
+                    UnitOfMeasureEntity(id = 4L, name = "Gramo (g)"),
+                    UnitOfMeasureEntity(id = 5L, name = "Docena")
+                )
                 _listUnitOfMeasures.value = uoms
             } catch (_: Exception) {
                 /* 🎯 Log error and keep empty list to prevent UI crash */
