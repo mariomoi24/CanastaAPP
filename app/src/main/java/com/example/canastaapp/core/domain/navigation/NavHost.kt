@@ -40,6 +40,7 @@ import com.example.canastaapp.product.presentation.ProductViewModel
 import com.example.canastaapp.quedan.presentation.QuedanViewModel
 import com.example.canastaapp.quedan.presentation.create.QuedanCreateScreen
 import com.example.canastaapp.quedan.presentation.list.ListQuedanScreen
+import com.example.canastaapp.settings.presentation.SettingScreen
 import com.example.canastaapp.unit_of_measure.presentation.UOFScreen
 import com.example.canastaapp.unit_of_measure.presentation.UnitOfMeasureViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -189,17 +190,34 @@ fun NavHost(
                             }
                         )
                     }
-                    composable(AppRoutes.SETTINGS) { backStackEntry ->
-                        Column(
+                    composable(AppRoutes.SETTINGS) {
+                        SettingScreen(
                             modifier = Modifier
                                 .background(Color.White)
                                 .padding(innerPadding)
                                 .fillMaxSize(),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            Text(text = "Configuración")
-                        }
+                            onBack = {
+                                navController.navigate(AppRoutes.HOME) {
+                                    popUpTo(AppRoutes.SETTINGS) {
+                                        inclusive = true
+                                    }
+                                }
+                            },
+                            onSaveSettings = { database, ip ->
+                                Toast.makeText(
+                                    context,
+                                    "Configuración guardada: DB=$database, IP=$ip",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            },
+                            onTestConnection = { ip ->
+                                Toast.makeText(
+                                    context,
+                                    "Probando conexión a $ip...",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        )
                     }
 
                     composable(AppRoutes.PRODUCT) {
