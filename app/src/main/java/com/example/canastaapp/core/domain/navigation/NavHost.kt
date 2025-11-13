@@ -25,10 +25,16 @@ import com.example.canastaapp.auth.presentation.AuthScreen
 import com.example.canastaapp.auth.presentation.AuthViewModel
 import com.example.canastaapp.catalog.presentation.CatalogosScreen
 import com.example.canastaapp.catalog.presentation.CatalogosViewModel
+import com.example.canastaapp.community.presentation.CommunityScreen
+import com.example.canastaapp.community.presentation.CommunityViewModel
 import com.example.canastaapp.core.presentation.NavHostViewModel
+import com.example.canastaapp.delivery.presentation.DeliveryScreen
+import com.example.canastaapp.delivery.presentation.DeliveryViewModel
 import com.example.canastaapp.home.presentation.HomeScreen
 import com.example.canastaapp.home.presentation.defaultHomeItems
 import com.example.canastaapp.home.presentation.homeActionsList
+import com.example.canastaapp.producer.presentation.ProducerScreen
+import com.example.canastaapp.producer.presentation.ProducerViewModel
 import com.example.canastaapp.product.presentation.ProductScreen
 import com.example.canastaapp.product.presentation.ProductViewModel
 import com.example.canastaapp.quedan.presentation.QuedanViewModel
@@ -79,6 +85,9 @@ fun NavHost(
     // Catalogos
     val productViewModel = koinViewModel<ProductViewModel>()
     val unitOfMeasureViewModel = koinViewModel<UnitOfMeasureViewModel>()
+    val producerViewModel = koinViewModel<ProducerViewModel>()
+    val communityViewModel = koinViewModel<CommunityViewModel>()
+    val deliveryViewModel = koinViewModel<DeliveryViewModel>()
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
@@ -204,32 +213,32 @@ fun NavHost(
                     }
 
                     composable(AppRoutes.PRODUCTORS) {
-                        ProductScreen(
+                        ProducerScreen(
                             modifier = Modifier
                                 .background(Color.White)
                                 .padding(innerPadding)
                                 .fillMaxSize(),
-                            viewModel = productViewModel,
+                            viewModel = producerViewModel,
                             onItemClick = {}
                         )
                     }
                     composable(AppRoutes.COMUNITY) {
-                        ProductScreen(
+                        CommunityScreen(
                             modifier = Modifier
                                 .background(Color.White)
                                 .padding(innerPadding)
                                 .fillMaxSize(),
-                            viewModel = productViewModel,
+                            viewModel = communityViewModel,
                             onItemClick = {}
                         )
                     }
                     composable(AppRoutes.DELIVERY) {
-                        ProductScreen(
+                        DeliveryScreen(
                             modifier = Modifier
                                 .background(Color.White)
                                 .padding(innerPadding)
                                 .fillMaxSize(),
-                            viewModel = productViewModel,
+                            viewModel = deliveryViewModel,
                             onItemClick = {}
                         )
                     }
