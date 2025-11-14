@@ -1,11 +1,11 @@
 package com.example.canastaapp.unit_of_measure.data
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
-import androidx.room.Delete
 
 /**
  * DAO para operaciones CRUD básicas sobre unidades de medida (UnitOfMeasureEntity)
