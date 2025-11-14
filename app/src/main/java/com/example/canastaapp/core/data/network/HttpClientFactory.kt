@@ -1,4 +1,4 @@
-package com.example.canastaapp.core.data.networking
+package com.example.canastaapp.core.data.network
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine

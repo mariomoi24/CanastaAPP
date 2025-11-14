@@ -1,4 +1,4 @@
-package com.example.canastaapp.core.data.networking
+package com.example.canastaapp.core.data.network
 
 import com.example.canastaapp.core.domain.NetworkError
 import com.example.canastaapp.core.domain.Result

@@ -1,0 +1,50 @@
+package com.example.canastaapp.core.data.network.api
+
+/**
+ * Constantes utilizadas en las llamadas a la API.
+ */
+object Endpoints {
+    // Base path
+    private const val BASE_PATH = "/rest"
+    private const val MODELS_PATH = "$BASE_PATH/models"
+
+    // Autenticación
+    const val AUTH = "$BASE_PATH/auth"
+
+    // Catalogos
+    const val PRODUCTS = "$MODELS_PATH/product.template"
+    const val PRODUCERS = "$MODELS_PATH/res.partner"
+    const val COMMUNITIES = "$MODELS_PATH/sv.comunidad"
+    const val DELIVERIES = "$MODELS_PATH/entrega"
+    const val UNITS_OF_MEASURE = "$MODELS_PATH/uom.uom"
+    const val QUEDAN = "$MODELS_PATH/quedan"
+    const val QUEDAN_LINE = "$MODELS_PATH/quedan.line"
+
+    //Párametros de campos
+    object Fields {
+        // Productos
+        const val PRODUCT_FIELDS = "id,name,uom_id"
+
+        // Productores
+        const val PRODUCER_FIELDS = "id,name,comunidad_id"
+
+        // Comunidades
+        const val COMMUNITY_FIELDS = "id,nombre"
+
+        // Entregas
+        const val DELIVERY_FIELDS = "id,nombre"
+
+        // Unidades de medida
+        const val UOM_FIELDS = "id,name,category_id"
+    }
+
+    // Headers
+    const val AUTH_HEADER = "Authorization"
+    const val BEARER = "Bearer"
+    const val CONTENT_TYPE_HEADER = "Content-Type"
+    const val JSON_CONTENT_TYPE = "application/json"
+
+    // Timeouts
+    const val CONNECT_TIMEOUT = 30_000L // 30 segundos
+    const val SOCKET_TIMEOUT = 30_000L // 30 segundos
+}
