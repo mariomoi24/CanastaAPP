@@ -1,4 +1,4 @@
-package com.example.canastaapp.core.data.network.dto
+package com.example.canastaapp.delivery.data
 
 import kotlinx.serialization.Serializable
 

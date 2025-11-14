@@ -9,7 +9,7 @@ import com.example.canastaapp.catalog.presentation.CatalogosViewModel
 import com.example.canastaapp.community.data.CommunityDao
 import com.example.canastaapp.community.presentation.CommunityViewModel
 import com.example.canastaapp.core.data.database.AppDatabase
-import com.example.canastaapp.core.data.networking.HttpClientFactory
+import com.example.canastaapp.core.data.network.HttpClientFactory
 import com.example.canastaapp.core.presentation.NavHostViewModel
 import com.example.canastaapp.delivery.data.DeliveryDao
 import com.example.canastaapp.delivery.presentation.DeliveryViewModel
