@@ -1,4 +1,4 @@
-package com.example.canastaapp.producer.data
+package com.example.canastaapp.producer.data.database
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity

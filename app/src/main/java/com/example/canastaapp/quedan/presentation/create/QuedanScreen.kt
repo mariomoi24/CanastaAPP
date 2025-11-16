@@ -16,7 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.example.canastaapp.quedan.data.QuedanEntity
+import com.example.canastaapp.quedan.data.database.QuedanEntity
 import com.example.canastaapp.quedan.presentation.QuedanViewModel
 import java.text.SimpleDateFormat
 import java.util.Date

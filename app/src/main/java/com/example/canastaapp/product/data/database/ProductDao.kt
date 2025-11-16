@@ -1,4 +1,4 @@
-package com.example.canastaapp.product.data
+package com.example.canastaapp.product.data.database
 
 import androidx.room.Dao
 import androidx.room.Delete

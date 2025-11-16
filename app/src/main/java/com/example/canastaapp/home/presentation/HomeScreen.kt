@@ -14,7 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.example.canastaapp.auth.data.AuthEntity
+import com.example.canastaapp.auth.data.database.AuthEntity
 import com.example.canastaapp.auth.presentation.AuthViewModel
 
 /**

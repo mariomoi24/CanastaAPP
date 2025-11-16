@@ -1,27 +1,29 @@
 package com.example.canastaapp
 
 import androidx.room.Room
-import com.example.canastaapp.auth.data.AuthDao
+import com.example.canastaapp.auth.data.database.AuthDao
+import com.example.canastaapp.auth.domain.AuthDataSource
 import com.example.canastaapp.auth.domain.AuthRepository
 import com.example.canastaapp.auth.domain.AuthRepositoryImpl
+import com.example.canastaapp.auth.domain.RemoteAuthDataSource
 import com.example.canastaapp.auth.presentation.AuthViewModel
 import com.example.canastaapp.catalog.presentation.CatalogosViewModel
-import com.example.canastaapp.community.data.CommunityDao
+import com.example.canastaapp.community.data.database.CommunityDao
 import com.example.canastaapp.community.presentation.CommunityViewModel
 import com.example.canastaapp.core.data.database.AppDatabase
 import com.example.canastaapp.core.data.network.HttpClientFactory
 import com.example.canastaapp.core.presentation.NavHostViewModel
-import com.example.canastaapp.delivery.data.DeliveryDao
+import com.example.canastaapp.delivery.data.database.DeliveryDao
 import com.example.canastaapp.delivery.presentation.DeliveryViewModel
-import com.example.canastaapp.producer.data.ProducerDao
+import com.example.canastaapp.producer.data.database.ProducerDao
 import com.example.canastaapp.producer.presentation.ProducerViewModel
-import com.example.canastaapp.product.data.ProductDao
+import com.example.canastaapp.product.data.database.ProductDao
 import com.example.canastaapp.product.presentation.ProductViewModel
-import com.example.canastaapp.quedan.data.QuedanDao
+import com.example.canastaapp.quedan.data.database.QuedanDao
 import com.example.canastaapp.quedan.domain.QuedanRepository
 import com.example.canastaapp.quedan.domain.QuedanRepositoryImpl
 import com.example.canastaapp.quedan.presentation.QuedanViewModel
-import com.example.canastaapp.unit_of_measure.data.UnitOfMeasureDao
+import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureDao
 import com.example.canastaapp.unit_of_measure.presentation.UnitOfMeasureViewModel
 import io.ktor.client.engine.cio.CIO
 import org.koin.android.ext.koin.androidContext
@@ -67,6 +69,7 @@ object KoinAppModule {
 
     val netWorking = module {
         single { HttpClientFactory.create(CIO.create()) }
+        singleOf(::RemoteAuthDataSource).bind<AuthDataSource>()
     }
 
     // Módulo de ViewModels

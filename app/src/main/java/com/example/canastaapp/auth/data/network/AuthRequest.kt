@@ -1,4 +1,4 @@
-package com.example.canastaapp.auth.data
+package com.example.canastaapp.auth.data.network
 
 import kotlinx.serialization.Serializable
 
@@ -8,9 +8,4 @@ data class AuthRequest(
     val database: String,
     val username: String,
     val password: String
-)
-
-@Serializable
-data class AuthResponse(
-    val token: String
 )

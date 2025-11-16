@@ -1,6 +1,6 @@
-package com.example.canastaapp.product.data
+package com.example.canastaapp.product.data.network
 
-import com.example.canastaapp.unit_of_measure.data.UnitOfMeasure
+import com.example.canastaapp.unit_of_measure.data.network.UnitOfMeasure
 import kotlinx.serialization.Serializable
 
 @Serializable

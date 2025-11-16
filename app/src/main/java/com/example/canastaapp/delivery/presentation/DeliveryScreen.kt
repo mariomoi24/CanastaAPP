@@ -16,7 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.canastaapp.core.presentation.ui.components.EntityCard
-import com.example.canastaapp.delivery.data.DeliveryEntity
+import com.example.canastaapp.delivery.data.database.DeliveryEntity
 
 /**
  * Pantalla que muestra en tarjetas las entregas disponibles.

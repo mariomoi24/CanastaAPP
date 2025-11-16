@@ -1,6 +1,6 @@
 package com.example.canastaapp.auth.domain
 
-import com.example.canastaapp.auth.data.AuthEntity
+import com.example.canastaapp.auth.data.database.AuthEntity
 import com.example.canastaapp.core.domain.ResultDatabase
 import kotlinx.coroutines.flow.Flow
 

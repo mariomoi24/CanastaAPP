@@ -1,4 +1,4 @@
-package com.example.canastaapp.producer.data
+package com.example.canastaapp.producer.data.network
 
 import kotlinx.serialization.Serializable
 

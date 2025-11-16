@@ -1,4 +1,4 @@
-package com.example.canastaapp.auth.data
+package com.example.canastaapp.auth.data.database
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

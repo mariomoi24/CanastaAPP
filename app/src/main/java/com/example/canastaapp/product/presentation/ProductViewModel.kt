@@ -2,7 +2,7 @@ package com.example.canastaapp.product.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.canastaapp.product.data.ProductEntity
+import com.example.canastaapp.product.data.database.ProductEntity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

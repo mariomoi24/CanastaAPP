@@ -2,7 +2,7 @@ package com.example.canastaapp.quedan.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.canastaapp.quedan.data.QuedanEntity
+import com.example.canastaapp.quedan.data.database.QuedanEntity
 import com.example.canastaapp.quedan.domain.QuedanRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

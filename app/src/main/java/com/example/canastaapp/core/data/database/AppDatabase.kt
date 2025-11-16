@@ -2,20 +2,20 @@ package com.example.canastaapp.core.data.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import com.example.canastaapp.auth.data.AuthDao
-import com.example.canastaapp.auth.data.AuthEntity
-import com.example.canastaapp.community.data.CommunityDao
-import com.example.canastaapp.community.data.CommunityEntity
-import com.example.canastaapp.delivery.data.DeliveryDao
-import com.example.canastaapp.delivery.data.DeliveryEntity
-import com.example.canastaapp.producer.data.ProducerDao
-import com.example.canastaapp.producer.data.ProducerEntity
-import com.example.canastaapp.product.data.ProductDao
-import com.example.canastaapp.product.data.ProductEntity
-import com.example.canastaapp.quedan.data.QuedanDao
-import com.example.canastaapp.quedan.data.QuedanEntity
-import com.example.canastaapp.unit_of_measure.data.UnitOfMeasureDao
-import com.example.canastaapp.unit_of_measure.data.UnitOfMeasureEntity
+import com.example.canastaapp.auth.data.database.AuthDao
+import com.example.canastaapp.auth.data.database.AuthEntity
+import com.example.canastaapp.community.data.database.CommunityDao
+import com.example.canastaapp.community.data.database.CommunityEntity
+import com.example.canastaapp.delivery.data.database.DeliveryDao
+import com.example.canastaapp.delivery.data.database.DeliveryEntity
+import com.example.canastaapp.producer.data.database.ProducerDao
+import com.example.canastaapp.producer.data.database.ProducerEntity
+import com.example.canastaapp.product.data.database.ProductDao
+import com.example.canastaapp.product.data.database.ProductEntity
+import com.example.canastaapp.quedan.data.database.QuedanDao
+import com.example.canastaapp.quedan.data.database.QuedanEntity
+import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureDao
+import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
 
 /**
  * Base de datos Room que agrupa todas las entidades y DAOs de la aplicación.

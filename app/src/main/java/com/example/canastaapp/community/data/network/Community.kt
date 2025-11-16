@@ -1,9 +1,9 @@
-package com.example.canastaapp.delivery.data
+package com.example.canastaapp.community.data.network
 
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class Delivery(
+data class Community(
     val id: Int,
     val nombre: String
 )

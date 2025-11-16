@@ -11,7 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.example.canastaapp.auth.data.AuthEntity
+import com.example.canastaapp.auth.data.database.AuthEntity
 import com.example.canastaapp.core.domain.ResultDatabase
 import com.example.canastaapp.core.presentation.CustomOutlinedInput
 

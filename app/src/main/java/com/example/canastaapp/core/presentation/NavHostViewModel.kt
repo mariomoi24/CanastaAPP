@@ -2,7 +2,7 @@ package com.example.canastaapp.core.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.canastaapp.auth.data.AuthEntity
+import com.example.canastaapp.auth.data.database.AuthEntity
 import com.example.canastaapp.auth.domain.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

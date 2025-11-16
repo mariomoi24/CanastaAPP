@@ -16,7 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.canastaapp.core.presentation.ui.components.EntityCard
-import com.example.canastaapp.unit_of_measure.data.UnitOfMeasureEntity
+import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
 
 /**
  * Pantalla que muestra en tarjetas las unidades de medida disponibles.

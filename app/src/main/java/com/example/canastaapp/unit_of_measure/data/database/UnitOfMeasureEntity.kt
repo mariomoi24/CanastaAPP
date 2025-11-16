@@ -1,4 +1,4 @@
-package com.example.canastaapp.unit_of_measure.data
+package com.example.canastaapp.unit_of_measure.data.database
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
