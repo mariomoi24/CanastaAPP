@@ -9,6 +9,8 @@ import com.example.canastaapp.auth.domain.RemoteAuthDataSource
 import com.example.canastaapp.auth.presentation.AuthViewModel
 import com.example.canastaapp.catalog.presentation.CatalogosViewModel
 import com.example.canastaapp.community.data.database.CommunityDao
+import com.example.canastaapp.community.domain.CommunityDataSource
+import com.example.canastaapp.community.domain.RemoteCommunityDataSource
 import com.example.canastaapp.community.presentation.CommunityViewModel
 import com.example.canastaapp.core.data.database.AppDatabase
 import com.example.canastaapp.core.data.network.HttpClientFactory
@@ -70,6 +72,7 @@ object KoinAppModule {
     val netWorking = module {
         single { HttpClientFactory.create(CIO.create()) }
         singleOf(::RemoteAuthDataSource).bind<AuthDataSource>()
+        singleOf(::RemoteCommunityDataSource).bind<CommunityDataSource>()
     }
 
     // Módulo de ViewModels
