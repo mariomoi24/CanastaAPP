@@ -16,16 +16,28 @@ import com.example.canastaapp.core.data.database.AppDatabase
 import com.example.canastaapp.core.data.network.HttpClientFactory
 import com.example.canastaapp.core.presentation.NavHostViewModel
 import com.example.canastaapp.delivery.data.database.DeliveryDao
+import com.example.canastaapp.delivery.domain.DeliveryDataSource
+import com.example.canastaapp.delivery.domain.RemoteDeliveryDataSource
 import com.example.canastaapp.delivery.presentation.DeliveryViewModel
 import com.example.canastaapp.producer.data.database.ProducerDao
+import com.example.canastaapp.producer.domain.ProducerDataSource
+import com.example.canastaapp.producer.domain.RemoteProducerDataSource
 import com.example.canastaapp.producer.presentation.ProducerViewModel
 import com.example.canastaapp.product.data.database.ProductDao
+import com.example.canastaapp.product.domain.ProductDataSource
+import com.example.canastaapp.product.domain.RemoteProductDataSource
 import com.example.canastaapp.product.presentation.ProductViewModel
 import com.example.canastaapp.quedan.data.database.QuedanDao
+import com.example.canastaapp.quedan.domain.QuedanDataSource
+import com.example.canastaapp.quedan.domain.QuedanLineDataSource
 import com.example.canastaapp.quedan.domain.QuedanRepository
 import com.example.canastaapp.quedan.domain.QuedanRepositoryImpl
+import com.example.canastaapp.quedan.domain.RemoteQuedanDataSource
+import com.example.canastaapp.quedan.domain.RemoteQuedanLineDataSource
 import com.example.canastaapp.quedan.presentation.QuedanViewModel
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureDao
+import com.example.canastaapp.unit_of_measure.domain.RemoteUnitOfMeasureDataSource
+import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureDataSource
 import com.example.canastaapp.unit_of_measure.presentation.UnitOfMeasureViewModel
 import io.ktor.client.engine.cio.CIO
 import org.koin.android.ext.koin.androidContext
@@ -73,6 +85,12 @@ object KoinAppModule {
         single { HttpClientFactory.create(CIO.create()) }
         singleOf(::RemoteAuthDataSource).bind<AuthDataSource>()
         singleOf(::RemoteCommunityDataSource).bind<CommunityDataSource>()
+        singleOf(::RemoteDeliveryDataSource).bind<DeliveryDataSource>()
+        singleOf(::RemoteProducerDataSource).bind<ProducerDataSource>()
+        singleOf(::RemoteProductDataSource).bind<ProductDataSource>()
+        singleOf(::RemoteUnitOfMeasureDataSource).bind<UnitOfMeasureDataSource>()
+        singleOf(::RemoteQuedanDataSource).bind<QuedanDataSource>()
+        singleOf(::RemoteQuedanLineDataSource).bind<QuedanLineDataSource>()
     }
 
     // Módulo de ViewModels
