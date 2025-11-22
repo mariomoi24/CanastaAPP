@@ -11,7 +11,6 @@ import com.example.canastaapp.core.domain.ResultDatabase
 import com.example.canastaapp.core.domain.onError
 import com.example.canastaapp.core.domain.onSuccess
 import com.example.canastaapp.core.presentation.toString
-import com.example.canastaapp.unit_of_measure.presentation.UnitOfMeasureViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -28,7 +27,7 @@ import org.koin.dsl.koinApplication
  * @modified 2025-10-31
  */
 class AuthViewModel(
-    private val context : Context = koinApplication().koin.get(),
+    private val context: Context = koinApplication().koin.get(),
     private val repository: AuthRepository,
     private val dataSource: AuthDataSource,
 ) : ViewModel() {
@@ -55,11 +54,11 @@ class AuthViewModel(
 
     fun doLogin(
         entity: AuthEntity,
-        onSuccess:()-> Unit,
-        onError : (String)-> Unit,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit,
     ) {
         val login = AuthRequest(
-            method =  "credentials",
+            method = "credentials",
             database = "canasta_campesina",
             username = entity.username,
             password = entity.token
@@ -86,7 +85,7 @@ class AuthViewModel(
                     )
                     onSuccess()
                 }.onError { error ->
-                    _state.update { it.copy(isLoading = false )}
+                    _state.update { it.copy(isLoading = false) }
                     onError(
                         error.toString(context)
                     )
@@ -109,7 +108,7 @@ class AuthViewModel(
 
                 is ResultDatabase.Error -> {
                     _state.update { it.copy(isLoading = false, error = result.error.message) }
-                    onError(result.error.message?:"Error en base de datos")
+                    onError(result.error.message ?: "Error en base de datos")
                 }
             }
         }

@@ -2,6 +2,9 @@ package com.example.canastaapp.catalog.presentation
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
+import com.example.canastaapp.community.domain.CommunityDataSource
+import com.example.canastaapp.delivery.domain.DeliveryDataSource
+import com.example.canastaapp.product.domain.ProductDataSource
 
 /**
  * ViewModel para la pantalla de catálogos.
@@ -18,7 +21,10 @@ import androidx.lifecycle.ViewModel
  * vm.onProductosClick()
  * ```
  */
-class CatalogosViewModel : ViewModel() {
+class CatalogosViewModel(
+    private val productSource : ProductDataSource,
+    private val productRepository : ProductRepository,
+) : ViewModel() {
 
     fun onUpdateCatalogs() {
         // 🎯 Acción pendiente: implementar sincronización de catálogos

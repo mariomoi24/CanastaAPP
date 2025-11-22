@@ -1,5 +1,6 @@
 package com.example.canastaapp.product.domain
 
+import com.example.canastaapp.core.data.network.PaginatedResponse
 import com.example.canastaapp.product.data.network.Product
 import com.example.canastaapp.core.data.network.api.Endpoints
 import com.example.canastaapp.core.data.network.constructUrl
@@ -32,8 +33,8 @@ import io.ktor.client.request.get
 class RemoteProductDataSource(
     private val httpsClient: HttpClient,
 ) : ProductDataSource {
-    override suspend fun getAll(): Result<List<Product>, NetworkError> {
-        return safeCall<List<Product>> {
+    override suspend fun getAll(): Result<PaginatedResponse<Product>, NetworkError> {
+        return safeCall<PaginatedResponse<Product>> {
             httpsClient.get(
                 urlString = constructUrl(Endpoints.PRODUCTS + "?fields=${Endpoints.Fields.PRODUCT_FIELDS}"),
             )
