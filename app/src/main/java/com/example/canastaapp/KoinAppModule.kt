@@ -25,6 +25,8 @@ import com.example.canastaapp.producer.domain.RemoteProducerDataSource
 import com.example.canastaapp.producer.presentation.ProducerViewModel
 import com.example.canastaapp.product.data.database.ProductDao
 import com.example.canastaapp.product.domain.ProductDataSource
+import com.example.canastaapp.product.domain.ProductRepository
+import com.example.canastaapp.product.domain.ProductRepositoryImpl
 import com.example.canastaapp.product.domain.RemoteProductDataSource
 import com.example.canastaapp.product.presentation.ProductViewModel
 import com.example.canastaapp.quedan.data.database.QuedanDao
@@ -79,6 +81,7 @@ object KoinAppModule {
         // Repositorios basados en DAOs
         singleOf(::AuthRepositoryImpl).bind<AuthRepository>()
         singleOf(::QuedanRepositoryImpl).bind<QuedanRepository>()
+        singleOf(::ProductRepositoryImpl).bind<ProductRepository>()
     }
 
     val netWorking = module {

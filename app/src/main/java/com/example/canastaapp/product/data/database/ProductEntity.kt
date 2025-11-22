@@ -21,9 +21,6 @@ data class ProductEntity(
     @ColumnInfo(name = "name")
     val name: String,
 
-    @ColumnInfo(name = "standard_price")
-    val standardPrice: Double = 0.0,
-
     @ColumnInfo(name = "uom_id")
     val uomId: Long
 )

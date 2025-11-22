@@ -4,6 +4,7 @@ import com.example.canastaapp.core.data.network.PaginatedResponse
 import com.example.canastaapp.product.data.network.Product
 import com.example.canastaapp.core.domain.NetworkError
 import com.example.canastaapp.core.domain.Result
+import com.example.canastaapp.product.data.database.ProductEntity
 
 /**
  * Contrato para la obtención de productos (Product)
@@ -31,5 +32,5 @@ interface ProductDataSource {
      * }
      * ```
      */
-    suspend fun getAll(): Result<PaginatedResponse<Product>, NetworkError>
+    suspend fun getAll(token:String): Result<PaginatedResponse<ProductEntity>, NetworkError>
 }

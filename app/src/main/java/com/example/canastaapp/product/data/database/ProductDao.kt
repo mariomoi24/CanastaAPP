@@ -6,32 +6,23 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
 
 /**
  * DAO para operaciones CRUD básicas sobre productos (ProductEntity)
  *
- * @created 2025-10-31
- * @modified 2025-10-31
+ * @created 2025-11-22
+ * @modified 2025-11-22
  */
 @Dao
 interface ProductDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(product: ProductEntity)
+    suspend fun insertAll(products: List<ProductEntity>)
 
-    @Query("SELECT * FROM product WHERE id = :id")
-    suspend fun getById(id: Long): ProductEntity?
+    @Query("DELETE FROM product")
+    suspend fun clearAll()
 
     @Query("SELECT * FROM product")
-    suspend fun getAll(): List<ProductEntity>
-
-    @Update
-    suspend fun update(product: ProductEntity)
-
-    @Delete
-    suspend fun delete(product: ProductEntity)
-
-    @Query("DELETE FROM product WHERE id = :id")
-    suspend fun deleteById(id: Long)
+    fun getAll(): Flow<List<ProductEntity>>
 }
-

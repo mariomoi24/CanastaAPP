@@ -69,6 +69,7 @@ fun NavHost(
     val isLoading = state.isLoading
     val isLoggedIn by navHostViewModel.isLoggedIn.collectAsState()
     val authData by navHostViewModel.authData.collectAsState()
+    val getToken by navHostViewModel.getToken.collectAsState()
     val context = LocalContext.current
     val navController = rememberNavController()
     val actions = homeActionsList(
@@ -178,6 +179,7 @@ fun NavHost(
                             viewModel = catalogosViewModel,
                             isLoggedIn = isLoggedIn,
                             navController = navController,
+                            token = getToken,
                             onBack = {
                                 navController.navigate(AppRoutes.HOME) {
                                     popUpTo(AppRoutes.CATALOG) {

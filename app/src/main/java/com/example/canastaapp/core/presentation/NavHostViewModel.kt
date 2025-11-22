@@ -49,6 +49,16 @@ class NavHostViewModel(
 
     val isLoggedIn: StateFlow<Boolean> = _isLoggedIn
 
+    private val _getToken: StateFlow<String?> = authRepository.getToken()
+        .distinctUntilChanged()                      // evitar emisiones repetidas
+        .stateIn(                                    // convertir a StateFlow compartido
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = null
+        )
+
+    val getToken: StateFlow<String?> = _getToken
+
     private val _authData: StateFlow<AuthEntity?> = authRepository.getAuth()
         .distinctUntilChanged()                      // evitar emisiones repetidas
         .stateIn(                                    // convertir a StateFlow compartido

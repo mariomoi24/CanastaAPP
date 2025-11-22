@@ -1,5 +1,6 @@
 package com.example.canastaapp.catalog.presentation
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -58,11 +60,13 @@ import com.example.canastaapp.core.domain.navigation.AppRoutes
 @Composable
 fun CatalogosScreen(
     modifier: Modifier,
+    token: String?,
     viewModel: CatalogosViewModel,
     isLoggedIn: Boolean,
     navController: NavController,
     onBack: () -> Unit = {}
 ) {
+    val context = LocalContext.current
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -74,7 +78,7 @@ fun CatalogosScreen(
             modifier = Modifier
                 .fillMaxWidth()
         ) {
-            if (!isLoggedIn) {
+            if (token == null) {
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = "No estás autenticado",
@@ -113,7 +117,25 @@ fun CatalogosScreen(
             StyledButton(
                 text = "Actualizar catálogos",
                 background = Color(0xFFc68a1a),
-                onClick = { viewModel.onUpdateCatalogs() },
+                onClick = {
+                    if (token != null) {
+                        viewModel.onUpdateCatalogs(
+                            token = token,
+                            onSuccess = {
+                                Toast.makeText(
+                                    context,
+                                    "Catálogos actualizados",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            },
+                            onError = {
+                                Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
+                            }
+                        )
+                    } else {
+                        Toast.makeText(context, "No estás autenticado", Toast.LENGTH_SHORT).show()
+                    }
+                },
                 modifier = buttonModifier
             )
 

@@ -34,6 +34,8 @@ interface AuthDao {
     @Query("SELECT * FROM AuthEntity LIMIT 1")
     fun getAuthFlow(): Flow<AuthEntity?>
 
+    fun getToken() : Flow <String?> = getAuthFlow().map { it?.token }
+
     fun isAuthenticatedFlow(): Flow<Boolean> = getAuthFlow().map { it != null }
 
     @Query("DELETE FROM AuthEntity")

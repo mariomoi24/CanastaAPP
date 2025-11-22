@@ -85,7 +85,6 @@ private fun ProductCard(
         Spacer(modifier = Modifier.height(6.dp))
 
         Text(text = "Nombre: ${product.name}")
-        Text(text = "Precio: \$${product.standardPrice}")
         Text(text = "UOM ID: ${product.uomId}")
 
         Spacer(modifier = Modifier.height(8.dp))
