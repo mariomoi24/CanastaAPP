@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">CanastaApp</string>
+
+    <string name="error_request_timeout">La solicitud excedió el tiempo.</string>
+    <string name="error_too_many_requests">Ups, parece que superaste tu cuota.</string>
+    <string name="error_no_internet">No se pudo conectar al servidor, por favor revisa tu conexión.</string>
+    <string name="error_unknown">Algo salió mal. Intenta de nuevo más tarde.</string>
+    <string name="error_serialization">No se pudieron serializar o deserializar los datos.</string>
 </resources>

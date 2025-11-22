@@ -1,14 +1,21 @@
 package com.example.canastaapp.auth.presentation
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.canastaapp.auth.data.database.AuthEntity
+import com.example.canastaapp.auth.data.network.AuthRequest
+import com.example.canastaapp.auth.domain.AuthDataSource
 import com.example.canastaapp.auth.domain.AuthRepository
 import com.example.canastaapp.core.domain.ResultDatabase
+import com.example.canastaapp.core.domain.onError
+import com.example.canastaapp.core.domain.onSuccess
+import com.example.canastaapp.core.presentation.toString
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.koin.dsl.koinApplication
 
 /**
  * ViewModel para manejar estado de autenticación y operaciones relacionadas.
@@ -20,7 +27,9 @@ import kotlinx.coroutines.launch
  * @modified 2025-10-31
  */
 class AuthViewModel(
-    private val repository: AuthRepository
+    private val context : Context = koinApplication().koin.get(),
+    private val repository: AuthRepository,
+    private val dataSource: AuthDataSource,
 ) : ViewModel() {
     private val _state = MutableStateFlow(AuthState())
     val state = _state.asStateFlow()
@@ -43,21 +52,47 @@ class AuthViewModel(
         }
     }
 
-    fun insertAuth(
+    fun doLogin(
         entity: AuthEntity,
-        callback: (ResultDatabase<Long>) -> Unit
+        onSuccess:()-> Unit,
+        onError : (String)-> Unit,
+    ) {
+        val login = AuthRequest(
+            method =  "credentials",
+            database = "canasta_campesina",
+            username = entity.username,
+            password = entity.token
+        )
+        viewModelScope.launch {
+            _state.update { it.copy(isLoading = true, error = null) }
+            dataSource.login(login)
+                .onSuccess { result ->
+                    _state.update { it.copy(isLoading = false) }
+                    saveDatabaseAuth(
+                        entity = entity,
+                    )
+                    onSuccess()
+                }.onError { error ->
+                    _state.update { it.copy(isLoading = false )}
+                    onError(
+                        error.toString(context)
+                    )
+                }
+        }
+    }
+
+    private fun saveDatabaseAuth(
+        entity: AuthEntity,
     ) {
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
             when (val result = repository.insertAuth(entity)) {
                 is ResultDatabase.Success -> {
                     _state.update { it.copy(isLoading = false) }
-                    callback(result)
                 }
 
                 is ResultDatabase.Error -> {
                     _state.update { it.copy(isLoading = false, error = result.error.message) }
-                    callback(result)
                 }
             }
         }

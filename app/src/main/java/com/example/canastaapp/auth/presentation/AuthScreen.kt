@@ -1,5 +1,6 @@
 package com.example.canastaapp.auth.presentation
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,11 +14,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.canastaapp.R
 import com.example.canastaapp.auth.data.database.AuthEntity
-import com.example.canastaapp.core.domain.ResultDatabase
 import com.example.canastaapp.core.presentation.CustomOutlinedInput
 
 /**
@@ -36,6 +37,7 @@ fun AuthScreen(
     authViewModel: AuthViewModel,
     onAuthSuccess: () -> Unit,
 ) {
+    val context = LocalContext.current
     val state by authViewModel.state.collectAsState()
     val usernameMinLength = if (state.usernameTouched) 3 else 0
     val passwordMinLength = if (state.passwordTouched) 8 else 0
@@ -71,17 +73,21 @@ fun AuthScreen(
             Button(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 onClick = {
-                    // Crear entidad con los datos actuales y solicitar insert
                     val entity = AuthEntity(
                         username = state.username,
                         token = state.password
                     )
-                    authViewModel.insertAuth(entity) { result ->
-                        when (result) {
-                            is ResultDatabase.Success -> onAuthSuccess()
-                            is ResultDatabase.Error -> {}
+                    authViewModel.doLogin(
+                        entity,
+                        onSuccess = onAuthSuccess,
+                        onError = {
+                            Toast.makeText(
+                                context,
+                                it,
+                                Toast.LENGTH_SHORT
+                            ).show()
                         }
-                    }
+                    )
                 }
             ) {
                 Text(text = "Ingresar")
