@@ -9,4 +9,6 @@ data class AuthState(
     val isAuthenticated: Boolean = false,
     val isLoading: Boolean = false,
     val error: String? = null,
+    val usernameTouched: Boolean = false,
+    val passwordTouched: Boolean = false,
 )

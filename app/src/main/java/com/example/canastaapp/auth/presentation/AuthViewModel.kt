@@ -26,11 +26,21 @@ class AuthViewModel(
     val state = _state.asStateFlow()
 
     fun setUserName(username: String) {
-        _state.update { it.copy(username = username) }
+        _state.update {
+            it.copy(
+                username = username,
+                usernameTouched = it.usernameTouched || username != it.username
+            )
+        }
     }
 
     fun setPassword(password: String) {
-        _state.update { it.copy(password = password) }
+        _state.update {
+            it.copy(
+                password = password,
+                passwordTouched = it.passwordTouched || password != it.password
+            )
+        }
     }
 
     fun insertAuth(
