@@ -1,7 +1,6 @@
 /**
  * Capa remota que consulta `product.template` con `_fields` para traer solo
  * los campos necesarios desde el backend.
- * @author Diego Rubi
  * @created 2025-11-22
  * @modified 2025-11-22
  */
