@@ -6,6 +6,8 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import com.example.canastaapp.producer.data.database.ProducerEntity
+import kotlinx.coroutines.flow.Flow
 
 /**
  * DAO para operaciones CRUD básicas sobre unidades de medida (UnitOfMeasureEntity)
@@ -15,22 +17,12 @@ import androidx.room.Update
  */
 @Dao
 interface UnitOfMeasureDao {
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(uom: UnitOfMeasureEntity)
+    suspend fun insertAll(list: List<UnitOfMeasureEntity>)
 
-    @Query("SELECT * FROM uoms WHERE id = :id")
-    suspend fun getById(id: Long): UnitOfMeasureEntity?
+    @Query("DELETE FROM uoms")
+    suspend fun clearAll()
 
     @Query("SELECT * FROM uoms")
-    suspend fun getAll(): List<UnitOfMeasureEntity>
-
-    @Update
-    suspend fun update(uom: UnitOfMeasureEntity)
-
-    @Delete
-    suspend fun delete(uom: UnitOfMeasureEntity)
-
-    @Query("DELETE FROM uoms WHERE id = :id")
-    suspend fun deleteById(id: Long)
+    fun getAll(): Flow<List<UnitOfMeasureEntity>>
 }

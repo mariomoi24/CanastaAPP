@@ -19,7 +19,6 @@ class ProductRepositoryImpl(
         require(products.all { it.id > 0 }) { "Los productos deben tener ID mayor a cero" }
 
         return try {
-            // 💾 DB: Use project database
             productDao.clearAll()
             if (products.isNotEmpty()) productDao.insertAll(products)
             ResultDatabase.Success(Unit)

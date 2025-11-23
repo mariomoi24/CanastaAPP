@@ -6,6 +6,8 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import com.example.canastaapp.delivery.data.database.DeliveryEntity
+import kotlinx.coroutines.flow.Flow
 
 /**
  * DAO para operaciones CRUD básicas sobre productores (ProducerEntity)
@@ -15,23 +17,13 @@ import androidx.room.Update
  */
 @Dao
 interface ProducerDao {
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(producer: ProducerEntity)
+    suspend fun insertAll(list: List<ProducerEntity>)
 
-    @Query("SELECT * FROM producers WHERE id = :id")
-    suspend fun getById(id: Long): ProducerEntity?
+    @Query("DELETE FROM producers")
+    suspend fun clearAll()
 
     @Query("SELECT * FROM producers")
-    suspend fun getAll(): List<ProducerEntity>
-
-    @Update
-    suspend fun update(producer: ProducerEntity)
-
-    @Delete
-    suspend fun delete(producer: ProducerEntity)
-
-    @Query("DELETE FROM producers WHERE id = :id")
-    suspend fun deleteById(id: Long)
+    fun getAll(): Flow<List<ProducerEntity>>
 }
 

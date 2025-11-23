@@ -6,6 +6,8 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import com.example.canastaapp.product.data.database.ProductEntity
+import kotlinx.coroutines.flow.Flow
 
 /**
  * DAO para operaciones CRUD básicas sobre comunidades (CommunityEntity)
@@ -17,23 +19,13 @@ import androidx.room.Update
  */
 @Dao
 interface CommunityDao {
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(community: CommunityEntity)
-
-    @Query("SELECT * FROM communities WHERE id = :id")
-    suspend fun getById(id: Long): CommunityEntity?
-
+    suspend fun insertAll(list: List<CommunityEntity>)
     @Query("SELECT * FROM communities")
-    suspend fun getAll(): List<CommunityEntity>
+    suspend fun getAll(): Flow<List<CommunityEntity>>
 
-    @Update
-    suspend fun update(community: CommunityEntity)
+    @Query("DELETE FROM communities")
+    suspend fun clearAll()
 
-    @Delete
-    suspend fun delete(community: CommunityEntity)
-
-    @Query("DELETE FROM communities WHERE id = :id")
-    suspend fun deleteById(id: Long)
 }
 

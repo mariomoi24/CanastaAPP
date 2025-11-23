@@ -6,6 +6,8 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import com.example.canastaapp.product.data.database.ProductEntity
+import kotlinx.coroutines.flow.Flow
 
 /**
  * DAO para operaciones CRUD básicas sobre entregas (DeliveryEntity)
@@ -15,23 +17,13 @@ import androidx.room.Update
  */
 @Dao
 interface DeliveryDao {
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(delivery: DeliveryEntity)
+    suspend fun insertAll(list: List<DeliveryEntity>)
 
-    @Query("SELECT * FROM deliveries WHERE id = :id")
-    suspend fun getById(id: Long): DeliveryEntity?
+    @Query("DELETE FROM deliveries")
+    suspend fun clearAll()
 
     @Query("SELECT * FROM deliveries")
-    suspend fun getAll(): List<DeliveryEntity>
-
-    @Update
-    suspend fun update(delivery: DeliveryEntity)
-
-    @Delete
-    suspend fun delete(delivery: DeliveryEntity)
-
-    @Query("DELETE FROM deliveries WHERE id = :id")
-    suspend fun deleteById(id: Long)
+    fun getAll(): Flow<List<DeliveryEntity>>
 }
 
