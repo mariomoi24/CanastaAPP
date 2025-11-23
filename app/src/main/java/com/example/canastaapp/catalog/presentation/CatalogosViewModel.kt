@@ -91,8 +91,8 @@ class CatalogosViewModel(
         unitOfMeasureSource
             .getAll(token)
             .onSuccess {
-//                val uomList = it.content
-//                unitOfMeasureRepository.clearAndInsert(uomList)
+                val uomList = it.content
+                unitOfMeasureRepository.clearAndInsert(uomList)
                 onSuccess()
             }
             .onError { failure ->
