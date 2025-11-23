@@ -13,25 +13,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/**
- * ViewModel que gestiona el estado global de navegación y el estado de sesión.
- *
- * Mantiene un [NavHostState] reactivo que incluye `isLoading` para indicar si
- * la inicialización (lectura del estado de autenticación) está en curso.
- *
- * Al iniciarse, escucha la primera emisión de `authRepository.isAuthenticated()`
- * y, una vez recibida, marca `isLoading = false` en el estado para indicar que
- * la comprobación inicial de sesión ha finalizado.
- *
- * @created 2025-10-27
- * @modified 2025-11-03
- *
- * @example
- * ```kotlin
- * val vm = NavHostViewModel(authRepository)
- * vm.state // StateFlow<NavHostState> con isLoading inicialmente true
- * ```
- */
 class NavHostViewModel(
     private val authRepository: AuthRepository
 ) : ViewModel() {

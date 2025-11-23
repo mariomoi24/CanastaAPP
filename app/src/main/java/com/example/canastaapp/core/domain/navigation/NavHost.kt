@@ -42,21 +42,6 @@ import com.example.canastaapp.unit_of_measure.presentation.UOFScreen
 import com.example.canastaapp.unit_of_measure.presentation.UnitOfMeasureViewModel
 import org.koin.androidx.compose.koinViewModel
 
-/**
- * Archivo que define el NavHost principal de la aplicación.
- *
- * Contiene la configuración de navegación usando Jetpack Compose Navigation.
- *
- * @created 2025-10-27
- * @modified 2025-10-27
- */
-
-/**
- * Composable que configura el NavHost de navegación de la aplicación.
- *
- * Gestiona la navegación entre pantallas usando Jetpack Compose Navigation,
- * con un Scaffold que proporciona la estructura básica de la UI.
- */
 @Composable
 fun NavHost(
     navHostViewModel: NavHostViewModel = koinViewModel(),
@@ -177,7 +162,6 @@ fun NavHost(
                                 .padding(innerPadding)
                                 .fillMaxSize(),
                             viewModel = catalogosViewModel,
-                            isLoggedIn = isLoggedIn,
                             navController = navController,
                             token = getToken,
                             onBack = {

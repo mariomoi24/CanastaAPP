@@ -17,14 +17,6 @@ import com.example.canastaapp.quedan.data.database.QuedanEntity
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureDao
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
 
-/**
- * Base de datos Room que agrupa todas las entidades y DAOs de la aplicación.
- *
- * Contiene los DAOs para Auth, Community, Delivery, Producer, Product y UnitOfMeasure.
- *
- * @created 2025-10-27
- * @modified 2025-10-31
- */
 @Database(
     entities = [
         AuthEntity::class,

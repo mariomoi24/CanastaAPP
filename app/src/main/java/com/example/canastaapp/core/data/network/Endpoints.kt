@@ -1,8 +1,5 @@
-package com.example.canastaapp.core.data.network.api
+package com.example.canastaapp.core.data.network
 
-/**
- * Constantes utilizadas en las llamadas a la API.
- */
 object Endpoints {
     // Base path
     private const val BASE_PATH = "/rest"

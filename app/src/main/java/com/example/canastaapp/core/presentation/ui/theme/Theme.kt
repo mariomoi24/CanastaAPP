@@ -1,20 +1,5 @@
 package com.example.canastaapp.core.presentation.ui.theme
 
-/**
- * Tema principal de la aplicación CanastaApp
- *
- * Gestiona el esquema de colores (light/dark) y aplica los colores al
- * sistema (barra de estado) para asegurar contraste correcto entre
- * fondo y los iconos de la barra de notificaciones.
- *
- * Puedes forzar el modo oscuro/claro pasando `darkTheme = true/false`
- * al wrapper `CanastaAppTheme` en `setContent {}`. Además puedes pasar
- * un color personalizado para la barra de estado y forzar si los iconos
- * deben ser oscuros u claros.
- *
- * @created 2025-10-27
- * @modified 2025-10-27
- */
 
 import android.app.Activity
 import android.os.Build

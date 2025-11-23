@@ -12,31 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/**
- * Componente Card reutilizable para mostrar entidades de forma consistente.
- *
- * Proporciona un contenedor visual elegante con fondo crema suave que contrasta
- * perfectamente con fondos blancos. Incluye bordes sutiles y elevación para
- * crear profundidad visual.
- *
- * El contenido interno se define a través del parámetro [content] (lambda composable),
- * permitiendo máxima flexibilidad en los datos mostrados mientras mantiene coherencia
- * visual en toda la aplicación.
- *
- * @created 2025-11-13
- * @modified 2025-11-13
- *
- * @param modifier Modifier para personalizar el layout desde el caller
- * @param onClick Callback cuando el usuario toca la tarjeta
- * @param content Lambda composable que define el contenido interno de la tarjeta
- *
- * @example
- * ```kotlin
- * EntityCard(onClick = { /* navegar */ }) {
- *     Text(text = "Datos específicos de la entidad")
- * }
- * ```
- */
 @Composable
 fun EntityCard(
     modifier: Modifier = Modifier,

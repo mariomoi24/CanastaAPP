@@ -23,55 +23,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 
-/**
- * Componente de entrada Outlined reutilizable
- *
- * Contiene un OutlinedTextField configurable para uso como campo de usuario
- * o campo de contraseña. Incluye toggle de visibilidad para contraseñas,
- * validación sencilla de longitud mínima y manejo de iconos líderes/opcionales.
- *
- * @created 2025-10-27
- * @modified 2025-10-27
- */
-
-/**
- * Entrada outlined reutilizable que funciona tanto para usuario como para contraseña.
- *
- * Proporciona una alternativa consistente para formularios donde se requieren
- * campos de texto y contraseña. Aplica cláusulas guard (guard clauses) y evita
- * anidamientos profundos.
- *
- * @param value Texto actual del campo
- * @param onValueChange Callback cuando cambia el texto
- * @param modifier Modifier para personalizar el layout
- * @param label Etiqueta a mostrar en el TextField
- * @param isPassword Indica si el campo es de tipo contraseña
- * @param leadingIcon Composable alternativo para icono al inicio (opcional)
- * @param minLength Longitud mínima permitida (0 = sin validación)
- * @param errorMessage Mensaje de error personalizado (sobrescribe validación)
- * @param singleLine Indica si el campo es de una sola línea
- *
- * @example
- * ```kotlin
- * var username by remember { mutableStateOf("") }
- * CustomOutlinedInput(
- *   value = username,
- *   onValueChange = { username = it },
- *   label = "Usuario",
- *   isPassword = false,
- *   minLength = 3
- * )
- *
- * var password by remember { mutableStateOf("") }
- * CustomOutlinedInput(
- *   value = password,
- *   onValueChange = { password = it },
- *   label = "Contraseña",
- *   isPassword = true,
- *   minLength = 6
- * )
- * ```
- */
 @Composable
 fun CustomOutlinedInput(
     value: String,
