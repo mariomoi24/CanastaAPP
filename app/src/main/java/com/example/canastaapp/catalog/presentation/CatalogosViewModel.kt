@@ -1,8 +1,3 @@
-/**
- * Gestión de la sincronización de catálogos desde la capa presentation.
- * @created 2025-11-23
- * @modified 2025-11-23
- */
 package com.example.canastaapp.catalog.presentation
 
 import android.content.Context
@@ -17,17 +12,6 @@ import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureDataSource
 import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureRepository
 import kotlinx.coroutines.launch
 
-/**
- * Vista modelo responsable de coordinar la actualización de catálogos.
- * @created 2025-11-23
- * @modified 2025-11-23
- * @param context Context proveniente de androidContext() para formatear errores.
- * @param productSource ProductDataSource que obtiene los catálogos remotos.
- * @param productRepository ProductRepository que persiste los catálogos localmente.
- * @return CatalogosViewModel listo para usarse en la capa presentation.
- * @throws IllegalStateException Si las dependencias de ProductSource o ProductRepository faltan.
- * @sample com.example.canastaapp.catalog.presentation.CatalogosViewModelSamples.sampleCatalogosViewModel
- */
 class CatalogosViewModel(
     context: Context,
     private val productSource: ProductDataSource,
@@ -38,15 +22,6 @@ class CatalogosViewModel(
 ) : ViewModel() {
 
     private val appContext: Context = context.applicationContext
-
-    /**
-     * Dispara la obtención remota y almacenamiento local de los catálogos.
-     * @param token Token vigente requerido por ProductDataSource.getAll.
-     * @param onSuccess Callback ejecutado cuando la sincronización finaliza correctamente.
-     * @param onError Callback ejecutado con el mensaje traducido cuando falla la sincronización.
-     * @return Unit tras completar la solicitud de actualización.
-     * @throws IllegalArgumentException Si token está vacío.
-     */
     fun onUpdateCatalogs(
         token: String,
         onSuccess: () -> Unit,

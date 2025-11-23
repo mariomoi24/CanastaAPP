@@ -32,37 +32,11 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.canastaapp.core.domain.navigation.AppRoutes
 
-/**
- * Pantalla de catálogos con botones para navegar a secciones (Productos, Productores, etc.)
- *
- * Proporciona una UI centrada con botones estilizados que disparan navegación
- * hacia las pantallas de Productos, Productores, Comunidades, Entregas y Unidades.
- * Está diseñada para ser usada con Hilt y Jetpack Compose.
- *
- * @param modifier Modificador para posicionar la pantalla
- * @param viewModel ViewModel que gestiona la lógica de catálogos
- * @param isLoggedIn Indicador de autenticación del usuario
- * @param navController Controlador de navegación para acceder a otras pantallas
- * @param onBack Callback para volver a la pantalla anterior
- *
- * @created 2025-10-27
- * @modified 2025-10-27
- *
- * @example
- * ```kotlin
- * CatalogosScreen(
- *     viewModel = hiltViewModel(),
- *     navController = navController,
- *     onBack = { navController.popBackStack() }
- * )
- * ```
- */
 @Composable
 fun CatalogosScreen(
     modifier: Modifier,
     token: String?,
     viewModel: CatalogosViewModel,
-    isLoggedIn: Boolean,
     navController: NavController,
     onBack: () -> Unit = {}
 ) {
@@ -178,19 +152,6 @@ fun CatalogosScreen(
     }
 }
 
-/**
- * Botón estilizado reutilizable para la pantalla de catálogos
- *
- * @param text Texto mostrado en el botón
- * @param background Color de fondo del botón
- * @param onClick Acción a ejecutar al pulsar
- * @param modifier Modificador de Compose para dimensionar/posicionar
- *
- * @example
- * ```kotlin
- * StyledButton("Productos", Color.Green, onClick = { /* TODO */ })
- * ```
- */
 @Composable
 private fun StyledButton(
     text: String,
