@@ -34,30 +34,6 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/**
- * Pantalla de configuración de la aplicación.
- *
- * Permite al usuario configurar parámetros globales como la base de datos
- * y la dirección IP del servidor. Proporciona una UI limpia y elegante
- * con campos de entrada y botones de acción.
- *
- * @param modifier Modificador para posicionar la pantalla
- * @param onBack Callback para volver a la pantalla anterior
- * @param onSaveSettings Callback invocado al guardar los cambios
- * @param onTestConnection Callback para probar la conexión al servidor
- *
- * @created 2025-11-13
- * @modified 2025-11-13
- *
- * @example
- * ```kotlin
- * SettingScreen(
- *     onBack = { navController.popBackStack() },
- *     onSaveSettings = { db, ip -> /* guardar */ },
- *     onTestConnection = { ip -> /* probar */ }
- * )
- * ```
- */
 @Composable
 fun SettingScreen(
     modifier: Modifier = Modifier,
@@ -182,22 +158,6 @@ fun SettingScreen(
     }
 }
 
-/**
- * Componente reutilizable para secciones de configuración.
- *
- * Proporciona una estructura consistente para agrupar un título
- * con su contenido asociado.
- *
- * @param title Título de la sección
- * @param content Lambda composable con el contenido de la sección
- *
- * @example
- * ```kotlin
- * SettingSection(title = "Base de datos") {
- *     OutlinedTextField(...)
- * }
- * ```
- */
 @Composable
 private fun SettingSection(
     title: String,
@@ -217,22 +177,6 @@ private fun SettingSection(
     }
 }
 
-/**
- * Botón elegante reutilizable para acciones de configuración.
- *
- * Proporciona un botón estilizado con colores consistentes
- * y animaciones sutiles.
- *
- * @param text Texto mostrado en el botón
- * @param backgroundColor Color de fondo del botón
- * @param onClick Callback cuando el usuario toca el botón
- * @param modifier Modificador de Compose
- *
- * @example
- * ```kotlin
- * ElegantButton("Guardar", Color.Green, onClick = { /* guardar */ })
- * ```
- */
 @Composable
 private fun ElegantButton(
     text: String,

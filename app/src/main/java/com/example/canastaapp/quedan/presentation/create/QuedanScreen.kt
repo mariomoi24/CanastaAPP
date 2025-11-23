@@ -22,27 +22,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/**
- * Pantalla para crear un nuevo registro de "quedan".
- *
- * Presenta un formulario simple con validaciones mínimas y crea una instancia
- * de [QuedanEntity] que se envía al ViewModel mediante `insertQuedan`.
- *
- * Se espera que la sincronización con Odoo la gestione la capa de datos/Repositorio
- * después de la inserción local.
- *
- * @created 2025-11-05
- * @modified 2025-11-05
- *
- * @param viewModel ViewModel responsable de la persistencia local (inserción)
- * @param onSaved Callback opcional llamado cuando la entidad se guarda correctamente
- *
- * @example
- * ```kotlin
- * // Uso desde una Activity/Composable que provea el ViewModel
- * QuedanCreateScreen(viewModel = quedanViewModel) { finish() }
- * ```
- */
+
 @Composable
 fun QuedanCreateScreen(
     modifier: Modifier = Modifier,

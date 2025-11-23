@@ -50,15 +50,7 @@ import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
 
-/**
- * Módulos Koin de la aplicación: provisión de base de datos y ViewModels
- *
- * Define los módulos necesarios para inyectar AppDatabase, DAOs y ViewModels
- * utilizando Koin y el contexto de la aplicación.
- *
- * @created 2025-10-27
- * @modified 2025-10-31
- */
+
 object KoinAppModule {
     // Módulo de datos: AppDatabase y DAOs
     val dataModule = module {

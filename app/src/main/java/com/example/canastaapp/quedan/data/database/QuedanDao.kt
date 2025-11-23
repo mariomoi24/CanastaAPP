@@ -8,12 +8,6 @@ import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
-/**
- * DAO para operaciones CRUD básicas de la entidad QuedanEntity.
- *
- * @created 2025-11-05
- * @modified 2025-11-05
- */
 @Dao
 interface QuedanDao {
 

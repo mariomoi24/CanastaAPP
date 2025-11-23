@@ -19,32 +19,6 @@ import com.example.canastaapp.core.presentation.ui.components.EntityCard
 import com.example.canastaapp.quedan.data.database.QuedanEntity
 import com.example.canastaapp.quedan.presentation.QuedanViewModel
 
-/**
- * Pantalla que muestra en tarjetas los registros de "quedan" creados localmente.
- *
- * Consume `listQuedan` desde el [QuedanViewModel] y renderiza cada elemento mediante
- * el componente genérico [EntityCard] con la información relevante (numero, fecha,
- * contacto, entrega y total).
- *
- * El [viewModel] debe ser proporcionado por el caller (por ejemplo usando Hilt
- * con `hiltViewModel()` en el NavHost/Activity). Esto evita dependencias directas
- * a la librería de navegación Hilt en esta pantalla.
- *
- * Usa Material3 y sigue el flujo UI -> ViewModel -> Repository.
- *
- * @created 2025-11-05
- * @modified 2025-11-13
- *
- * @param modifier Modifier para personalizar el layout desde el caller
- * @param viewModel ViewModel que expone `listQuedan` (proveer desde el caller)
- * @param onItemClick Callback cuando el usuario toca una Card; recibe la entidad seleccionada
- *
- * @example
- * ```kotlin
- * // En un NavHost/Activity
- * ListQuedanScreen(viewModel = hiltViewModel(), onItemClick = { quedan -> navigateToDetails(quedan.localId) })
- * ```
- */
 @Composable
 fun ListQuedanScreen(
     modifier: Modifier = Modifier,
@@ -64,15 +38,6 @@ fun ListQuedanScreen(
     }
 }
 
-/**
- * Tarjeta para mostrar información de un Quedan.
- *
- * Usa el componente genérico [EntityCard] para mantener consistencia visual
- * con otras pantallas de listado (ej: ProductScreen).
- *
- * @param quedan Entidad a mostrar
- * @param onClick Callback cuando el usuario toca la tarjeta
- */
 @Composable
 private fun QuedanCard(
     quedan: QuedanEntity,
