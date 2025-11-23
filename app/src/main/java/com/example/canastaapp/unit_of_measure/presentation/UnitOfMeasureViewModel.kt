@@ -9,21 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
 
-/**
- * ViewModel para gestionar el estado de unidades de medida en la UI.
- *
- * Maneja la lógica de presentación y el estado de la pantalla de unidades de medida
- * de manera reactiva y resistente a cambios de configuración.
- *
- * @created 2025-11-13
- * @modified 2025-11-13
- *
- * @example
- * ```kotlin
- * val viewModel = UnitOfMeasureViewModel()
- * val uoms by viewModel.listUnitOfMeasures.collectAsState()
- * ```
- */
+
 class UnitOfMeasureViewModel (
     private val unitOfMeasureRepository: UnitOfMeasureRepository
 ): ViewModel() {

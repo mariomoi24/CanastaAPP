@@ -1,8 +1,3 @@
-/**
- * Pantalla de la feature de unidades de medida siguiendo Clean Architecture.
- * @created 2025-11-23
- * @modified 2025-11-23
- */
 package com.example.canastaapp.unit_of_measure.presentation
 
 import androidx.compose.foundation.layout.Arrangement
@@ -24,17 +19,6 @@ import com.example.canastaapp.core.presentation.ui.components.EmptyStateMessage
 import com.example.canastaapp.core.presentation.ui.components.EntityCard
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
 
-/**
- * Pantalla que muestra en tarjetas las unidades de medida disponibles.
- * @created 2025-11-23
- * @modified 2025-11-23
- *
- * @param modifier Modifier para personalizar el layout desde el caller
- * @param viewModel ViewModel que expone listUnitOfMeasures y mantiene el estado de UI
- * @param onItemClick Callback para manejar la selección de una entidad UnitOfMeasureEntity
- * @return Unit
- * @throws IllegalStateException No lanza excepciones; etiqueta requerida para lineamientos internos
- */
 @Composable
 fun UOFScreen(
     modifier: Modifier = Modifier,
@@ -58,16 +42,6 @@ fun UOFScreen(
     }
 }
 
-/**
- * Tarjeta para mostrar información de una Unidad de Medida.
- * @created 2025-11-23
- * @modified 2025-11-23
- *
- * @param uom Entidad UnitOfMeasureEntity mostrada en la tarjeta
- * @param onClick Callback que se dispara cuando el usuario pulsa la tarjeta
- * @return Unit
- * @throws IllegalStateException No lanza excepciones; etiqueta requerida para lineamientos internos
- */
 @Composable
 private fun UnitOfMeasureCard(
     uom: UnitOfMeasureEntity,

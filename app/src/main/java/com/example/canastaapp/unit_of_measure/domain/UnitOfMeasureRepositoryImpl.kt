@@ -5,12 +5,6 @@ import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureDao
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
 import kotlinx.coroutines.flow.Flow
 
-/**
- * Implementación que asegura que la tabla de productos se reemplace por completo.
- *
- * @created 2025-11-22
- * @modified 2025-11-22
- */
 class UnitOfMeasureRepositoryImpl(
     private val unitOfMeasureDao: UnitOfMeasureDao,
 ) : UnitOfMeasureRepository {
