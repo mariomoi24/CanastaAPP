@@ -1,6 +1,5 @@
 /**
  * Gestión de la sincronización de catálogos desde la capa presentation.
- * @author Diego Rubi
  * @created 2025-11-23
  * @modified 2025-11-23
  */
@@ -20,7 +19,6 @@ import kotlinx.coroutines.launch
 
 /**
  * Vista modelo responsable de coordinar la actualización de catálogos.
- * @author Diego Rubi
  * @created 2025-11-23
  * @modified 2025-11-23
  * @param context Context proveniente de androidContext() para formatear errores.

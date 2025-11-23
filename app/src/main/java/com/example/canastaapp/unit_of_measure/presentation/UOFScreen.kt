@@ -1,3 +1,8 @@
+/**
+ * Pantalla de la feature de unidades de medida siguiendo Clean Architecture.
+ * @created 2025-11-23
+ * @modified 2025-11-23
+ */
 package com.example.canastaapp.unit_of_measure.presentation
 
 import androidx.compose.foundation.layout.Arrangement
@@ -15,33 +20,20 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.canastaapp.core.presentation.ui.components.EmptyStateMessage
 import com.example.canastaapp.core.presentation.ui.components.EntityCard
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
 
 /**
  * Pantalla que muestra en tarjetas las unidades de medida disponibles.
- *
- * Consume `listUnitOfMeasures` desde el [UnitOfMeasureViewModel] y renderiza cada elemento mediante
- * el componente genérico [EntityCard] con la información relevante (id y nombre de la unidad).
- *
- * El [viewModel] debe ser proporcionado por el caller (por ejemplo usando Hilt
- * con `hiltViewModel()` en el NavHost/Activity). Esto evita dependencias directas
- * a la librería de navegación Hilt en esta pantalla.
- *
- * Usa Material3 y sigue el flujo UI -> ViewModel -> Repository.
- *
- * @created 2025-11-13
- * @modified 2025-11-13
+ * @created 2025-11-23
+ * @modified 2025-11-23
  *
  * @param modifier Modifier para personalizar el layout desde el caller
- * @param viewModel ViewModel que expone `listUnitOfMeasures` (proveer desde el caller)
- * @param onItemClick Callback cuando el usuario toca una Card; recibe la entidad seleccionada
- *
- * @example
- * ```kotlin
- * // En un NavHost/Activity
- * UOFScreen(viewModel = viewModel(), onItemClick = { uom -> navigateToDetails(uom.id) })
- * ```
+ * @param viewModel ViewModel que expone listUnitOfMeasures y mantiene el estado de UI
+ * @param onItemClick Callback para manejar la selección de una entidad UnitOfMeasureEntity
+ * @return Unit
+ * @throws IllegalStateException No lanza excepciones; etiqueta requerida para lineamientos internos
  */
 @Composable
 fun UOFScreen(
@@ -50,6 +42,10 @@ fun UOFScreen(
     onItemClick: (UnitOfMeasureEntity) -> Unit = {}
 ) {
     val uomList by viewModel.listUnitOfMeasures.collectAsState()
+    if (uomList.isEmpty()) {
+        EmptyStateMessage(modifier = modifier)
+        return
+    }
 
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
@@ -64,12 +60,13 @@ fun UOFScreen(
 
 /**
  * Tarjeta para mostrar información de una Unidad de Medida.
+ * @created 2025-11-23
+ * @modified 2025-11-23
  *
- * Usa el componente genérico [EntityCard] para mantener consistencia visual
- * con otras pantallas de listado (ej: ProductScreen, ListQuedanScreen).
- *
- * @param uom Entidad a mostrar
- * @param onClick Callback cuando el usuario toca la tarjeta
+ * @param uom Entidad UnitOfMeasureEntity mostrada en la tarjeta
+ * @param onClick Callback que se dispara cuando el usuario pulsa la tarjeta
+ * @return Unit
+ * @throws IllegalStateException No lanza excepciones; etiqueta requerida para lineamientos internos
  */
 @Composable
 private fun UnitOfMeasureCard(
@@ -90,4 +87,3 @@ private fun UnitOfMeasureCard(
         Text(text = "ID: ${uom.id}", style = MaterialTheme.typography.bodySmall)
     }
 }
-
