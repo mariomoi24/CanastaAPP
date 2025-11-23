@@ -1,7 +1,7 @@
 package com.example.canastaapp.community.domain
 
 import com.example.canastaapp.community.data.network.Community
-import com.example.canastaapp.core.data.network.api.Endpoints
+import com.example.canastaapp.core.data.network.Endpoints
 import com.example.canastaapp.core.data.network.constructUrl
 import com.example.canastaapp.core.data.network.safeCall
 import com.example.canastaapp.core.domain.NetworkError

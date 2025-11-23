@@ -18,31 +18,6 @@ import androidx.compose.ui.unit.dp
 import com.example.canastaapp.community.data.database.CommunityEntity
 import com.example.canastaapp.core.presentation.ui.components.EntityCard
 
-/**
- * Pantalla que muestra en tarjetas las comunidades disponibles.
- *
- * Consume `listCommunities` desde el [CommunityViewModel] y renderiza cada elemento mediante
- * el componente genérico [EntityCard] con la información relevante (id y nombre de la comunidad).
- *
- * El [viewModel] debe ser proporcionado por el caller (por ejemplo usando Hilt
- * con `hiltViewModel()` en el NavHost/Activity). Esto evita dependencias directas
- * a la librería de navegación Hilt en esta pantalla.
- *
- * Usa Material3 y sigue el flujo UI -> ViewModel -> Repository.
- *
- * @created 2025-11-13
- * @modified 2025-11-13
- *
- * @param modifier Modifier para personalizar el layout desde el caller
- * @param viewModel ViewModel que expone `listCommunities` (proveer desde el caller)
- * @param onItemClick Callback cuando el usuario toca una Card; recibe la entidad seleccionada
- *
- * @example
- * ```kotlin
- * // En un NavHost/Activity
- * CommunityScreen(viewModel = viewModel(), onItemClick = { community -> navigateToDetails(community.id) })
- * ```
- */
 @Composable
 fun CommunityScreen(
     modifier: Modifier = Modifier,
@@ -62,15 +37,6 @@ fun CommunityScreen(
     }
 }
 
-/**
- * Tarjeta para mostrar información de una Comunidad.
- *
- * Usa el componente genérico [EntityCard] para mantener consistencia visual
- * con otras pantallas de listado (ej: ProductScreen, ListQuedanScreen, UOFScreen, ProducerScreen).
- *
- * @param community Entidad a mostrar
- * @param onClick Callback cuando el usuario toca la tarjeta
- */
 @Composable
 private fun CommunityCard(
     community: CommunityEntity,
