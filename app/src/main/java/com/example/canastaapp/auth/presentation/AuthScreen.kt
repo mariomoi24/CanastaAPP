@@ -21,16 +21,6 @@ import com.example.canastaapp.R
 import com.example.canastaapp.auth.data.database.AuthEntity
 import com.example.canastaapp.core.presentation.CustomOutlinedInput
 
-/**
- * Pantalla de autenticación que expone campos y flujo de validación reactiva.
- * @created 2025-11-22
- * @modified 2025-11-22
- * @param modifier Modificador para ajustar el layout
- * @param authViewModel ViewModel encargado de orquestar la lógica
- * @param onAuthSuccess Callback al confirmar credenciales válidas
- * @return Unit
- * @throws IllegalStateException si la pantalla se instancia sin ViewModel
- */
 @Composable
 fun AuthScreen(
     modifier: Modifier = Modifier,

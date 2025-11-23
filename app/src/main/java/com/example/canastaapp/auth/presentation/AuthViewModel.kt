@@ -17,15 +17,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.dsl.koinApplication
 
-/**
- * ViewModel para manejar estado de autenticación y operaciones relacionadas.
- *
- * Recibe una abstracción [AuthRepository] que encapsula el acceso a datos.
- *
- * @param repository Repositorio de autenticación inyectado
- * @created 2025-10-27
- * @modified 2025-10-31
- */
 class AuthViewModel(
     private val context: Context = koinApplication().koin.get(),
     private val repository: AuthRepository,

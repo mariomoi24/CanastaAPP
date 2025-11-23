@@ -5,14 +5,6 @@ import com.example.canastaapp.auth.data.database.AuthEntity
 import com.example.canastaapp.core.domain.ResultDatabase
 import kotlinx.coroutines.flow.Flow
 
-/**
- * Implementación de AuthRepository que delega en AuthDao.
- *
- * Aplica manejo de errores y transforma resultados de Room a [com.example.canastaapp.core.domain.ResultDatabase].
- *
- * @created 2025-10-27
- * @modified 2025-10-31
- */
 class AuthRepositoryImpl(
     private val dao: AuthDao
 ) : AuthRepository {

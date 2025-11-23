@@ -2,7 +2,7 @@ package com.example.canastaapp.auth.domain
 
 import com.example.canastaapp.auth.data.network.AuthRequest
 import com.example.canastaapp.auth.data.network.AuthResponse
-import com.example.canastaapp.core.data.network.api.Endpoints
+import com.example.canastaapp.core.data.network.Endpoints
 import com.example.canastaapp.core.data.network.constructUrl
 import com.example.canastaapp.core.data.network.safeCall
 import com.example.canastaapp.core.domain.NetworkError
