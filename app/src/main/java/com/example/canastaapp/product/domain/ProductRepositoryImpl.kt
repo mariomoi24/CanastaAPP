@@ -5,12 +5,6 @@ import com.example.canastaapp.product.data.database.ProductDao
 import com.example.canastaapp.product.data.database.ProductEntity
 import kotlinx.coroutines.flow.Flow
 
-/**
- * Implementación que asegura que la tabla de productos se reemplace por completo.
- *
- * @created 2025-11-22
- * @modified 2025-11-22
- */
 class ProductRepositoryImpl(
     private val productDao: ProductDao,
 ) : ProductRepository {

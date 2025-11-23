@@ -19,32 +19,6 @@ import com.example.canastaapp.core.presentation.ui.components.EmptyStateMessage
 import com.example.canastaapp.core.presentation.ui.components.EntityCard
 import com.example.canastaapp.product.data.database.ProductEntity
 
-/**
- * Pantalla que muestra en tarjetas los productos disponibles.
- *
- * Consume `listProducts` desde el [ProductViewModel] y renderiza cada elemento mediante
- * el componente genérico [EntityCard] con la información relevante (id, nombre,
- * precio estándar y ID de unidad de medida).
- *
- * El [viewModel] debe ser proporcionado por el caller (por ejemplo usando Hilt
- * con `hiltViewModel()` en el NavHost/Activity). Esto evita dependencias directas
- * a la librería de navegación Hilt en esta pantalla.
- *
- * Usa Material3 y sigue el flujo UI -> ViewModel -> Repository.
- *
- * @created 2025-11-13
- * @modified 2025-11-13
- *
- * @param modifier Modifier para personalizar el layout desde el caller
- * @param viewModel ViewModel que expone `listProducts` (proveer desde el caller)
- * @param onItemClick Callback cuando el usuario toca una Card; recibe la entidad seleccionada
- *
- * @example
- * ```kotlin
- * // En un NavHost/Activity
- * ProductScreen(viewModel = viewModel(), onItemClick = { product -> navigateToDetails(product.id) })
- * ```
- */
 @Composable
 fun ProductScreen(
     modifier: Modifier = Modifier,
@@ -67,15 +41,6 @@ fun ProductScreen(
     }
 }
 
-/**
- * Tarjeta para mostrar información de un Producto.
- *
- * Usa el componente genérico [EntityCard] para mantener consistencia visual
- * con otras pantallas de listado (ej: ListQuedanScreen).
- *
- * @param product Entidad a mostrar
- * @param onClick Callback cuando el usuario toca la tarjeta
- */
 @Composable
 private fun ProductCard(
     product: ProductEntity,

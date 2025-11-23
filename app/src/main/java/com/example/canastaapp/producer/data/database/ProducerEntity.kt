@@ -4,20 +4,6 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-/**
- * Entidad Room para representar un productor (res.partner filtrado por is_productor=true).
- *
- * Incluye los campos mínimos: id, name, communityId y isProducer. La bandera `isProducer` permite
- * identificar la entidad como productor según el filtro del backend.
- *
- * @created 2025-10-31
- * @modified 2025-11-13
- *
- * @example
- * ```kotlin
- * val producer = ProducerEntity(id = 1L, name = "Juan", communityId = 5L, isProducer = true)
- * ```
- */
 @Entity(tableName = "producers")
 data class ProducerEntity(
     @PrimaryKey

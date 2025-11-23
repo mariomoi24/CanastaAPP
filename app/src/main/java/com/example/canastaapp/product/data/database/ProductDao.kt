@@ -6,12 +6,6 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
-/**
- * DAO para operaciones CRUD básicas sobre productos (ProductEntity)
- *
- * @created 2025-11-22
- * @modified 2025-11-22
- */
 @Dao
 interface ProductDao {
 

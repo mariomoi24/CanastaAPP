@@ -9,21 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
 
-/**
- * ViewModel para gestionar el estado de productos en la UI.
- *
- * Maneja la lógica de presentación y el estado de la pantalla de productos
- * de manera reactiva y resistente a cambios de configuración.
- *
- * @created 2025-11-13
- * @modified 2025-11-13
- *
- * @example
- * ```kotlin
- * val viewModel = ProductViewModel()
- * val products by viewModel.listProducts.collectAsState()
- * ```
- */
+
 class ProductViewModel(
     private val productRepository: ProductRepository
 ) : ViewModel() {

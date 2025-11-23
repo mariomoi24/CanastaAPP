@@ -1,13 +1,7 @@
-/**
- * Capa remota que consulta `product.template` con `_fields` para traer solo
- * los campos necesarios desde el backend.
- * @created 2025-11-22
- * @modified 2025-11-22
- */
 package com.example.canastaapp.product.domain
 
+import com.example.canastaapp.core.data.network.Endpoints
 import com.example.canastaapp.core.data.network.PaginatedResponse
-import com.example.canastaapp.core.data.network.api.Endpoints
 import com.example.canastaapp.core.data.network.constructUrl
 import com.example.canastaapp.core.data.network.safeCall
 import com.example.canastaapp.core.domain.NetworkError
@@ -23,20 +17,10 @@ import io.ktor.http.HttpHeaders
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonPrimitive
 
-/**
- * Implementación remota de `ProductDataSource` que utiliza `HttpClient` y `_fields`
- * para traer los productos concretos.
- */
+
 class RemoteProductDataSource(
     private val httpsClient: HttpClient,
 ) : ProductDataSource {
-    /**
-     * Solicita productos filtrando por `_fields` y usando el `Bearer token` en la cabecera.
-     * @param token Bearer token válido para la API
-     * @return `Result` con la lista de `ProductEntity`
-     * @throws NetworkError cuando `safeCall` detecta fallos de red o autenticación
-     * @sample RemoteProductDataSource.getAllSample
-     */
     override suspend fun getAll(token: String): Result<PaginatedResponse<ProductEntity>, NetworkError> {
         require(token.isNotBlank()) { "Bearer token inválido" }
         return safeCall<PaginatedResponse<Product>> {

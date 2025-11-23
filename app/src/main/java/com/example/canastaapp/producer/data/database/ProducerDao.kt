@@ -6,12 +6,6 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
-/**
- * DAO para operaciones CRUD básicas sobre productores (ProducerEntity)
- *
- * @created 2025-10-31
- * @modified 2025-10-31
- */
 @Dao
 interface ProducerDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)

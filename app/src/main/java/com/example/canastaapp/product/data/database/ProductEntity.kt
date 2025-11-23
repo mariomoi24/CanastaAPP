@@ -4,14 +4,6 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-/**
- * Entidad Room para representar un producto.
- *
- * Campos: id (Long), name (String), standardPrice (Double), uomId (Long)
- *
- * @created 2025-10-31
- * @modified 2025-11-13
- */
 @Entity(tableName = "product")
 data class ProductEntity(
     @PrimaryKey
