@@ -17,33 +17,6 @@ import androidx.compose.ui.unit.dp
 import com.example.canastaapp.auth.data.database.AuthEntity
 import com.example.canastaapp.auth.presentation.AuthViewModel
 
-/**
- * Pantalla principal (Home) que muestra acciones principales como tarjetas en una sola columna.
- *
- * Dispone las acciones en una columna centrada, con tarjetas más grandes y mayor separación
- * para mejorar la accesibilidad y legibilidad en dispositivos móviles.
- *
- * @created 2025-10-27
- * @modified 2025-10-27
- */
-
-/**
- * Composable que renderiza la pantalla Home con acciones en tarjetas grandes (una columna).
- *
- * Ahora soporta elementos con estado dual: si `item.toggleStateProvider` está presente
- * y devuelve `true`, se usará la versión alterna del item (altLabel/altIcon/altColor/altAction).
- * Esto permite, por ejemplo, cambiar la tarjeta de "Autenticarse" a "Cerrar sesión" según
- * el estado de autenticación del usuario.
- *
- * @param modifier Modifier opcional para personalizar la disposición
- * @param items Lista de `HomeActionItem` (soporta dual-state)
- * @param authViewModel ViewModel de autenticación para consultar estado si es necesario
- *
- * @example
- * ```kotlin
- * HomeScreen(items = defaultHomeItems(homeActionsList(navController, {}), authViewModel = authViewModel))
- * ```
- */
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,

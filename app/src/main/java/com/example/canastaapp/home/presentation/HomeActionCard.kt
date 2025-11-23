@@ -27,24 +27,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/**
- * Tarjeta de acción para la pantalla Home.
- *
- * Muestra un icono a la izquierda y el texto de la acción a la derecha.
- * Usa Material3 Card con esquinas redondeadas y elevación ligera.
- *
- * @param label Texto que describe la acción
- * @param icon Icono representativo de la acción
- * @param backgroundColor Color de fondo de la tarjeta (usado para el icono y acento)
- * @param onClick Callback cuando la tarjeta es pulsada
- * @param modifier Modifier opcional
- * @param height Altura de la tarjeta (por defecto 72.dp)
- *
- * @example
- * ```kotlin
- * HomeActionCard("Crear", Icons.Filled.Add, Color.Green, onClick = { /*...*/ })
- * ```
- */
 @Composable
 fun HomeActionCard(
     label: String,
