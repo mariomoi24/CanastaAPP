@@ -21,6 +21,8 @@ import com.example.canastaapp.delivery.domain.RemoteDeliveryDataSource
 import com.example.canastaapp.delivery.presentation.DeliveryViewModel
 import com.example.canastaapp.producer.data.database.ProducerDao
 import com.example.canastaapp.producer.domain.ProducerDataSource
+import com.example.canastaapp.producer.domain.ProducerRepository
+import com.example.canastaapp.producer.domain.ProducerRepositoryImpl
 import com.example.canastaapp.producer.domain.RemoteProducerDataSource
 import com.example.canastaapp.producer.presentation.ProducerViewModel
 import com.example.canastaapp.product.data.database.ProductDao
@@ -77,6 +79,9 @@ object KoinAppModule {
         singleOf(::QuedanRepositoryImpl).bind<QuedanRepository>()
         singleOf(::ProductRepositoryImpl).bind<ProductRepository>()
         singleOf(::UnitOfMeasureRepositoryImpl).bind<UnitOfMeasureRepository>()
+        singleOf(::ProducerRepositoryImpl).bind<ProducerRepository>()
+        // Community
+        // Delivery
     }
 
     val netWorking = module {
