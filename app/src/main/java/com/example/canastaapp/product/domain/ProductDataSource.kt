@@ -1,10 +1,10 @@
 package com.example.canastaapp.product.domain
 
 import com.example.canastaapp.core.data.network.PaginatedResponse
-import com.example.canastaapp.product.data.network.Product
 import com.example.canastaapp.core.domain.NetworkError
 import com.example.canastaapp.core.domain.Result
 import com.example.canastaapp.product.data.database.ProductEntity
+import com.example.canastaapp.product.data.network.Product
 
 /**
  * Contrato para la obtención de productos (Product)

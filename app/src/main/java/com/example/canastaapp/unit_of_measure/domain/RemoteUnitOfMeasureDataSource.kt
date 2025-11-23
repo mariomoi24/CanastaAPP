@@ -1,14 +1,17 @@
 package com.example.canastaapp.unit_of_measure.domain
 
-import com.example.canastaapp.unit_of_measure.data.network.UnitOfMeasure
 import com.example.canastaapp.core.data.network.api.Endpoints
 import com.example.canastaapp.core.data.network.constructUrl
 import com.example.canastaapp.core.data.network.safeCall
 import com.example.canastaapp.core.domain.NetworkError
 import com.example.canastaapp.core.domain.Result
 import com.example.canastaapp.core.domain.map
+import com.example.canastaapp.unit_of_measure.data.network.UnitOfMeasure
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
+import io.ktor.client.request.headers
+import io.ktor.client.request.url
+import io.ktor.http.HttpHeaders
 
 /**
  * Implementación remota de UnitOfMeasureDataSource que obtiene las unidades desde la API
@@ -32,11 +35,16 @@ import io.ktor.client.request.get
 class RemoteUnitOfMeasureDataSource(
     private val httpsClient: HttpClient,
 ) : UnitOfMeasureDataSource {
-    override suspend fun getAll(): Result<List<UnitOfMeasure>, NetworkError> {
+    override suspend fun getAll(token:String): Result<List<UnitOfMeasure>, NetworkError> {
+        require(token.isNotBlank()) { "Bearer token inválido" }
+
         return safeCall<List<UnitOfMeasure>> {
-            httpsClient.get(
-                urlString = constructUrl(Endpoints.UNITS_OF_MEASURE + "?fields=${Endpoints.Fields.UOM_FIELDS}"),
-            )
+            httpsClient.get{
+                url( constructUrl(Endpoints.UNITS_OF_MEASURE + "?fields=${Endpoints.Fields.UOM_FIELDS}"))
+                headers {
+                    append(HttpHeaders.Authorization, "Bearer $token")
+                }
+            }
         }.map { response ->
             response
         }

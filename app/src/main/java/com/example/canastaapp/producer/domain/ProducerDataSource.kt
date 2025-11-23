@@ -1,8 +1,8 @@
 package com.example.canastaapp.producer.domain
 
-import com.example.canastaapp.producer.data.network.Producer
 import com.example.canastaapp.core.domain.NetworkError
 import com.example.canastaapp.core.domain.Result
+import com.example.canastaapp.producer.data.network.Producer
 
 /**
  * Contrato para la obtención de productores (Producer)

@@ -40,6 +40,8 @@ import com.example.canastaapp.quedan.presentation.QuedanViewModel
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureDao
 import com.example.canastaapp.unit_of_measure.domain.RemoteUnitOfMeasureDataSource
 import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureDataSource
+import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureRepository
+import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureRepositoryImpl
 import com.example.canastaapp.unit_of_measure.presentation.UnitOfMeasureViewModel
 import io.ktor.client.engine.cio.CIO
 import org.koin.android.ext.koin.androidContext
@@ -82,6 +84,7 @@ object KoinAppModule {
         singleOf(::AuthRepositoryImpl).bind<AuthRepository>()
         singleOf(::QuedanRepositoryImpl).bind<QuedanRepository>()
         singleOf(::ProductRepositoryImpl).bind<ProductRepository>()
+        singleOf(::UnitOfMeasureRepositoryImpl).bind<UnitOfMeasureRepository>()
     }
 
     val netWorking = module {

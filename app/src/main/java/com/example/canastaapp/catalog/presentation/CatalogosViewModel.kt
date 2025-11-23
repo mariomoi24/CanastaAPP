@@ -14,6 +14,8 @@ import com.example.canastaapp.core.domain.onSuccess
 import com.example.canastaapp.core.presentation.toString
 import com.example.canastaapp.product.domain.ProductDataSource
 import com.example.canastaapp.product.domain.ProductRepository
+import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureDataSource
+import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureRepository
 import kotlinx.coroutines.launch
 
 /**
@@ -32,6 +34,9 @@ class CatalogosViewModel(
     context: Context,
     private val productSource: ProductDataSource,
     private val productRepository: ProductRepository,
+    private val unitOfMeasureSource: UnitOfMeasureDataSource,
+    private val unitOfMeasureRepository: UnitOfMeasureRepository,
+
 ) : ViewModel() {
 
     private val appContext: Context = context.applicationContext
@@ -51,15 +56,49 @@ class CatalogosViewModel(
     ) {
         require(token.isNotBlank()) { "Token inválido para sincronizar catálogos" }
         viewModelScope.launch {
-            productSource
-                .getAll(token)
-                .onSuccess { result ->
-                    val productList = result.content
-                    productRepository.clearAndInsert(productList)
-                    onSuccess()
-                }.onError { failure ->
-                    onError(failure.toString(appContext))
-                }
+            getAllProcut(
+                token = token,
+                onSuccess,
+                onError,
+            )
+            getAllUOM(
+                token = token,
+                onSuccess,
+                onError,
+            )
         }
+    }
+
+    suspend fun getAllProcut(
+        token: String,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit,
+    ) {
+        productSource
+            .getAll(token)
+            .onSuccess { result ->
+                val productList = result.content
+                productRepository.clearAndInsert(productList)
+                onSuccess()
+            }.onError { failure ->
+                onError(failure.toString(appContext))
+            }
+    }
+
+    suspend fun getAllUOM(
+        token: String,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit,
+    ) {
+        unitOfMeasureSource
+            .getAll(token)
+            .onSuccess {
+//                val uomList = it.content
+//                unitOfMeasureRepository.clearAndInsert(uomList)
+                onSuccess()
+            }
+            .onError { failure ->
+                onError(failure.toString(appContext))
+            }
     }
 }

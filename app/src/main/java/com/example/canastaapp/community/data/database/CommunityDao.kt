@@ -1,12 +1,9 @@
 package com.example.canastaapp.community.data.database
 
 import androidx.room.Dao
-import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import androidx.room.Update
-import com.example.canastaapp.product.data.database.ProductEntity
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -21,8 +18,9 @@ import kotlinx.coroutines.flow.Flow
 interface CommunityDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(list: List<CommunityEntity>)
+
     @Query("SELECT * FROM communities")
-    suspend fun getAll(): Flow<List<CommunityEntity>>
+    fun getAll(): Flow<List<CommunityEntity>>
 
     @Query("DELETE FROM communities")
     suspend fun clearAll()

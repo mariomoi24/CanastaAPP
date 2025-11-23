@@ -1,8 +1,8 @@
 package com.example.canastaapp.unit_of_measure.domain
 
-import com.example.canastaapp.unit_of_measure.data.network.UnitOfMeasure
 import com.example.canastaapp.core.domain.NetworkError
 import com.example.canastaapp.core.domain.Result
+import com.example.canastaapp.unit_of_measure.data.network.UnitOfMeasure
 
 /**
  * Contrato para la obtención de unidades de medida (UnitOfMeasure)
@@ -30,6 +30,6 @@ interface UnitOfMeasureDataSource {
      * }
      * ```
      */
-    suspend fun getAll(): Result<List<UnitOfMeasure>, NetworkError>
+    suspend fun getAll(token:String): Result<List<UnitOfMeasure>, NetworkError>
 }
 

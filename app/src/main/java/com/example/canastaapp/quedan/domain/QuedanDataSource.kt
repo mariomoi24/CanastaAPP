@@ -1,8 +1,8 @@
 package com.example.canastaapp.quedan.domain
 
-import com.example.canastaapp.quedan.data.network.Quedan
 import com.example.canastaapp.core.domain.NetworkError
 import com.example.canastaapp.core.domain.Result
+import com.example.canastaapp.quedan.data.network.Quedan
 
 /**
  * Contrato para la obtención de quedan (Quedan)
