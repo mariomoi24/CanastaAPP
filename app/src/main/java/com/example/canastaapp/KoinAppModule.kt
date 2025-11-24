@@ -10,6 +10,8 @@ import com.example.canastaapp.auth.presentation.AuthViewModel
 import com.example.canastaapp.catalog.presentation.CatalogosViewModel
 import com.example.canastaapp.community.data.database.CommunityDao
 import com.example.canastaapp.community.domain.CommunityDataSource
+import com.example.canastaapp.community.domain.CommunityRepository
+import com.example.canastaapp.community.domain.CommunityRepositoryImpl
 import com.example.canastaapp.community.domain.RemoteCommunityDataSource
 import com.example.canastaapp.community.presentation.CommunityViewModel
 import com.example.canastaapp.core.data.database.AppDatabase
@@ -17,6 +19,8 @@ import com.example.canastaapp.core.data.network.HttpClientFactory
 import com.example.canastaapp.core.presentation.NavHostViewModel
 import com.example.canastaapp.delivery.data.database.DeliveryDao
 import com.example.canastaapp.delivery.domain.DeliveryDataSource
+import com.example.canastaapp.delivery.domain.DeliveryRepository
+import com.example.canastaapp.delivery.domain.DeliveryRepositoryImpl
 import com.example.canastaapp.delivery.domain.RemoteDeliveryDataSource
 import com.example.canastaapp.delivery.presentation.DeliveryViewModel
 import com.example.canastaapp.producer.data.database.ProducerDao
@@ -80,8 +84,8 @@ object KoinAppModule {
         singleOf(::ProductRepositoryImpl).bind<ProductRepository>()
         singleOf(::UnitOfMeasureRepositoryImpl).bind<UnitOfMeasureRepository>()
         singleOf(::ProducerRepositoryImpl).bind<ProducerRepository>()
-        // Community
-        // Delivery
+        singleOf(::CommunityRepositoryImpl).bind<CommunityRepository>()
+        singleOf(::DeliveryRepositoryImpl).bind<DeliveryRepository>()
     }
 
     val netWorking = module {

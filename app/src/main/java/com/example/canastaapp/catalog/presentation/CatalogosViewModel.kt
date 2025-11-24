@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.canastaapp.core.domain.onError
 import com.example.canastaapp.core.domain.onSuccess
 import com.example.canastaapp.core.presentation.toString
+import com.example.canastaapp.producer.domain.ProducerDataSource
+import com.example.canastaapp.producer.domain.ProducerRepository
 import com.example.canastaapp.product.domain.ProductDataSource
 import com.example.canastaapp.product.domain.ProductRepository
 import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureDataSource
@@ -18,8 +20,10 @@ class CatalogosViewModel(
     private val productRepository: ProductRepository,
     private val unitOfMeasureSource: UnitOfMeasureDataSource,
     private val unitOfMeasureRepository: UnitOfMeasureRepository,
+    private val producerSource: ProducerDataSource,
+    private val producerRepository: ProducerRepository,
 
-) : ViewModel() {
+    ) : ViewModel() {
 
     private val appContext: Context = context.applicationContext
     fun onUpdateCatalogs(
@@ -68,6 +72,23 @@ class CatalogosViewModel(
             .onSuccess {
                 val uomList = it.content
                 unitOfMeasureRepository.clearAndInsert(uomList)
+                onSuccess()
+            }
+            .onError { failure ->
+                onError(failure.toString(appContext))
+            }
+    }
+
+    suspend fun producerSource(
+        token: String,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit,
+    ){
+        producerSource
+            .getAll()
+            .onSuccess {
+                val producerList = it.content
+                producerRepository.clearAndInsert(producerList)
                 onSuccess()
             }
             .onError { failure ->
