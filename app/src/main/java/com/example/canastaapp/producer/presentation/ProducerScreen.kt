@@ -15,6 +15,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.canastaapp.core.presentation.ui.components.EmptyStateMessage
 import com.example.canastaapp.core.presentation.ui.components.EntityCard
 import com.example.canastaapp.producer.data.database.ProducerEntity
 
@@ -25,7 +26,10 @@ fun ProducerScreen(
     onItemClick: (ProducerEntity) -> Unit = {}
 ) {
     val producerList by viewModel.listProducers.collectAsState()
-
+    if (producerList.isEmpty()) {
+        EmptyStateMessage(modifier = modifier)
+        return
+    }
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(16.dp),
