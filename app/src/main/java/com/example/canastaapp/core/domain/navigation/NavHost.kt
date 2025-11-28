@@ -124,6 +124,13 @@ fun NavHost(
                                         inclusive = true
                                     }
                                 }
+                            },
+                            onGuestAccess = {
+                                navController.navigate(AppRoutes.HOME) {
+                                    popUpTo(AppRoutes.AUTH) {
+                                        inclusive = true
+                                    }
+                                }
                             }
                         )
                     }
@@ -186,17 +193,17 @@ fun NavHost(
                                     }
                                 }
                             },
-                            onSaveSettings = { database, ip ->
+                            onSaveSettings = { database, ip, port ->
                                 Toast.makeText(
                                     context,
-                                    "Configuración guardada: DB=$database, IP=$ip",
+                                    "Configuración guardada: DB=$database, IP=$ip, Port=$port",
                                     Toast.LENGTH_SHORT
                                 ).show()
                             },
-                            onTestConnection = { ip ->
+                            onTestConnection = { ip, port ->
                                 Toast.makeText(
                                     context,
-                                    "Probando conexión a $ip...",
+                                    "Probando conexión a $ip:$port...",
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }

@@ -14,6 +14,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LocalShipping
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -90,6 +96,7 @@ fun CatalogosScreen(
             // Botón principal de actualización
             StyledButton(
                 text = "Actualizar catálogos",
+                icon = Icons.Default.Refresh,
                 background = Color(0xFFc68a1a),
                 onClick = {
                     if (token != null) {
@@ -116,6 +123,7 @@ fun CatalogosScreen(
             // Otros botones verdes - Navegación a pantallas específicas
             StyledButton(
                 text = "Productos",
+                icon = Icons.Default.ShoppingCart,
                 background = Color(0xFF2ECC40),
                 onClick = { navController.navigate(AppRoutes.PRODUCT) },
                 modifier = buttonModifier
@@ -123,6 +131,7 @@ fun CatalogosScreen(
 
             StyledButton(
                 text = "Productores",
+                icon = Icons.Default.Person,
                 background = Color(0xFF2ECC40),
                 onClick = { navController.navigate(AppRoutes.PRODUCTORS) },
                 modifier = buttonModifier
@@ -130,6 +139,7 @@ fun CatalogosScreen(
 
             StyledButton(
                 text = "Comunidades",
+                icon = Icons.Default.Home,
                 background = Color(0xFF2ECC40),
                 onClick = { navController.navigate(AppRoutes.COMUNITY) },
                 modifier = buttonModifier
@@ -137,6 +147,7 @@ fun CatalogosScreen(
 
             StyledButton(
                 text = "Entregas",
+                icon = Icons.Default.LocalShipping,
                 background = Color(0xFF2ECC40),
                 onClick = { navController.navigate(AppRoutes.DELIVERY) },
                 modifier = buttonModifier
@@ -144,6 +155,7 @@ fun CatalogosScreen(
 
             StyledButton(
                 text = "Unidades de medida",
+                icon = Icons.Default.Build,
                 background = Color(0xFF2ECC40),
                 onClick = { navController.navigate(AppRoutes.UNIT_OF_MEASURE) },
                 modifier = buttonModifier
@@ -155,6 +167,7 @@ fun CatalogosScreen(
 @Composable
 private fun StyledButton(
     text: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
     background: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -165,13 +178,21 @@ private fun StyledButton(
         shape = RoundedCornerShape(8.dp),
         colors = ButtonDefaults.buttonColors(containerColor = background)
     ) {
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = Color.Black,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.size(8.dp))
+        }
         Text(
             text = text,
             fontSize = 16.sp,
             fontWeight = FontWeight.Medium,
             color = Color.Black,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth()
+            textAlign = TextAlign.Center
         )
     }
 }

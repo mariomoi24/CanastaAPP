@@ -50,7 +50,7 @@ class AuthViewModel(
     ) {
         val login = AuthRequest(
             method = "credentials",
-            database = "canasta_campesina",
+            database = "canasta_campesina_test",
             username = entity.username,
             password = entity.token
         )

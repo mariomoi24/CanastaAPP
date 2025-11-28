@@ -24,7 +24,7 @@ android {
 
     buildTypes {
         debug {
-            buildConfigField("String", "BASE_URL", "\"http://10.168.38.227:7069/\"")
+            buildConfigField("String", "BASE_URL", "\"http://164.90.144.145:7010/\"")
         }
         release {
             isMinifyEnabled = false
@@ -32,7 +32,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "BASE_URL", "\"http://110.168.38.227:7069/\"")
+            buildConfigField("String", "BASE_URL", "\"http://1164.90.144.145:7010/\"")
         }
     }
     compileOptions {

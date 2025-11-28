@@ -12,9 +12,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Router
+import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -29,7 +35,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -38,11 +47,12 @@ import androidx.compose.ui.unit.sp
 fun SettingScreen(
     modifier: Modifier = Modifier,
     onBack: () -> Unit = {},
-    onSaveSettings: (database: String, ip: String) -> Unit = { _, _ -> },
-    onTestConnection: (ip: String) -> Unit = {}
+    onSaveSettings: (database: String, ip: String, port: String) -> Unit = { _, _, _ -> },
+    onTestConnection: (ip: String, port: String) -> Unit = { _, _ -> }
 ) {
     val databaseState = remember { mutableStateOf(TextFieldValue("")) }
     val ipState = remember { mutableStateOf(TextFieldValue("")) }
+    val portState = remember { mutableStateOf(TextFieldValue("")) }
     val scrollState = rememberScrollState()
 
     Column(
@@ -81,53 +91,36 @@ fun SettingScreen(
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        // Sección de Base de Datos
-        SettingSection(
-            title = "Base de datos",
-            content = {
-                OutlinedTextField(
-                    value = databaseState.value,
-                    onValueChange = { databaseState.value = it },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(56.dp),
-                    placeholder = { Text("Nombre de la base de datos") },
-                    shape = RoundedCornerShape(8.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Color(0xFF2ECC40),
-                        unfocusedBorderColor = Color(0xFFE0E0E0),
-                        focusedContainerColor = Color(0xFFFAF8F3),
-                        unfocusedContainerColor = Color(0xFFFAF8F3)
-                    ),
-                    textStyle = MaterialTheme.typography.bodyMedium
-                )
-            }
-        )
+        // Form Fields
+        Column(
+            verticalArrangement = Arrangement.spacedBy(20.dp)
+        ) {
+            StyledSettingTextField(
+                value = databaseState.value,
+                onValueChange = { databaseState.value = it },
+                label = "Base de datos",
+                placeholder = "Nombre de la base de datos",
+                icon = Icons.Default.Storage
+            )
 
-        Spacer(modifier = Modifier.height(24.dp))
+            StyledSettingTextField(
+                value = ipState.value,
+                onValueChange = { ipState.value = it },
+                label = "IP",
+                placeholder = "192.168.1.1",
+                icon = Icons.Default.Dns,
+                keyboardType = KeyboardType.Uri
+            )
 
-        // Sección de IP
-        SettingSection(
-            title = "IP",
-            content = {
-                OutlinedTextField(
-                    value = ipState.value,
-                    onValueChange = { ipState.value = it },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(56.dp),
-                    placeholder = { Text("192.168.1.1") },
-                    shape = RoundedCornerShape(8.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Color(0xFF2ECC40),
-                        unfocusedBorderColor = Color(0xFFE0E0E0),
-                        focusedContainerColor = Color(0xFFFAF8F3),
-                        unfocusedContainerColor = Color(0xFFFAF8F3)
-                    ),
-                    textStyle = MaterialTheme.typography.bodyMedium
-                )
-            }
-        )
+            StyledSettingTextField(
+                value = portState.value,
+                onValueChange = { portState.value = it },
+                label = "Puerto",
+                placeholder = "8080",
+                icon = Icons.Default.Router,
+                keyboardType = KeyboardType.Number
+            )
+        }
 
         Spacer(modifier = Modifier.height(32.dp))
 
@@ -142,15 +135,17 @@ fun SettingScreen(
             // Botón Probar conexión (Verde - Estilo Canasta)
             ElegantButton(
                 text = "Probar conexión",
+                icon = Icons.Default.Refresh,
                 backgroundColor = Color(0xFF2ECC40),
-                onClick = { onTestConnection(ipState.value.text) }
+                onClick = { onTestConnection(ipState.value.text, portState.value.text) }
             )
 
             // Botón Guardar (Ámbar - Estilo Actualización)
             ElegantButton(
                 text = "Guardar",
+                icon = Icons.Default.Check,
                 backgroundColor = Color(0xFFc68a1a),
-                onClick = { onSaveSettings(databaseState.value.text, ipState.value.text) }
+                onClick = { onSaveSettings(databaseState.value.text, ipState.value.text, portState.value.text) }
             )
         }
 
@@ -159,27 +154,50 @@ fun SettingScreen(
 }
 
 @Composable
-private fun SettingSection(
-    title: String,
-    content: @Composable () -> Unit
+private fun StyledSettingTextField(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    label: String,
+    placeholder: String,
+    icon: ImageVector,
+    keyboardType: KeyboardType = KeyboardType.Text
 ) {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Text(
-            text = title,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-            color = Color(0xFF666666)
-        )
-        content()
-    }
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label) },
+        placeholder = { Text(placeholder, color = Color.Gray) },
+        leadingIcon = {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = Color(0xFF666666)
+            )
+        },
+        modifier = Modifier
+            .fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = Color(0xFF2ECC40),
+            unfocusedBorderColor = Color(0xFFE0E0E0),
+            focusedContainerColor = Color(0xFFFAF8F3),
+            unfocusedContainerColor = Color(0xFFFAF8F3),
+            focusedLabelColor = Color(0xFF2ECC40),
+            cursorColor = Color(0xFF2ECC40)
+        ),
+        keyboardOptions = KeyboardOptions(
+            keyboardType = keyboardType,
+            imeAction = ImeAction.Next
+        ),
+        singleLine = true,
+        textStyle = MaterialTheme.typography.bodyMedium
+    )
 }
 
 @Composable
 private fun ElegantButton(
     text: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
     backgroundColor: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -196,6 +214,15 @@ private fun ElegantButton(
             pressedElevation = 4.dp
         )
     ) {
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = Color.Black,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.size(8.dp))
+        }
         Text(
             text = text,
             fontSize = 16.sp,
@@ -204,4 +231,3 @@ private fun ElegantButton(
         )
     }
 }
-
