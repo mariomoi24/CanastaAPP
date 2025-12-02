@@ -19,25 +19,27 @@ object Endpoints {
 
     //Párametros de campos
     object Fields {
+        const val BASE = "?_fields="
+
         // Productos
-        const val PRODUCT_FIELDS = "id,name,uom_id"
+        const val PRODUCT_FIELDS = BASE + "id,name,uom_id"
 
         // Productores
-        const val PRODUCER_FIELDS = "id,name,comunidad_id"
+        const val PRODUCER_FIELDS = BASE + "id,name,comunidad_id"
 
         // Comunidades
-        const val COMMUNITY_FIELDS = "id,nombre"
+        const val COMMUNITY_FIELDS = BASE + "id,nombre"
 
         // Entregas
-        const val DELIVERY_FIELDS = "id,nombre"
+        const val DELIVERY_FIELDS = BASE + "id,nombre"
 
         // Unidades de medida
-        const val UOM_FIELDS = "id,name,category_id"
+        const val UOM_FIELDS = BASE + "id,name,category_id"
     }
 
     // Headers
     const val AUTH_HEADER = "Authorization"
-    const val BEARER = "Bearer"
+    const val BEARER = "Bearer "
     const val CONTENT_TYPE_HEADER = "Content-Type"
     const val JSON_CONTENT_TYPE = "application/json"
 

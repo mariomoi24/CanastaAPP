@@ -60,18 +60,11 @@ private fun ProducerCard(
         Row(modifier = Modifier.fillMaxWidth()) {
             Text(text = "Productor #${producer.id}", style = MaterialTheme.typography.titleMedium)
         }
-
         Spacer(modifier = Modifier.height(6.dp))
-
         Text(text = "Nombre: ${producer.name}")
-        if (producer.communityId != null) {
-            Text(text = "Comunidad ID: ${producer.communityId}")
-        }
-        Text(text = "Es Productor: ${if (producer.isProducer) "Sí" else "No"}")
-
         Spacer(modifier = Modifier.height(8.dp))
-
-        Text(text = "ID: ${producer.id}", style = MaterialTheme.typography.bodySmall)
+        Text(text = "Es Productor: ${if (producer.communityId) "Sí" else "No"}")
+        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 

@@ -21,12 +21,11 @@ class RemoteUnitOfMeasureDataSource(
 ) : UnitOfMeasureDataSource {
     override suspend fun getAll(token: String): Result<PaginatedResponse<UnitOfMeasureEntity>, NetworkError> {
         require(token.isNotBlank()) { "Bearer token inválido" }
-
         return safeCall<PaginatedResponse<UnitOfMeasure>> {
             httpsClient.get {
-                url(constructUrl(Endpoints.UNITS_OF_MEASURE + "?fields=${Endpoints.Fields.UOM_FIELDS}"))
+                url(constructUrl(Endpoints.UNITS_OF_MEASURE + Endpoints.Fields.UOM_FIELDS))
                 headers {
-                    append(HttpHeaders.Authorization, "Bearer $token")
+                    append(HttpHeaders.Authorization, Endpoints.BEARER + token)
                 }
             }
         }.map { response ->

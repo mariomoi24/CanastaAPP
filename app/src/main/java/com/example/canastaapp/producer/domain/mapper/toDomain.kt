@@ -23,8 +23,7 @@ private fun Producer.toDomain(): ProducerEntity {
     return ProducerEntity(
         id = id.toLong(),
         name = name,
-        communityId = if (comunidad_id) 1L else null,
-        isProducer = true
+        communityId = comunidad_id
     )
 }
 

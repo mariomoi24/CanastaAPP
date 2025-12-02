@@ -12,15 +12,22 @@ import com.example.canastaapp.delivery.data.network.Delivery
 import com.example.canastaapp.delivery.domain.mapper.toDomain
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
+import io.ktor.client.request.url
+import io.ktor.http.HttpHeaders
+import io.ktor.http.headers
 
 class RemoteDeliveryDataSource(
     private val httpsClient: HttpClient,
 ) : DeliveryDataSource {
     override suspend fun getAll(token: String): Result<PaginatedResponse<DeliveryEntity>, NetworkError> {
+        require(token.isNotBlank()) { "Bearer token inválido" }
         return safeCall<PaginatedResponse<Delivery>> {
-            httpsClient.get(
-                urlString = constructUrl(Endpoints.DELIVERIES + "?fields=${Endpoints.Fields.DELIVERY_FIELDS}"),
-            )
+            httpsClient.get {
+                url(constructUrl(Endpoints.DELIVERIES) + Endpoints.Fields.DELIVERY_FIELDS)
+                headers {
+                    append(HttpHeaders.Authorization, Endpoints.BEARER + token)
+                }
+            }
         }.map { response ->
             response.toDomain()
         }

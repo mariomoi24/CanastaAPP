@@ -14,8 +14,5 @@ data class ProducerEntity(
     val name: String,
 
     @ColumnInfo(name = "comunidad_id")
-    val communityId: Long? = null,
-
-    @ColumnInfo(name = "is_productor")
-    val isProducer: Boolean = true
+    val communityId: Boolean = true
 )

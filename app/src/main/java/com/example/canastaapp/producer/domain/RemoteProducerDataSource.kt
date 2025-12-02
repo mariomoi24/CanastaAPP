@@ -23,9 +23,9 @@ class RemoteProducerDataSource(
         require(token.isNotBlank()) { "Bearer token inválido" }
         return safeCall<PaginatedResponse<Producer>> {
             httpsClient.get {
-                url(constructUrl(Endpoints.PRODUCERS + "?fields=${Endpoints.Fields.PRODUCER_FIELDS}"))
+                url(constructUrl(Endpoints.PRODUCERS) + Endpoints.Fields.PRODUCER_FIELDS)
                 headers {
-                    append(HttpHeaders.Authorization, "Bearer $token")
+                    append(HttpHeaders.Authorization, Endpoints.BEARER + token)
                 }
             }
         }.map { response ->
