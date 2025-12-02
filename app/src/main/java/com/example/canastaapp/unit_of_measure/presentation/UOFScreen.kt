@@ -15,6 +15,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.canastaapp.core.presentation.CatalogosBaseLayout
 import com.example.canastaapp.core.presentation.ui.components.EmptyStateMessage
 import com.example.canastaapp.core.presentation.ui.components.EntityCard
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
@@ -23,22 +24,28 @@ import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
 fun UOFScreen(
     modifier: Modifier = Modifier,
     viewModel: UnitOfMeasureViewModel,
-    onItemClick: (UnitOfMeasureEntity) -> Unit = {}
+    onItemClick: (UnitOfMeasureEntity) -> Unit = {},
+    token: String?,
+    onBack: () -> Unit = {}
 ) {
     val uomList by viewModel.listUnitOfMeasures.collectAsState()
-    if (uomList.isEmpty()) {
-        EmptyStateMessage(modifier = modifier)
-        return
-    }
-
-    LazyColumn(
-        modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+    CatalogosBaseLayout(
+        modifier = modifier,
+        token = token,
+        onBack = onBack
     ) {
-        items(uomList, key = { it.id }) { uom ->
-            UnitOfMeasureCard(uom = uom, onClick = { onItemClick(uom) })
-        }
+        if (uomList.isEmpty()) {
+            EmptyStateMessage(modifier = Modifier)
+        } else
+            LazyColumn(
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(uomList, key = { it.id }) { uom ->
+                    UnitOfMeasureCard(uom = uom, onClick = { onItemClick(uom) })
+                }
+            }
     }
 }
 

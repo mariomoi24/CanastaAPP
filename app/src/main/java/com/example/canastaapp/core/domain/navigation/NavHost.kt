@@ -217,7 +217,15 @@ fun NavHost(
                                 .padding(innerPadding)
                                 .fillMaxSize(),
                             viewModel = productViewModel,
-                            onItemClick = {}
+                            onItemClick = {},
+                            token = getToken,
+                            onBack = {
+                                navController.navigate(AppRoutes.CATALOG){
+                                    popUpTo(AppRoutes.SETTINGS) {
+                                        inclusive = true
+                                    }
+                                }
+                            }
                         )
                     }
 
@@ -228,7 +236,15 @@ fun NavHost(
                                 .padding(innerPadding)
                                 .fillMaxSize(),
                             viewModel = producerViewModel,
-                            onItemClick = {}
+                            onItemClick = {},
+                            token = getToken,
+                            onBack = {
+                                navController.navigate(AppRoutes.CATALOG){
+                                    popUpTo(AppRoutes.SETTINGS) {
+                                        inclusive = true
+                                    }
+                                }
+                            }
                         )
                     }
                     composable(AppRoutes.COMUNITY) {
@@ -238,7 +254,15 @@ fun NavHost(
                                 .padding(innerPadding)
                                 .fillMaxSize(),
                             viewModel = communityViewModel,
-                            onItemClick = {}
+                            onItemClick = {},
+                            token = getToken,
+                            onBack = {
+                                navController.navigate(AppRoutes.CATALOG){
+                                    popUpTo(AppRoutes.SETTINGS) {
+                                        inclusive = true
+                                    }
+                                }
+                            }
                         )
                     }
                     composable(AppRoutes.DELIVERY) {
@@ -248,7 +272,15 @@ fun NavHost(
                                 .padding(innerPadding)
                                 .fillMaxSize(),
                             viewModel = deliveryViewModel,
-                            onItemClick = {}
+                            onItemClick = {},
+                            token = getToken,
+                            onBack = {
+                                navController.navigate(AppRoutes.CATALOG){
+                                    popUpTo(AppRoutes.SETTINGS) {
+                                        inclusive = true
+                                    }
+                                }
+                            }
                         )
                     }
                     composable(AppRoutes.UNIT_OF_MEASURE) {
@@ -258,7 +290,15 @@ fun NavHost(
                                 .padding(innerPadding)
                                 .fillMaxSize(),
                             viewModel = unitOfMeasureViewModel,
-                            onItemClick = {}
+                            onItemClick = {},
+                            token = getToken,
+                            onBack = {
+                                navController.navigate(AppRoutes.CATALOG){
+                                    popUpTo(AppRoutes.SETTINGS) {
+                                        inclusive = true
+                                    }
+                                }
+                            }
                         )
                     }
                 }

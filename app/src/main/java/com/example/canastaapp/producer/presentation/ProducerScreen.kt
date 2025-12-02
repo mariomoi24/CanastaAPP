@@ -15,6 +15,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.canastaapp.core.presentation.CatalogosBaseLayout
 import com.example.canastaapp.core.presentation.ui.components.EmptyStateMessage
 import com.example.canastaapp.core.presentation.ui.components.EntityCard
 import com.example.canastaapp.producer.data.database.ProducerEntity
@@ -23,22 +24,30 @@ import com.example.canastaapp.producer.data.database.ProducerEntity
 fun ProducerScreen(
     modifier: Modifier = Modifier,
     viewModel: ProducerViewModel,
-    onItemClick: (ProducerEntity) -> Unit = {}
+    onItemClick: (ProducerEntity) -> Unit = {},
+    token: String?,
+    onBack: () -> Unit = {}
 ) {
     val producerList by viewModel.listProducers.collectAsState()
-    if (producerList.isEmpty()) {
-        EmptyStateMessage(modifier = modifier)
-        return
-    }
-    LazyColumn(
-        modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+    CatalogosBaseLayout(
+        modifier = modifier,
+        token = token,
+        onBack = onBack
     ) {
-        items(producerList, key = { it.id }) { producer ->
-            ProducerCard(producer = producer, onClick = { onItemClick(producer) })
+        if (producerList.isEmpty()) {
+            EmptyStateMessage(modifier = Modifier)
+        } else
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(producerList, key = { it.id }) { producer ->
+                ProducerCard(producer = producer, onClick = { onItemClick(producer) })
+            }
         }
     }
+
 }
 
 

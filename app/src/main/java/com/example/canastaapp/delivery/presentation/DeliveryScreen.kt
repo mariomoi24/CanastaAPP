@@ -15,6 +15,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.canastaapp.core.presentation.CatalogosBaseLayout
 import com.example.canastaapp.core.presentation.ui.components.EmptyStateMessage
 import com.example.canastaapp.core.presentation.ui.components.EntityCard
 import com.example.canastaapp.delivery.data.database.DeliveryEntity
@@ -23,22 +24,30 @@ import com.example.canastaapp.delivery.data.database.DeliveryEntity
 fun DeliveryScreen(
     modifier: Modifier = Modifier,
     viewModel: DeliveryViewModel,
-    onItemClick: (DeliveryEntity) -> Unit = {}
+    onItemClick: (DeliveryEntity) -> Unit = {},
+    token: String?,
+    onBack: () -> Unit = {}
 ) {
     val deliveryList by viewModel.listDeliveries.collectAsState()
-    if (deliveryList.isEmpty()) {
-        EmptyStateMessage(modifier = modifier)
-        return
-    }
-    LazyColumn(
-        modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+    CatalogosBaseLayout(
+        modifier = modifier,
+        token = token,
+        onBack = onBack
     ) {
-        items(deliveryList, key = { it.id }) { delivery ->
-            DeliveryCard(delivery = delivery, onClick = { onItemClick(delivery) })
+        if (deliveryList.isEmpty()) {
+            EmptyStateMessage(modifier = Modifier)
+        } else
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(deliveryList, key = { it.id }) { delivery ->
+                DeliveryCard(delivery = delivery, onClick = { onItemClick(delivery) })
+            }
         }
     }
+
 }
 
 @Composable

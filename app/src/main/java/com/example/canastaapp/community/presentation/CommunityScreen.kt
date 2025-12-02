@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.canastaapp.community.data.database.CommunityEntity
+import com.example.canastaapp.core.presentation.CatalogosBaseLayout
 import com.example.canastaapp.core.presentation.ui.components.EmptyStateMessage
 import com.example.canastaapp.core.presentation.ui.components.EntityCard
 
@@ -23,22 +24,31 @@ import com.example.canastaapp.core.presentation.ui.components.EntityCard
 fun CommunityScreen(
     modifier: Modifier = Modifier,
     viewModel: CommunityViewModel,
-    onItemClick: (CommunityEntity) -> Unit = {}
+    onItemClick: (CommunityEntity) -> Unit = {},
+    token: String?,
+    onBack: () -> Unit = {}
 ) {
     val communityList by viewModel.listCommunities.collectAsState()
-    if (communityList.isEmpty()) {
-        EmptyStateMessage(modifier = modifier)
-        return
-    }
-    LazyColumn(
-        modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+    CatalogosBaseLayout(
+        modifier = modifier,
+        token = token,
+        onBack = onBack
     ) {
-        items(communityList, key = { it.id }) { community ->
-            CommunityCard(community = community, onClick = { onItemClick(community) })
+        if (communityList.isEmpty()) {
+            EmptyStateMessage(modifier = Modifier)
+        } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(communityList, key = { it.id }) { community ->
+                    CommunityCard(community = community, onClick = { onItemClick(community) })
+                }
+            }
         }
     }
+
 }
 
 @Composable

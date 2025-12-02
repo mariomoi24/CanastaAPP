@@ -15,6 +15,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.canastaapp.core.presentation.CatalogosBaseLayout
 import com.example.canastaapp.core.presentation.ui.components.EmptyStateMessage
 import com.example.canastaapp.core.presentation.ui.components.EntityCard
 import com.example.canastaapp.product.data.database.ProductEntity
@@ -23,21 +24,28 @@ import com.example.canastaapp.product.data.database.ProductEntity
 fun ProductScreen(
     modifier: Modifier = Modifier,
     viewModel: ProductViewModel,
-    onItemClick: (ProductEntity) -> Unit = {}
+    onItemClick: (ProductEntity) -> Unit = {},
+    token: String?,
+    onBack: () -> Unit = {}
 ) {
     val productList by viewModel.listProducts.collectAsState()
-    if (productList.isEmpty()) {
-        EmptyStateMessage(modifier = modifier)
-        return
-    }
-    LazyColumn(
-        modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+    CatalogosBaseLayout(
+        modifier = modifier,
+        token = token,
+        onBack = onBack
     ) {
-        items(productList, key = { it.id }) { product ->
-            ProductCard(product = product, onClick = { onItemClick(product) })
-        }
+        if (productList.isEmpty()) {
+            EmptyStateMessage(modifier = Modifier)
+        } else
+            LazyColumn(
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(productList, key = { it.id }) { product ->
+                    ProductCard(product = product, onClick = { onItemClick(product) })
+                }
+            }
     }
 }
 
