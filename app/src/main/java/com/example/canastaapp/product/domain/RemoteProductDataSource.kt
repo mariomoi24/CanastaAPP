@@ -9,14 +9,12 @@ import com.example.canastaapp.core.domain.Result
 import com.example.canastaapp.core.domain.map
 import com.example.canastaapp.product.data.database.ProductEntity
 import com.example.canastaapp.product.data.network.Product
+import com.example.canastaapp.product.domain.mapper.toDomain
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
 import io.ktor.client.request.url
 import io.ktor.http.HttpHeaders
-import kotlinx.serialization.json.intOrNull
-import kotlinx.serialization.json.jsonPrimitive
-
 
 class RemoteProductDataSource(
     private val httpsClient: HttpClient,
@@ -34,28 +32,4 @@ class RemoteProductDataSource(
             response.toDomain()
         }
     }
-}
-
-private fun PaginatedResponse<Product>.toDomain(): PaginatedResponse<ProductEntity> {
-    return PaginatedResponse(
-        content = content.map { it.toDomain() },
-        totalElements = totalElements,
-        totalPages = totalPages,
-        last = last,
-        first = first,
-        numberOfElements = numberOfElements,
-        size = size,
-        number = number,
-        sort = sort,
-        empty = empty
-    )
-}
-
-fun Product.toDomain(): ProductEntity {
-    val uomId = uom_id.firstOrNull()?.jsonPrimitive?.intOrNull?.toLong() ?: 0L
-    return ProductEntity(
-        id = id.toLong(),
-        name = name,
-        uomId = uomId
-    )
 }

@@ -6,5 +6,5 @@ import com.example.canastaapp.core.domain.Result
 import com.example.canastaapp.producer.data.database.ProducerEntity
 
 interface ProducerDataSource {
-    suspend fun getAll(): Result<PaginatedResponse<ProducerEntity>, NetworkError>
+    suspend fun getAll(token: String): Result<PaginatedResponse<ProducerEntity>, NetworkError>
 }

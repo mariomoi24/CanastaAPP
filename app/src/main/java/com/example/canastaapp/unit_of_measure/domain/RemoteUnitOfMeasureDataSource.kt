@@ -9,6 +9,7 @@ import com.example.canastaapp.core.domain.Result
 import com.example.canastaapp.core.domain.map
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
 import com.example.canastaapp.unit_of_measure.data.network.UnitOfMeasure
+import com.example.canastaapp.unit_of_measure.domain.mapper.toDomain
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
@@ -32,27 +33,5 @@ class RemoteUnitOfMeasureDataSource(
             response.toDomain()
         }
     }
-}
-
-private fun PaginatedResponse<UnitOfMeasure>.toDomain(): PaginatedResponse<UnitOfMeasureEntity> {
-    return PaginatedResponse(
-        content = content.map { it.toDomain() },
-        totalElements = totalElements,
-        totalPages = totalPages,
-        last = last,
-        first = first,
-        numberOfElements = numberOfElements,
-        size = size,
-        number = number,
-        sort = sort,
-        empty = empty
-    )
-}
-
-fun UnitOfMeasure.toDomain(): UnitOfMeasureEntity {
-    return UnitOfMeasureEntity(
-        id = id.toLong(),
-        name = name
-    )
 }
 

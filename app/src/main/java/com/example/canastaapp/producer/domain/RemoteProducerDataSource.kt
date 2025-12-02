@@ -9,45 +9,27 @@ import com.example.canastaapp.core.domain.Result
 import com.example.canastaapp.core.domain.map
 import com.example.canastaapp.producer.data.database.ProducerEntity
 import com.example.canastaapp.producer.data.network.Producer
+import com.example.canastaapp.producer.domain.mapper.toDomain
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
+import io.ktor.client.request.headers
+import io.ktor.client.request.url
+import io.ktor.http.HttpHeaders
 
 class RemoteProducerDataSource(
     private val httpsClient: HttpClient,
 ) : ProducerDataSource {
-    override suspend fun getAll(): Result<PaginatedResponse<ProducerEntity>, NetworkError> {
+    override suspend fun getAll(token: String): Result<PaginatedResponse<ProducerEntity>, NetworkError> {
+        require(token.isNotBlank()) { "Bearer token inválido" }
         return safeCall<PaginatedResponse<Producer>> {
-            httpsClient.get(
-                urlString = constructUrl(Endpoints.PRODUCERS + "?fields=${Endpoints.Fields.PRODUCER_FIELDS}"),
-            )
+            httpsClient.get {
+                url(constructUrl(Endpoints.PRODUCERS + "?fields=${Endpoints.Fields.PRODUCER_FIELDS}"))
+                headers {
+                    append(HttpHeaders.Authorization, "Bearer $token")
+                }
+            }
         }.map { response ->
             response.toDomain()
         }
     }
 }
-
-private fun PaginatedResponse<Producer>.toDomain(): PaginatedResponse<ProducerEntity> {
-    return PaginatedResponse(
-        content = content.map { it.toDomain() },
-        totalElements = totalElements,
-        totalPages = totalPages,
-        last = last,
-        first = first,
-        numberOfElements = numberOfElements,
-        size = size,
-        number = number,
-        sort = sort,
-        empty = empty
-    )
-}
-
-fun Producer.toDomain(): ProducerEntity {
-    return ProducerEntity(
-        id = id.toLong(),
-        name = name,
-        communityId = if (comunidad_id) 1L else null, // 🎯 Si es true, asigna comunidad genérica
-        isProducer = true
-    )
-}
-
-
