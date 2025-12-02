@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.canastaapp.core.domain.navigation.AppRoutes
+import com.example.canastaapp.core.presentation.CatalogosTopBar
 
 @Composable
 fun CatalogosScreen(
@@ -54,32 +55,11 @@ fun CatalogosScreen(
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-        ) {
-            if (token == null) {
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = "No estás autenticado",
-                    color = Color.Red,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-
-            IconButton(
-                onClick = onBack,
-                modifier = Modifier
-                    .size(48.dp)
-                    .align(Alignment.CenterEnd)
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
-                    tint = Color.Black
-                )
-            }
-        }
+        CatalogosTopBar(
+            modifier = Modifier.fillMaxWidth(),
+            token = token,
+            onBack = onBack
+        )
 
         // Espacio superior
         Column(
@@ -196,4 +176,5 @@ private fun StyledButton(
         )
     }
 }
+
 
