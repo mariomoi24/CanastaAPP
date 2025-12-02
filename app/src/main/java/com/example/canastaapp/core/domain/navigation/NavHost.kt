@@ -157,8 +157,21 @@ fun NavHost(
                                 .padding(innerPadding)
                                 .fillMaxSize(),
                             viewModel = quedanViewModel,
-                            onItemClick = {
-
+                            onItemClick = {},
+                            token = getToken,
+                            onBack ={
+                                navController.navigate(AppRoutes.HOME){
+                                    popUpTo(AppRoutes.LIST) {
+                                        inclusive = true
+                                    }
+                                }
+                            },
+                            goToCreateQuedan = {
+                                navController.navigate(AppRoutes.CREATE){
+                                    popUpTo(AppRoutes.LIST) {
+                                        inclusive = true
+                                    }
+                                }
                             }
                         )
                     }
@@ -221,7 +234,7 @@ fun NavHost(
                             token = getToken,
                             onBack = {
                                 navController.navigate(AppRoutes.CATALOG){
-                                    popUpTo(AppRoutes.SETTINGS) {
+                                    popUpTo(AppRoutes.PRODUCT) {
                                         inclusive = true
                                     }
                                 }
@@ -240,7 +253,7 @@ fun NavHost(
                             token = getToken,
                             onBack = {
                                 navController.navigate(AppRoutes.CATALOG){
-                                    popUpTo(AppRoutes.SETTINGS) {
+                                    popUpTo(AppRoutes.PRODUCTORS) {
                                         inclusive = true
                                     }
                                 }
@@ -258,7 +271,7 @@ fun NavHost(
                             token = getToken,
                             onBack = {
                                 navController.navigate(AppRoutes.CATALOG){
-                                    popUpTo(AppRoutes.SETTINGS) {
+                                    popUpTo(AppRoutes.COMUNITY) {
                                         inclusive = true
                                     }
                                 }
@@ -276,7 +289,7 @@ fun NavHost(
                             token = getToken,
                             onBack = {
                                 navController.navigate(AppRoutes.CATALOG){
-                                    popUpTo(AppRoutes.SETTINGS) {
+                                    popUpTo(AppRoutes.DELIVERY) {
                                         inclusive = true
                                     }
                                 }
@@ -294,7 +307,7 @@ fun NavHost(
                             token = getToken,
                             onBack = {
                                 navController.navigate(AppRoutes.CATALOG){
-                                    popUpTo(AppRoutes.SETTINGS) {
+                                    popUpTo(AppRoutes.UNIT_OF_MEASURE) {
                                         inclusive = true
                                     }
                                 }
