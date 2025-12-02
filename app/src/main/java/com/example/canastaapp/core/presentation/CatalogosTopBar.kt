@@ -1,3 +1,10 @@
+/**
+ * @file CatalogosTopBar.kt
+ * @description Componentes compartidos para la cabecera y el contenedor base de las pantallas de catálogos.
+ * @created 2025-12-01
+ * @modified 2025-12-01
+ * @module Core/Presentation
+ */
 package com.example.canastaapp.core.presentation
 
 import androidx.compose.foundation.layout.Box
@@ -56,3 +63,4 @@ fun CatalogosTopBar(
         }
     }
 }
+
