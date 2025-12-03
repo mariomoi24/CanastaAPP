@@ -114,7 +114,6 @@ fun QuedanCreateScreen(
     }
     val selectedProducerId = remember(quedanToEdit) { mutableStateOf<Long?>(quedanToEdit?.contactoId) }
     val selectedDeliveryId = remember(quedanToEdit) { mutableStateOf<Long?>(quedanToEdit?.entregaId) }
-    val totalState = remember(quedanToEdit) { mutableStateOf(quedanToEdit?.total?.toString() ?: "") }
     val errorState = remember { mutableStateOf<String?>(null) }
     
     val isEditing = quedanToEdit != null
@@ -250,14 +249,6 @@ fun QuedanCreateScreen(
                     onRemove = { viewModel.removeLine(line.product) }
                 )
             }
-
-            StyledTextField(
-                value = totalState.value,
-                onValueChange = { totalState.value = it.filter { ch -> ch.isDigit() || ch == '.' } },
-                label = "Total (decimal)",
-                icon = Icons.Default.AttachMoney,
-                keyboardType = KeyboardType.Decimal
-            )
         }
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -298,28 +289,39 @@ fun QuedanCreateScreen(
                     return@Button
                 }
 
-                val total = totalState.value.toDoubleOrNull() ?: 0.0
-
                 // Crear entidad QuedanEntity. id será null hasta sincronizar con Odoo.
                 val quedan = QuedanEntity(
                     localId = quedanToEdit?.localId ?: 0,
                     numero = numero,
                     fecha = fecha,
                     contactoId = contactoId,
-                    entregaId = entregaId,
-                    total = total
+                    entregaId = entregaId
                 )
 
                 // Llamada al ViewModel para persistir localmente
                 if (isEditing) {
-                    viewModel.updateQuedan(quedan)
-                    Toast.makeText(context, "Quedan actualizado", Toast.LENGTH_SHORT).show()
+                    viewModel.updateQuedan(
+                        quedanEntity = quedan,
+                        onSuccess = {
+                            Toast.makeText(context, "Quedan actualizado", Toast.LENGTH_SHORT).show()
+                            onSaved?.invoke()
+                        },
+                        onError = { error ->
+                            errorState.value = error
+                        }
+                    )
                 } else {
-                    viewModel.insertQuedan(quedan)
-                    Toast.makeText(context, "Quedan guardado localmente", Toast.LENGTH_SHORT).show()
+                    viewModel.insertQuedan(
+                        quedanEntity = quedan,
+                        onSuccess = {
+                            Toast.makeText(context, "Quedan guardado localmente", Toast.LENGTH_SHORT).show()
+                            onSaved?.invoke()
+                        },
+                        onError = { error ->
+                            errorState.value = error
+                        }
+                    )
                 }
-                
-                onSaved?.invoke()
             },
             modifier = Modifier
                 .fillMaxWidth()

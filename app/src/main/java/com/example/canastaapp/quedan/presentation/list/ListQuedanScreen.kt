@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.LocalShipping
@@ -46,6 +47,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
+import android.widget.Toast
 import com.example.canastaapp.core.presentation.CatalogosBaseLayout
 import com.example.canastaapp.quedan.data.database.QuedanEntity
 import com.example.canastaapp.quedan.presentation.QuedanViewModel
@@ -169,14 +172,49 @@ fun ListQuedanScreen(
                 }
             } else {
                 // Lista con estilo mejorado
-                Text(
-                    text = "Quedanes Creados",
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 16.dp)
-                )
+                        .padding(bottom = 16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Quedanes Creados",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    val context = LocalContext.current
+                    var isSyncing by remember { mutableStateOf(false) }
+
+                    IconButton(
+                        onClick = {
+                            isSyncing = true
+                            viewModel.syncQuedans(
+                                onSuccess = {
+                                    isSyncing = false
+                                    Toast.makeText(context, "Sincronización exitosa", Toast.LENGTH_SHORT).show()
+                                },
+                                onError = { error ->
+                                    isSyncing = false
+                                    Toast.makeText(context, "Error: $error", Toast.LENGTH_LONG).show()
+                                }
+                            )
+                        },
+                        enabled = !isSyncing
+                    ) {
+                        if (isSyncing) {
+                            androidx.compose.material3.CircularProgressIndicator(modifier = Modifier.size(24.dp))
+                        } else {
+                            Icon(
+                                imageVector = Icons.Default.CloudUpload,
+                                contentDescription = "Sincronizar",
+                                tint = Color(0xFF2196F3)
+                            )
+                        }
+                    }
+                }
 
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth(),
@@ -250,23 +288,7 @@ private fun QuedanCard(
                     )
                 }
 
-                // Badge con total
-                Box(
-                    modifier = Modifier
-                        .background(
-                            color = Color(0xFF76FF03),
-                            shape = RoundedCornerShape(8.dp)
-                        )
-                        .padding(horizontal = 12.dp, vertical = 6.dp)
-                ) {
-                    Text(
-                        text = "$${String.format(Locale.US, "%.2f", quedan.total)}",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.Black,
-                        fontSize = 16.sp
-                    )
-                }
+
             }
 
             Spacer(modifier = Modifier.height(16.dp))

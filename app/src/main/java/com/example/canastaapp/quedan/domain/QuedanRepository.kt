@@ -9,4 +9,5 @@ interface QuedanRepository {
     suspend fun insert(quedanEntity: QuedanEntity): ResultDatabase<Long>
     suspend fun delete(quedanEntity: QuedanEntity): ResultDatabase<Unit>
     suspend fun update(quedanEntity: QuedanEntity): ResultDatabase<Unit>
+    suspend fun syncQuedans(): com.example.canastaapp.core.domain.Result<Unit, SyncError>
 }

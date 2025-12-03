@@ -33,7 +33,7 @@ import com.example.canastaapp.settings.data.database.SettingsEntity
         QuedanLineEntity::class,
         SettingsEntity::class,
     ],
-    version = 4
+    version = 5
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun authDao(): AuthDao

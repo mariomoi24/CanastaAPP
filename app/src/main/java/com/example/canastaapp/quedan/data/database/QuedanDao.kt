@@ -28,5 +28,11 @@ interface QuedanDao {
 
     @Query("DELETE FROM quedan WHERE id = :id")
     suspend fun deleteById(id: Long)
+
+    @Query("SELECT * FROM quedan WHERE is_synced = 0")
+    suspend fun getUnsynced(): List<QuedanEntity>
+
+    @Query("SELECT * FROM quedan WHERE numero = :numero")
+    suspend fun getByNumero(numero: String): QuedanEntity?
 }
 

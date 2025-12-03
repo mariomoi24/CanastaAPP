@@ -84,7 +84,6 @@ class QuedanViewModel(
 
     fun addLine(product: ProductEntity) {
         val currentList = _selectedLines.value.toMutableList()
-        // Check if product already exists
         if (currentList.none { it.product.id == product.id }) {
             currentList.add(QuedanLineUiState(product = product, uomId = product.uomId))
             _selectedLines.value = currentList
@@ -115,21 +114,30 @@ class QuedanViewModel(
         }
     }
 
-    fun insertQuedan(quedanEntity: QuedanEntity) {
+    fun insertQuedan(
+        quedanEntity: QuedanEntity,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+    ) {
         viewModelScope.launch {
-            val result = repository.insert(quedanEntity)
-            if (result is com.example.canastaapp.core.domain.ResultDatabase.Success) {
-                val quedanId = result.data
-                val lines = _selectedLines.value.map { uiState ->
-                    QuedanLineEntity(
-                        quedanLocalId = quedanId,
-                        productId = uiState.product.id,
-                        uomId = uiState.uomId,
-                        quantity = uiState.quantity
-                    )
+            when (val result = repository.insert(quedanEntity)) {
+                is com.example.canastaapp.core.domain.ResultDatabase.Success -> {
+                    val quedanId = result.data
+                    val lines = _selectedLines.value.map { uiState ->
+                        QuedanLineEntity(
+                            quedanLocalId = quedanId,
+                            productId = uiState.product.id,
+                            uomId = uiState.uomId,
+                            quantity = uiState.quantity
+                        )
+                    }
+                    quedanLineRepository.insertAll(lines)
+                    _selectedLines.value = emptyList() // Clear after save
+                    onSuccess()
                 }
-                quedanLineRepository.insertAll(lines)
-                _selectedLines.value = emptyList() // Clear after save
+                is com.example.canastaapp.core.domain.ResultDatabase.Error -> {
+                    onError(result.error.message ?: "Error al guardar Quedan")
+                }
             }
         }
     }
@@ -140,21 +148,32 @@ class QuedanViewModel(
         }
     }
 
-    fun updateQuedan(quedanEntity: QuedanEntity) {
+    fun updateQuedan(
+        quedanEntity: QuedanEntity,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+    ) {
         viewModelScope.launch {
-            repository.update(quedanEntity)
-            // Replace lines: delete old ones and insert new ones
-            quedanLineRepository.deleteByQuedanId(quedanEntity.localId)
-            val lines = _selectedLines.value.map { uiState ->
-                QuedanLineEntity(
-                    quedanLocalId = quedanEntity.localId,
-                    productId = uiState.product.id,
-                    uomId = uiState.uomId,
-                    quantity = uiState.quantity
-                )
+            when (val result = repository.update(quedanEntity)) {
+                is com.example.canastaapp.core.domain.ResultDatabase.Success -> {
+                    // Replace lines: delete old ones and insert new ones
+                    quedanLineRepository.deleteByQuedanId(quedanEntity.localId)
+                    val lines = _selectedLines.value.map { uiState ->
+                        QuedanLineEntity(
+                            quedanLocalId = quedanEntity.localId,
+                            productId = uiState.product.id,
+                            uomId = uiState.uomId,
+                            quantity = uiState.quantity
+                        )
+                    }
+                    quedanLineRepository.insertAll(lines)
+                    _selectedLines.value = emptyList() // Clear after save
+                    onSuccess()
+                }
+                is com.example.canastaapp.core.domain.ResultDatabase.Error -> {
+                    onError(result.error.message ?: "Error al actualizar Quedan")
+                }
             }
-            quedanLineRepository.insertAll(lines)
-            _selectedLines.value = emptyList() // Clear after save
         }
     }
 
@@ -180,6 +199,23 @@ class QuedanViewModel(
     
     fun clearSelection() {
         _selectedLines.value = emptyList()
+    }
+
+    fun syncQuedans(onSuccess: () -> Unit, onError: (String) -> Unit) {
+        viewModelScope.launch {
+            when (val result = repository.syncQuedans()) {
+                is com.example.canastaapp.core.domain.Result.Success -> onSuccess()
+                is com.example.canastaapp.core.domain.Result.Error -> {
+                    val errorMessage = when (val error = result.error) {
+                        is com.example.canastaapp.quedan.domain.SyncError.Network -> error.message
+                        is com.example.canastaapp.quedan.domain.SyncError.Validation -> error.message
+                        is com.example.canastaapp.quedan.domain.SyncError.Unknown -> error.message
+                        else -> "Unknown error"
+                    }
+                    onError(errorMessage)
+                }
+            }
+        }
     }
 
     @Composable

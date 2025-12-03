@@ -9,6 +9,13 @@ import com.example.canastaapp.core.domain.map
 import com.example.canastaapp.quedan.data.network.QuedanLine
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.client.request.header
+
+import io.ktor.http.contentType
+import com.example.canastaapp.quedan.data.network.QuedanLineRequest
+import com.example.canastaapp.quedan.data.network.QuedanResponse
 
 
 class RemoteQuedanLineDataSource(
@@ -22,6 +29,18 @@ class RemoteQuedanLineDataSource(
             )
         }.map { response ->
             response
+        }
+    }
+
+    override suspend fun create(line: QuedanLineRequest, token: String): Result<QuedanResponse, NetworkError> {
+        return safeCall<QuedanResponse> {
+            httpsClient.post(
+                urlString = urlProvider.constructUrl(Endpoints.QUEDAN_LINE)
+            ) {
+                header(Endpoints.AUTH_HEADER, Endpoints.BEARER + token)
+                setBody(line)
+                contentType(io.ktor.http.ContentType.Application.Json)
+            }
         }
     }
 }
