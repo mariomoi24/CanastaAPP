@@ -22,16 +22,24 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -53,6 +61,31 @@ fun ListQuedanScreen(
     goToCreateQuedan : () -> Unit = {}
 ) {
     val quedanList by viewModel.listQuedan.collectAsState()
+    var showDeleteDialog by remember { mutableStateOf<QuedanEntity?>(null) }
+
+    if (showDeleteDialog != null) {
+        AlertDialog(
+            onDismissRequest = { showDeleteDialog = null },
+            title = { Text("Eliminar Quedan") },
+            text = { Text("¿Estás seguro de que deseas eliminar este Quedan?") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showDeleteDialog?.let { viewModel.deleteQuedan(it) }
+                        showDeleteDialog = null
+                    }
+                ) {
+                    Text("Eliminar", color = Color.Red)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteDialog = null }) {
+                    Text("Cancelar")
+                }
+            }
+        )
+    }
+
     CatalogosBaseLayout(
         modifier = modifier,
         token = token,
@@ -153,7 +186,9 @@ fun ListQuedanScreen(
                         QuedanCard(
                             quedan = quedan,
                             viewModel = viewModel,
-                            onClick = { onItemClick(quedan) }
+                            onClick = { onItemClick(quedan) },
+                            onDelete = { showDeleteDialog = quedan },
+                            onEdit = { onItemClick(quedan) }
                         )
                     }
                 }
@@ -167,7 +202,9 @@ fun ListQuedanScreen(
 private fun QuedanCard(
     quedan: QuedanEntity,
     viewModel: QuedanViewModel,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onDelete: () -> Unit,
+    onEdit: () -> Unit
 ) {
     val producerName = viewModel.getProducerName(quedan.contactoId)
     val deliveryName = viewModel.getDeliveryName(quedan.entregaId)
@@ -258,6 +295,30 @@ private fun QuedanCard(
                 value = deliveryName,
                 iconTint = Color(0xFFFF9800)
             )
+            
+            Spacer(modifier = Modifier.height(16.dp))
+            
+            // Acciones
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = onEdit) {
+                    Icon(
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = "Editar",
+                        tint = Color(0xFF2196F3)
+                    )
+                }
+                IconButton(onClick = onDelete) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Eliminar",
+                        tint = Color.Red
+                    )
+                }
+            }
         }
     }
 }

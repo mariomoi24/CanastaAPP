@@ -17,4 +17,22 @@ class QuedanRepositoryImpl(
             ResultDatabase.Error(e)
         }
     }
+
+    override suspend fun delete(entity: QuedanEntity): ResultDatabase<Unit> {
+        return try {
+            dao.delete(entity)
+            ResultDatabase.Success(Unit)
+        } catch (e: Exception) {
+            ResultDatabase.Error(e)
+        }
+    }
+
+    override suspend fun update(entity: QuedanEntity): ResultDatabase<Unit> {
+        return try {
+            dao.update(entity)
+            ResultDatabase.Success(Unit)
+        } catch (e: Exception) {
+            ResultDatabase.Error(e)
+        }
+    }
 }

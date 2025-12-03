@@ -17,8 +17,11 @@ object Endpoints {
     const val COMMUNITIES = "$MODELS_PATH/sv.comunidad"
     const val DELIVERIES = "$MODELS_PATH/entrega"
     const val UNITS_OF_MEASURE = "$MODELS_PATH/uom.uom"
+
+    //Quedan
     const val QUEDAN = "$MODELS_PATH/quedan"
     const val QUEDAN_LINE = "$MODELS_PATH/quedan.line"
+    const val QUEDAN_VALIDATION_NUMBER = "$MODELS_PATH/quedan?_fields=id,numero&numero_in"
 
     //Párametros de campos
     object Fields {

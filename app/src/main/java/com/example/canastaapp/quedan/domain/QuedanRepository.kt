@@ -7,4 +7,6 @@ import kotlinx.coroutines.flow.Flow
 interface QuedanRepository {
     fun getAll(): Flow<List<QuedanEntity>>
     suspend fun insert(quedanEntity: QuedanEntity): ResultDatabase<Long>
+    suspend fun delete(quedanEntity: QuedanEntity): ResultDatabase<Unit>
+    suspend fun update(quedanEntity: QuedanEntity): ResultDatabase<Unit>
 }

@@ -9,8 +9,13 @@ import com.example.canastaapp.delivery.data.database.DeliveryEntity
 import com.example.canastaapp.delivery.domain.DeliveryRepository
 import com.example.canastaapp.producer.data.database.ProducerEntity
 import com.example.canastaapp.producer.domain.ProducerRepository
+import com.example.canastaapp.product.data.database.ProductEntity
+import com.example.canastaapp.product.domain.ProductRepository
 import com.example.canastaapp.quedan.data.database.QuedanEntity
 import com.example.canastaapp.quedan.domain.QuedanRepository
+import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
+import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureRepository
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -21,25 +26,22 @@ class QuedanViewModel(
     private val repository: QuedanRepository,
     private val deliveryRepository: DeliveryRepository,
     private val producerRepository: ProducerRepository,
-    ) : ViewModel() {
+    private val productRepository: ProductRepository,
+    private val unitOfMeasureRepository: UnitOfMeasureRepository
+) : ViewModel() {
 
     private val _listQuedan: StateFlow<List<QuedanEntity>> = repository.getAll()
-        .distinctUntilChanged()                      // evitar emisiones repetidas
-        .stateIn(                                    // convertir a StateFlow compartido
+        .distinctUntilChanged()
+        .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Lazily,
             initialValue = emptyList()
         )
     val listQuedan: StateFlow<List<QuedanEntity>> = _listQuedan
 
-    fun insertQuedan(quedanEntity: QuedanEntity) {
-        viewModelScope.launch {
-            repository.insert(quedanEntity)
-        }
-    }
     private val _listDeliveries: StateFlow<List<DeliveryEntity>> = deliveryRepository.getAll()
-        .distinctUntilChanged()                      // evitar emisiones repetidas
-        .stateIn(                                    // convertir a StateFlow compartido
+        .distinctUntilChanged()
+        .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Lazily,
             initialValue = emptyList()
@@ -47,14 +49,87 @@ class QuedanViewModel(
     val listDeliveries: StateFlow<List<DeliveryEntity>> = _listDeliveries
 
     private val _listProducers: StateFlow<List<ProducerEntity>> = producerRepository.getAll()
-        .distinctUntilChanged()                      // evitar emisiones repetidas
-        .stateIn(                                    // convertir a StateFlow compartido
+        .distinctUntilChanged()
+        .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Lazily,
             initialValue = emptyList()
         )
-
     val listProducers: StateFlow<List<ProducerEntity>> = _listProducers
+
+    private val _listProducts: StateFlow<List<ProductEntity>> = productRepository.getAll()
+        .distinctUntilChanged()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = emptyList()
+        )
+    val listProducts: StateFlow<List<ProductEntity>> = _listProducts
+
+    private val _listUnits: StateFlow<List<UnitOfMeasureEntity>> = unitOfMeasureRepository.getAll()
+        .distinctUntilChanged()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = emptyList()
+        )
+    val listUnits: StateFlow<List<UnitOfMeasureEntity>> = _listUnits
+
+    // State for selected lines
+    private val _selectedLines = MutableStateFlow<List<QuedanLineUiState>>(emptyList())
+    val selectedLines: StateFlow<List<QuedanLineUiState>> = _selectedLines
+
+    fun addLine(product: ProductEntity) {
+        val currentList = _selectedLines.value.toMutableList()
+        // Check if product already exists
+        if (currentList.none { it.product.id == product.id }) {
+            currentList.add(QuedanLineUiState(product = product, uomId = product.uomId))
+            _selectedLines.value = currentList
+        }
+    }
+
+    fun removeLine(product: ProductEntity) {
+        val currentList = _selectedLines.value.toMutableList()
+        currentList.removeAll { it.product.id == product.id }
+        _selectedLines.value = currentList
+    }
+
+    fun updateLineQuantity(product: ProductEntity, quantity: Int) {
+        val currentList = _selectedLines.value.toMutableList()
+        val index = currentList.indexOfFirst { it.product.id == product.id }
+        if (index != -1) {
+            currentList[index] = currentList[index].copy(quantity = quantity)
+            _selectedLines.value = currentList
+        }
+    }
+
+    fun updateLineUom(product: ProductEntity, uomId: Long) {
+        val currentList = _selectedLines.value.toMutableList()
+        val index = currentList.indexOfFirst { it.product.id == product.id }
+        if (index != -1) {
+            currentList[index] = currentList[index].copy(uomId = uomId)
+            _selectedLines.value = currentList
+        }
+    }
+
+    fun insertQuedan(quedanEntity: QuedanEntity) {
+        viewModelScope.launch {
+            repository.insert(quedanEntity)
+            // TODO: Handle saving lines if needed locally or syncing
+        }
+    }
+
+    fun deleteQuedan(quedanEntity: QuedanEntity) {
+        viewModelScope.launch {
+            repository.delete(quedanEntity)
+        }
+    }
+
+    fun updateQuedan(quedanEntity: QuedanEntity) {
+        viewModelScope.launch {
+            repository.update(quedanEntity)
+        }
+    }
 
     @Composable
     fun getProducerName(id: Long): String {
@@ -62,10 +137,15 @@ class QuedanViewModel(
         return producers.find { it.id == id }?.name ?: "Productor Desconocido"
     }
 
-
     @Composable
     fun getDeliveryName(id: Long): String {
         val deliveries by _listDeliveries.collectAsState()
         return deliveries.find { it.id == id }?.name ?: "Ruta Desconocida"
     }
 }
+
+data class QuedanLineUiState(
+    val product: ProductEntity,
+    val quantity: Int = 0,
+    val uomId: Long
+)

@@ -6,32 +6,43 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Straighten
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -58,8 +69,12 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import com.example.canastaapp.product.data.database.ProductEntity
 import com.example.canastaapp.quedan.data.database.QuedanEntity
+import com.example.canastaapp.quedan.presentation.QuedanLineUiState
 import com.example.canastaapp.quedan.presentation.QuedanViewModel
+import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -77,6 +92,9 @@ fun QuedanCreateScreen(
     // Colectar listas del ViewModel
     val producers by viewModel.listProducers.collectAsState()
     val deliveries by viewModel.listDeliveries.collectAsState()
+    val products by viewModel.listProducts.collectAsState()
+    val units by viewModel.listUnits.collectAsState()
+    val selectedLines by viewModel.selectedLines.collectAsState()
 
     val numeroState = remember { mutableStateOf("") }
     // Usar Date + SimpleDateFormat para compatibilidad con minSdk 24
@@ -92,6 +110,19 @@ fun QuedanCreateScreen(
     val selectedDeliveryId = remember { mutableStateOf<Long?>(null) }
     val totalState = remember { mutableStateOf("") }
     val errorState = remember { mutableStateOf<String?>(null) }
+    
+    var showProductDialog by remember { mutableStateOf(false) }
+
+    if (showProductDialog) {
+        ProductSelectionDialog(
+            products = products,
+            onDismiss = { showProductDialog = false },
+            onProductSelected = { product ->
+                viewModel.addLine(product)
+                showProductDialog = false
+            }
+        )
+    }
 
     Column(
         modifier = modifier
@@ -173,6 +204,36 @@ fun QuedanCreateScreen(
                 icon = Icons.Default.LocalShipping,
                 displayText = { it?.name ?: "Seleccione una ruta" }
             )
+            
+            // Sección de Productos
+            Text(
+                text = "Productos",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.Black,
+                modifier = Modifier.align(Alignment.Start)
+            )
+            
+            Button(
+                onClick = { showProductDialog = true },
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE0E0E0)),
+                shape = RoundedCornerShape(8.dp)
+            ) {
+                Icon(Icons.Default.Add, contentDescription = null, tint = Color.Black)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Agregar Producto", color = Color.Black)
+            }
+
+            // Lista de productos seleccionados
+            selectedLines.forEach { line ->
+                ProductLineItem(
+                    line = line,
+                    units = units,
+                    onQuantityChange = { qty -> viewModel.updateLineQuantity(line.product, qty) },
+                    onRemove = { viewModel.removeLine(line.product) }
+                )
+            }
 
             StyledTextField(
                 value = totalState.value,
@@ -258,6 +319,171 @@ fun QuedanCreateScreen(
                 fontWeight = FontWeight.Bold,
                 color = Color.Black
             )
+        }
+    }
+}
+
+@Composable
+fun ProductLineItem(
+    line: QuedanLineUiState,
+    units: List<UnitOfMeasureEntity>,
+    onQuantityChange: (Int) -> Unit,
+    onRemove: () -> Unit
+) {
+    val unitName = units.find { it.id == line.uomId }?.name ?: ""
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(8.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F5F5)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(modifier = Modifier.padding(8.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = line.product.name,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp,
+                    modifier = Modifier.weight(1f)
+                )
+                IconButton(
+                    onClick = onRemove,
+                    modifier = Modifier.size(32.dp)
+                ) {
+                    Icon(
+                        Icons.Default.Delete, 
+                        contentDescription = "Eliminar", 
+                        tint = Color.Red,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+            
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                // Cantidad
+                OutlinedTextField(
+                    value = if (line.quantity == 0) "" else line.quantity.toString(),
+                    onValueChange = { 
+                        val qty = it.filter { char -> char.isDigit() }.toIntOrNull() ?: 0
+                        onQuantityChange(qty)
+                    },
+                    label = { Text("Cant.", fontSize = 12.sp) },
+                    modifier = Modifier.weight(0.8f),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    singleLine = true,
+                    textStyle = androidx.compose.ui.text.TextStyle(fontSize = 14.sp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Color(0xFF2ECC40),
+                        unfocusedBorderColor = Color(0xFFE0E0E0),
+                        focusedContainerColor = Color.White,
+                        unfocusedContainerColor = Color.White
+                    )
+                )
+                
+                // Unidad de Medida (Bloqueada)
+                OutlinedTextField(
+                    value = unitName,
+                    onValueChange = {},
+                    readOnly = true,
+                    enabled = false,
+                    label = { Text("Unidad", fontSize = 12.sp) },
+                    modifier = Modifier.weight(1.2f),
+                    textStyle = androidx.compose.ui.text.TextStyle(fontSize = 14.sp),
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Default.Straighten,
+                            contentDescription = null,
+                            tint = Color(0xFF666666),
+                            modifier = Modifier.size(16.dp)
+                        )
+                    },
+                    colors = OutlinedTextFieldDefaults.colors(
+                        disabledTextColor = Color.Black,
+                        disabledBorderColor = Color(0xFFE0E0E0),
+                        disabledContainerColor = Color(0xFFFAF8F3),
+                        disabledLabelColor = Color(0xFF666666)
+                    ),
+                    singleLine = true
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ProductSelectionDialog(
+    products: List<ProductEntity>,
+    onDismiss: () -> Unit,
+    onProductSelected: (ProductEntity) -> Unit
+) {
+    var searchQuery by remember { mutableStateOf("") }
+    val filteredProducts = remember(products, searchQuery) {
+        if (searchQuery.isBlank()) products
+        else products.filter { it.name.contains(searchQuery, ignoreCase = true) }
+    }
+
+    Dialog(onDismissRequest = onDismiss) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(500.dp)
+                .padding(16.dp),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = Color.White)
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(
+                    text = "Seleccionar Producto",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(bottom = 16.dp)
+                )
+
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    label = { Text("Buscar") },
+                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                LazyColumn(modifier = Modifier.weight(1f)) {
+                    items(filteredProducts) { product ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { onProductSelected(product) }
+                                .padding(vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = product.name,
+                                fontSize = 16.sp,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                        androidx.compose.material3.HorizontalDivider(color = Color.LightGray)
+                    }
+                }
+
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.align(Alignment.End)
+                ) {
+                    Text("Cancelar", color = Color.Red)
+                }
+            }
         }
     }
 }
