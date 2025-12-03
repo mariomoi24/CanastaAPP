@@ -12,9 +12,9 @@ import com.example.canastaapp.delivery.data.network.Delivery
 import com.example.canastaapp.delivery.domain.mapper.toDomain
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
+import io.ktor.client.request.headers
 import io.ktor.client.request.url
 import io.ktor.http.HttpHeaders
-import io.ktor.http.headers
 
 class RemoteDeliveryDataSource(
     private val httpsClient: HttpClient,
