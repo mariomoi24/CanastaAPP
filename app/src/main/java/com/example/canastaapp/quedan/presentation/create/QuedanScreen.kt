@@ -2,6 +2,7 @@ package com.example.canastaapp.quedan.presentation.create
 
 import android.widget.Toast
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +18,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.LocalShipping
@@ -25,6 +27,8 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -33,8 +37,11 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -61,6 +68,10 @@ fun QuedanCreateScreen(
     val context = LocalContext.current
     val scrollState = rememberScrollState()
 
+    // Colectar listas del ViewModel
+    val producers by viewModel.listProducers.collectAsState()
+    val deliveries by viewModel.listDeliveries.collectAsState()
+
     val numeroState = remember { mutableStateOf("") }
     // Usar Date + SimpleDateFormat para compatibilidad con minSdk 24
     val fechaState = remember {
@@ -71,8 +82,8 @@ fun QuedanCreateScreen(
             ).format(Date())
         )
     }
-    val contactoState = remember { mutableStateOf("") }
-    val entregaState = remember { mutableStateOf("") }
+    val selectedProducerId = remember { mutableStateOf<Long?>(null) }
+    val selectedDeliveryId = remember { mutableStateOf<Long?>(null) }
     val totalState = remember { mutableStateOf("") }
     val errorState = remember { mutableStateOf<String?>(null) }
 
@@ -137,20 +148,28 @@ fun QuedanCreateScreen(
                 icon = Icons.Default.CalendarToday
             )
 
-            StyledTextField(
-                value = contactoState.value,
-                onValueChange = { contactoState.value = it.filter { ch -> ch.isDigit() } },
-                label = "Contacto ID (Productor)",
+            // Dropdown para Productores
+            StyledDropdown(
+                items = producers,
+                selectedItem = producers.find { it.id == selectedProducerId.value },
+                onItemSelected = { producer ->
+                    selectedProducerId.value = producer.id
+                },
+                label = "Seleccionar Productor",
                 icon = Icons.Default.Person,
-                keyboardType = KeyboardType.Number
+                displayText = { it?.name ?: "Seleccione un productor" }
             )
 
-            StyledTextField(
-                value = entregaState.value,
-                onValueChange = { entregaState.value = it.filter { ch -> ch.isDigit() } },
-                label = "Entrega ID (Ruta)",
+            // Dropdown para Rutas
+            StyledDropdown(
+                items = deliveries,
+                selectedItem = deliveries.find { it.id == selectedDeliveryId.value },
+                onItemSelected = { delivery ->
+                    selectedDeliveryId.value = delivery.id
+                },
+                label = "Seleccionar Ruta",
                 icon = Icons.Default.LocalShipping,
-                keyboardType = KeyboardType.Number
+                displayText = { it?.name ?: "Seleccione una ruta" }
             )
 
             StyledTextField(
@@ -188,15 +207,15 @@ fun QuedanCreateScreen(
                     return@Button
                 }
 
-                val contactoId = contactoState.value.toLongOrNull()
+                val contactoId = selectedProducerId.value
                 if (contactoId == null) {
-                    errorState.value = "Contacto ID inválido"
+                    errorState.value = "Debe seleccionar un productor"
                     return@Button
                 }
 
-                val entregaId = entregaState.value.toLongOrNull()
+                val entregaId = selectedDeliveryId.value
                 if (entregaId == null) {
-                    errorState.value = "Entrega ID inválido"
+                    errorState.value = "Debe seleccionar una ruta"
                     return@Button
                 }
 
@@ -277,4 +296,87 @@ private fun StyledTextField(
         ),
         singleLine = true
     )
+}
+
+/**
+ * Dropdown genérico y reutilizable con estilo consistente
+ *
+ * @param items Lista de elementos a mostrar
+ * @param selectedItem Item actualmente seleccionado
+ * @param onItemSelected Callback cuando se selecciona un item
+ * @param label Etiqueta del campo
+ * @param icon Ícono a mostrar
+ * @param displayText Función para obtener el texto a mostrar de cada item
+ */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun <T> StyledDropdown(
+    items: List<T>,
+    selectedItem: T?,
+    onItemSelected: (T) -> Unit,
+    label: String,
+    icon: ImageVector,
+    displayText: (T?) -> String
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { expanded = it },
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        OutlinedTextField(
+            value = displayText(selectedItem),
+            onValueChange = {},
+            readOnly = true,
+            label = { Text(label) },
+            leadingIcon = {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = Color(0xFF666666)
+                )
+            },
+            trailingIcon = {
+                Icon(
+                    imageVector = Icons.Default.ArrowDropDown,
+                    contentDescription = null,
+                    modifier = Modifier.clickable { expanded = !expanded }
+                )
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .menuAnchor(
+                    androidx.compose.material3.ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                    enabled = true
+                ),
+            shape = RoundedCornerShape(12.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = Color(0xFF2ECC40),
+                unfocusedBorderColor = Color(0xFFE0E0E0),
+                focusedContainerColor = Color(0xFFFAF8F3),
+                unfocusedContainerColor = Color(0xFFFAF8F3),
+                focusedLabelColor = Color(0xFF2ECC40),
+                cursorColor = Color(0xFF2ECC40)
+            ),
+            singleLine = true
+        )
+
+        ExposedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            items.forEach { item ->
+                DropdownMenuItem(
+                    text = { Text(displayText(item)) },
+                    onClick = {
+                        onItemSelected(item)
+                        expanded = false
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+    }
 }
