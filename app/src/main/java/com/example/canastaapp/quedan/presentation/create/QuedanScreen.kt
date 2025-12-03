@@ -55,6 +55,7 @@ import java.util.Locale
 fun QuedanCreateScreen(
     modifier: Modifier = Modifier,
     viewModel: QuedanViewModel,
+    onBack: (() -> Unit)? = null,
     onSaved: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
@@ -102,7 +103,7 @@ fun QuedanCreateScreen(
 
             if (onSaved != null) {
                 IconButton(
-                    onClick = { onSaved() }, // Assuming onSaved acts as back/cancel if no save happened, or we can add a specific onBack
+                    onClick = { onBack?.invoke() },
                     modifier = Modifier
                         .size(48.dp)
                         .align(Alignment.CenterEnd)

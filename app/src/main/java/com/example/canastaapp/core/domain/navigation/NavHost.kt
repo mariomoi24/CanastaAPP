@@ -141,6 +141,13 @@ fun NavHost(
                                 .padding(innerPadding)
                                 .fillMaxSize(),
                             viewModel = quedanViewModel,
+                            onBack = {
+                                navController.navigate(AppRoutes.HOME) {
+                                    popUpTo(AppRoutes.CREATE) {
+                                        inclusive = true
+                                    }
+                                }
+                            },
                             onSaved = {
                                 navController.navigate(AppRoutes.LIST) {
                                     popUpTo(AppRoutes.CREATE) {
