@@ -30,12 +30,12 @@ class CatalogosViewModel(
     private val productRepository: ProductRepository,
     private val unitOfMeasureSource: UnitOfMeasureDataSource,
     private val unitOfMeasureRepository: UnitOfMeasureRepository,
-    ) : ViewModel() {
+) : ViewModel() {
 
     private val appContext: Context = context.applicationContext
     fun onUpdateCatalogs(
         token: String,
-        onSuccess: () -> Unit,
+        onSuccess: (String) -> Unit,
         onError: (String) -> Unit,
     ) {
         require(token.isNotBlank()) { "Token inválido para sincronizar catálogos" }
@@ -70,13 +70,13 @@ class CatalogosViewModel(
 
     suspend fun getAllProcut(
         token: String,
-        onSuccess: () -> Unit,
+        onSuccess: (String) -> Unit,
         onError: (String) -> Unit,
     ) {
         productSource.getAll(token).onSuccess { result ->
             val productList = result.content
             productRepository.clearAndInsert(productList)
-            onSuccess()
+            onSuccess("Actualización de productos exitosa")
         }.onError { failure ->
             onError(failure.toString(appContext))
         }
@@ -84,13 +84,13 @@ class CatalogosViewModel(
 
     suspend fun getAllUOM(
         token: String,
-        onSuccess: () -> Unit,
+        onSuccess: (String) -> Unit,
         onError: (String) -> Unit,
     ) {
         unitOfMeasureSource.getAll(token).onSuccess {
             val uomList = it.content
             unitOfMeasureRepository.clearAndInsert(uomList)
-            onSuccess()
+            onSuccess("Actualización de unidades de medida exitosa")
         }.onError { failure ->
             onError(failure.toString(appContext))
         }
@@ -98,13 +98,13 @@ class CatalogosViewModel(
 
     suspend fun producerSource(
         token: String,
-        onSuccess: () -> Unit,
+        onSuccess: (String) -> Unit,
         onError: (String) -> Unit,
     ) {
         producerSource.getAll(token).onSuccess {
             val producerList = it.content
             producerRepository.clearAndInsert(producerList)
-            onSuccess()
+            onSuccess("Actualización de productores exitosa")
         }.onError { failure ->
             onError(failure.toString(appContext))
         }
@@ -112,13 +112,13 @@ class CatalogosViewModel(
 
     suspend fun communitySource(
         token: String,
-        onSuccess: () -> Unit,
+        onSuccess: (String) -> Unit,
         onError: (String) -> Unit,
     ) {
         communitySource.getAll(token).onSuccess {
             val communityList = it.content
             communityRepository.clearAndInsert(communityList)
-            onSuccess()
+            onSuccess("Actualización de comunidades exitosa")
         }.onError { failure ->
             onError(failure.toString(appContext))
         }
@@ -126,15 +126,15 @@ class CatalogosViewModel(
 
     suspend fun deliverySource(
         token: String,
-        onSuccess: () -> Unit,
+        onSuccess: (String) -> Unit,
         onError: (String) -> Unit,
     ) {
         deliverySource.getAll(token).onSuccess {
-                val deliveryList = it.content
-                deliveryRepository.clearAndInsert(deliveryList)
-                onSuccess()
-            }.onError { failure ->
-                onError(failure.toString(appContext))
-            }
+            val deliveryList = it.content
+            deliveryRepository.clearAndInsert(deliveryList)
+            onSuccess("Actualización de Entregas exitosa")
+        }.onError { failure ->
+            onError(failure.toString(appContext))
+        }
     }
 }

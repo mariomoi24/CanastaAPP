@@ -56,10 +56,10 @@ fun CatalogosScreen(
                 if (token != null) {
                     viewModel.onUpdateCatalogs(
                         token = token,
-                        onSuccess = {
+                        onSuccess = { text ->
                             Toast.makeText(
                                 context,
-                                "Catálogos actualizados",
+                                text,
                                 Toast.LENGTH_SHORT
                             ).show()
                         },
