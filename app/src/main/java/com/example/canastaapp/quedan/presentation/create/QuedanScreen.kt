@@ -27,6 +27,8 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
@@ -35,6 +37,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -87,10 +91,6 @@ fun QuedanCreateScreen(
     val totalState = remember { mutableStateOf("") }
     val errorState = remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(Unit) {
-        // Inicializar fecha automáticamente (ya hecho en estado)
-    }
-
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -141,10 +141,10 @@ fun QuedanCreateScreen(
                 icon = Icons.Default.Numbers
             )
 
-            StyledTextField(
+            DatePickerField(
                 value = fechaState.value,
                 onValueChange = { fechaState.value = it },
-                label = "Fecha (YYYY-MM-DD)",
+                label = "Fecha",
                 icon = Icons.Default.CalendarToday
             )
 
@@ -380,3 +380,82 @@ private fun <T> StyledDropdown(
         }
     }
 }
+
+/**
+ * Campo de selección de fecha con calendario (DatePicker)
+ *
+ * @param value Fecha actual en formato YYYY-MM-DD
+ * @param onValueChange Callback cuando cambia la fecha
+ * @param label Etiqueta del campo
+ * @param icon Ícono a mostrar
+ */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun DatePickerField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    icon: ImageVector
+) {
+    var showDialog by remember { mutableStateOf(false) }
+    val datePickerState = rememberDatePickerState()
+
+    OutlinedTextField(
+        value = value,
+        onValueChange = {},
+        readOnly = true,
+        label = { Text(label) },
+        leadingIcon = {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = Color(0xFF666666)
+            )
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { showDialog = true },
+        shape = RoundedCornerShape(12.dp),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = Color(0xFF2ECC40),
+            unfocusedBorderColor = Color(0xFFE0E0E0),
+            focusedContainerColor = Color(0xFFFAF8F3),
+            unfocusedContainerColor = Color(0xFFFAF8F3),
+            focusedLabelColor = Color(0xFF2ECC40),
+            cursorColor = Color(0xFF2ECC40),
+            disabledTextColor = Color.Black,
+            disabledBorderColor = Color(0xFFE0E0E0),
+            disabledContainerColor = Color(0xFFFAF8F3),
+            disabledLabelColor = Color(0xFF666666)
+        ),
+        singleLine = true,
+        enabled = false
+    )
+
+    if (showDialog) {
+        DatePickerDialog(
+            onDismissRequest = { showDialog = false },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        datePickerState.selectedDateMillis?.let { millis ->
+                            val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+                            onValueChange(dateFormat.format(Date(millis)))
+                        }
+                        showDialog = false
+                    }
+                ) {
+                    Text("Aceptar")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDialog = false }) {
+                    Text("Cancelar")
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
+    }
+}
+
