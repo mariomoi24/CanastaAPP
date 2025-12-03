@@ -19,6 +19,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.LocalShipping
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -36,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import com.example.canastaapp.core.presentation.CatalogosBaseLayout
 import com.example.canastaapp.quedan.data.database.QuedanEntity
 import com.example.canastaapp.quedan.presentation.QuedanViewModel
+import java.util.Locale
 
 @Composable
 fun ListQuedanScreen(
@@ -55,7 +59,7 @@ fun ListQuedanScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(24.dp),
+                .padding(8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = if (quedanList.isEmpty()) Arrangement.Center else Arrangement.Top
         ) {
@@ -144,7 +148,11 @@ fun ListQuedanScreen(
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     items(quedanList, key = { it.localId }) { quedan ->
-                        QuedanCard(quedan = quedan, onClick = { onItemClick(quedan) })
+                        QuedanCard(
+                            quedan = quedan,
+                            viewModel = viewModel,
+                            onClick = { onItemClick(quedan) }
+                        )
                     }
                 }
             }
@@ -156,66 +164,136 @@ fun ListQuedanScreen(
 @Composable
 private fun QuedanCard(
     quedan: QuedanEntity,
+    viewModel: QuedanViewModel,
     onClick: () -> Unit
 ) {
+    val producerName = viewModel.getProducerName(quedan.contactoId)
+    val deliveryName = viewModel.getDeliveryName(quedan.entregaId)
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() },
         colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        shape = RoundedCornerShape(16.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+        shape = RoundedCornerShape(12.dp)
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(20.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .padding(16.dp)
         ) {
-            // Ícono a la izquierda
-            Box(
-                modifier = Modifier
-                    .size(56.dp)
-                    .background(
-                        color = Color(0xFF76FF03),
-                        shape = RoundedCornerShape(12.dp)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.List,
-                    contentDescription = null,
-                    tint = Color.Black,
-                    modifier = Modifier.size(28.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.padding(horizontal = 12.dp))
-
-            // Contenido del quedan
-            Column(
-                modifier = Modifier.weight(1f)
+            // Header con número y total
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = "Quedan #${quedan.numero}",
                     style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 20.sp
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 22.sp,
+                    color = Color(0xFF2ECC40)
                 )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = "Fecha: ${quedan.fecha}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color(0xFF666666)
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = "Total: ${quedan.total}",
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Medium,
-                    color = Color(0xFF76FF03)
-                )
+
+                // Badge con total
+                Box(
+                    modifier = Modifier
+                        .background(
+                            color = Color(0xFF76FF03),
+                            shape = RoundedCornerShape(8.dp)
+                        )
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
+                ) {
+                    Text(
+                        text = "$${String.format(Locale.US, "%.2f", quedan.total)}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.Black,
+                        fontSize = 16.sp
+                    )
+                }
             }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Información detallada con íconos
+            InfoRow(
+                icon = Icons.Default.CalendarToday,
+                label = "Fecha",
+                value = quedan.fecha,
+                iconTint = Color(0xFF2196F3)
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            InfoRow(
+                icon = Icons.Default.Person,
+                label = "Productor",
+                value = producerName,
+                iconTint = Color(0xFF9C27B0)
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            InfoRow(
+                icon = Icons.Default.LocalShipping,
+                label = "Ruta",
+                value = deliveryName,
+                iconTint = Color(0xFFFF9800)
+            )
+        }
+    }
+}
+
+/**
+ * Fila de información con ícono y texto
+ */
+@Composable
+private fun InfoRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    value: String,
+    iconTint: Color
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .background(
+                    color = iconTint.copy(alpha = 0.1f),
+                    shape = RoundedCornerShape(8.dp)
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = iconTint,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+
+        Spacer(modifier = Modifier.padding(horizontal = 8.dp))
+
+        Column {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodySmall,
+                color = Color(0xFF999999),
+                fontSize = 12.sp
+            )
+            Text(
+                text = value,
+                style = MaterialTheme.typography.bodyLarge,
+                color = Color(0xFF333333),
+                fontWeight = FontWeight.Medium,
+                fontSize = 15.sp
+            )
         }
     }
 }

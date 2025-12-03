@@ -52,4 +52,22 @@ class QuedanViewModel(
         )
 
     val listProducers: StateFlow<List<ProducerEntity>> = _listProducers
+
+    /**
+     * Obtiene el nombre del productor por su ID
+     * @param id ID del productor
+     * @return Nombre del productor o "Desconocido" si no se encuentra
+     */
+    fun getProducerName(id: Long): String {
+        return _listProducers.value.find { it.id == id }?.name ?: "Productor Desconocido"
+    }
+
+    /**
+     * Obtiene el nombre de la ruta por su ID
+     * @param id ID de la ruta
+     * @return Nombre de la ruta o "Desconocido" si no se encuentra
+     */
+    fun getDeliveryName(id: Long): String {
+        return _listDeliveries.value.find { it.id == id }?.name ?: "Ruta Desconocida"
+    }
 }
