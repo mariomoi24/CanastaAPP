@@ -21,10 +21,12 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
@@ -299,7 +301,7 @@ private fun StyledTextField(
 }
 
 /**
- * Dropdown genérico y reutilizable con estilo consistente
+ * Dropdown genérico y reutilizable con estilo consistente y búsqueda integrada
  *
  * @param items Lista de elementos a mostrar
  * @param selectedItem Item actualmente seleccionado
@@ -319,6 +321,25 @@ private fun <T> StyledDropdown(
     displayText: (T?) -> String
 ) {
     var expanded by remember { mutableStateOf(false) }
+    var searchQuery by remember { mutableStateOf("") }
+
+    // Filtrar items basados en la búsqueda (independiente de la selección)
+    val filteredItems = remember(searchQuery, items) {
+        if (searchQuery.isBlank()) {
+            items
+        } else {
+            items.filter { item ->
+                displayText(item).contains(searchQuery, ignoreCase = true)
+            }
+        }
+    }
+
+    // Limpiar búsqueda al cerrar el dropdown
+    LaunchedEffect(expanded) {
+        if (!expanded) {
+            searchQuery = ""
+        }
+    }
 
     ExposedDropdownMenuBox(
         expanded = expanded,
@@ -364,18 +385,74 @@ private fun <T> StyledDropdown(
 
         ExposedDropdownMenu(
             expanded = expanded,
-            onDismissRequest = { expanded = false },
+            onDismissRequest = {
+                expanded = false
+                searchQuery = ""
+            },
             modifier = Modifier.fillMaxWidth()
         ) {
-            items.forEach { item ->
+            // Campo de búsqueda dentro del menú
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                placeholder = { Text("Buscar...") },
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = "Buscar",
+                        tint = Color(0xFF666666)
+                    )
+                },
+                trailingIcon = {
+                    if (searchQuery.isNotEmpty()) {
+                        IconButton(onClick = { searchQuery = "" }) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = "Limpiar",
+                                tint = Color(0xFF666666)
+                            )
+                        }
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                shape = RoundedCornerShape(8.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = Color(0xFF2ECC40),
+                    unfocusedBorderColor = Color(0xFFE0E0E0),
+                    focusedContainerColor = Color.White,
+                    unfocusedContainerColor = Color.White
+                ),
+                singleLine = true
+            )
+
+            // Mostrar items filtrados
+            if (filteredItems.isEmpty()) {
                 DropdownMenuItem(
-                    text = { Text(displayText(item)) },
-                    onClick = {
-                        onItemSelected(item)
-                        expanded = false
+                    text = {
+                        Text(
+                            "No se encontraron resultados",
+                            color = Color.Gray,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
                     },
+                    onClick = {},
+                    enabled = false,
                     modifier = Modifier.fillMaxWidth()
                 )
+            } else {
+                filteredItems.forEach { item ->
+                    DropdownMenuItem(
+                        text = { Text(displayText(item)) },
+                        onClick = {
+                            onItemSelected(item)
+                            expanded = false
+                            searchQuery = ""
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
         }
     }
