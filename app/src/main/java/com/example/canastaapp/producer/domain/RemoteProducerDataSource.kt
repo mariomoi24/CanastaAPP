@@ -12,6 +12,7 @@ import com.example.canastaapp.producer.data.network.Producer
 import com.example.canastaapp.producer.domain.mapper.toDomain
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.request.headers
 import io.ktor.client.request.url
 import io.ktor.http.HttpHeaders
@@ -27,6 +28,7 @@ class RemoteProducerDataSource(
                 url(urlProvider.constructUrl(Endpoints.PRODUCERS + Endpoints.Fields.PRODUCER_FIELDS))
                 headers {
                     append(HttpHeaders.Authorization, Endpoints.BEARER + token)
+                    header(HttpHeaders.AcceptEncoding, "identity")
                 }
             }
         }.map { response ->
