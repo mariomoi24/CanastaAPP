@@ -215,9 +215,9 @@ fun QuedanCreateScreen(
                 onItemSelected = { delivery ->
                     selectedDeliveryId.value = delivery.id
                 },
-                label = "Seleccionar Ruta",
+                label = "Seleccionar Entrega",
                 icon = Icons.Default.LocalShipping,
-                displayText = { it?.name ?: "Seleccione una ruta" }
+                displayText = { it?.name ?: "Seleccione una entrega" }
             )
             
             // Sección de Productos
