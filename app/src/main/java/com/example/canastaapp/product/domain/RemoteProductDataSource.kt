@@ -2,7 +2,7 @@ package com.example.canastaapp.product.domain
 
 import com.example.canastaapp.core.data.network.Endpoints
 import com.example.canastaapp.core.data.network.PaginatedResponse
-import com.example.canastaapp.core.data.network.constructUrl
+import com.example.canastaapp.core.data.network.UrlProvider
 import com.example.canastaapp.core.data.network.safeCall
 import com.example.canastaapp.core.domain.NetworkError
 import com.example.canastaapp.core.domain.Result
@@ -18,12 +18,13 @@ import io.ktor.http.HttpHeaders
 
 class RemoteProductDataSource(
     private val httpsClient: HttpClient,
+    private val urlProvider: UrlProvider
 ) : ProductDataSource {
     override suspend fun getAll(token: String): Result<PaginatedResponse<ProductEntity>, NetworkError> {
         require(token.isNotBlank()) { "Bearer token inválido" }
         return safeCall<PaginatedResponse<Product>> {
             httpsClient.get {
-                url(constructUrl(Endpoints.PRODUCTS +Endpoints.Fields.PRODUCT_FIELDS))
+                url(urlProvider.constructUrl(Endpoints.PRODUCTS + Endpoints.Fields.PRODUCT_FIELDS))
                 headers {
                     append(HttpHeaders.Authorization, Endpoints.BEARER + token)
                 }

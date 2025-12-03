@@ -16,11 +16,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.dsl.koinApplication
+import com.example.canastaapp.settings.domain.SettingsRepository
+import kotlinx.coroutines.flow.firstOrNull
 
 class AuthViewModel(
     private val context: Context = koinApplication().koin.get(),
     private val repository: AuthRepository,
     private val dataSource: AuthDataSource,
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
     private val _state = MutableStateFlow(AuthState())
     val state = _state.asStateFlow()
@@ -48,14 +51,19 @@ class AuthViewModel(
         onSuccess: () -> Unit,
         onError: (String) -> Unit,
     ) {
-        val login = AuthRequest(
-            method = "credentials",
-            database = "canasta_campesina_test",
-            username = entity.username,
-            password = entity.token
-        )
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
+            
+            val settings = settingsRepository.getSettings().firstOrNull()
+            val databaseName = settings?.databaseName ?: "canasta_campesina_test"
+
+            val login = AuthRequest(
+                method = "credentials",
+                database = databaseName,
+                username = entity.username,
+                password = entity.token
+            )
+            
             dataSource.login(login)
                 .onSuccess { result ->
                     _state.update { it.copy(isLoading = false) }

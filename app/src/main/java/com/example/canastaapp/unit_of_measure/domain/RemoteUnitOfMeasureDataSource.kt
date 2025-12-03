@@ -2,7 +2,7 @@ package com.example.canastaapp.unit_of_measure.domain
 
 import com.example.canastaapp.core.data.network.Endpoints
 import com.example.canastaapp.core.data.network.PaginatedResponse
-import com.example.canastaapp.core.data.network.constructUrl
+import com.example.canastaapp.core.data.network.UrlProvider
 import com.example.canastaapp.core.data.network.safeCall
 import com.example.canastaapp.core.domain.NetworkError
 import com.example.canastaapp.core.domain.Result
@@ -18,12 +18,13 @@ import io.ktor.http.HttpHeaders
 
 class RemoteUnitOfMeasureDataSource(
     private val httpsClient: HttpClient,
+    private val urlProvider: UrlProvider
 ) : UnitOfMeasureDataSource {
     override suspend fun getAll(token: String): Result<PaginatedResponse<UnitOfMeasureEntity>, NetworkError> {
         require(token.isNotBlank()) { "Bearer token inválido" }
         return safeCall<PaginatedResponse<UnitOfMeasure>> {
             httpsClient.get {
-                url(constructUrl(Endpoints.UNITS_OF_MEASURE + Endpoints.Fields.UOM_FIELDS))
+                url(urlProvider.constructUrl(Endpoints.UNITS_OF_MEASURE + Endpoints.Fields.UOM_FIELDS))
                 headers {
                     append(HttpHeaders.Authorization, Endpoints.BEARER + token)
                 }
@@ -33,4 +34,3 @@ class RemoteUnitOfMeasureDataSource(
         }
     }
 }
-

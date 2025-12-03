@@ -16,6 +16,7 @@ import com.example.canastaapp.community.domain.RemoteCommunityDataSource
 import com.example.canastaapp.community.presentation.CommunityViewModel
 import com.example.canastaapp.core.data.database.AppDatabase
 import com.example.canastaapp.core.data.network.HttpClientFactory
+import com.example.canastaapp.core.data.network.UrlProvider
 import com.example.canastaapp.core.presentation.NavHostViewModel
 import com.example.canastaapp.delivery.data.database.DeliveryDao
 import com.example.canastaapp.delivery.domain.DeliveryDataSource
@@ -97,6 +98,7 @@ object KoinAppModule {
 
     val netWorking = module {
         single { HttpClientFactory.create(CIO.create()) }
+        singleOf(::UrlProvider)
         singleOf(::RemoteAuthDataSource).bind<AuthDataSource>()
         singleOf(::RemoteCommunityDataSource).bind<CommunityDataSource>()
         singleOf(::RemoteDeliveryDataSource).bind<DeliveryDataSource>()
