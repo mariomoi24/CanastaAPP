@@ -49,6 +49,12 @@ import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureDataSource
 import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureRepository
 import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureRepositoryImpl
 import com.example.canastaapp.unit_of_measure.presentation.UnitOfMeasureViewModel
+import com.example.canastaapp.settings.data.database.SettingsDao
+import com.example.canastaapp.settings.domain.SettingsDataSource
+import com.example.canastaapp.settings.domain.SettingsRepository
+import com.example.canastaapp.settings.domain.SettingsRepositoryImpl
+import com.example.canastaapp.settings.domain.RemoteSettingsDataSource
+import com.example.canastaapp.settings.presentation.SettingsViewModel
 import io.ktor.client.engine.cio.CIO
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
@@ -58,18 +64,18 @@ import org.koin.dsl.module
 
 
 object KoinAppModule {
-    // Módulo de datos: AppDatabase y DAOs
+
     val dataModule = module {
-        // Provee la instancia de Room AppDatabase como singleton
         single {
             Room.databaseBuilder(
                 androidContext(),
                 AppDatabase::class.java,
                 "CanastaApp"
-            ).build()
+            )
+            .fallbackToDestructiveMigration()
+            .build()
         }
 
-        // Provee los DAOs obtenidos desde AppDatabase
         single<AuthDao> { get<AppDatabase>().authDao() }
         single<CommunityDao> { get<AppDatabase>().communityDao() }
         single<DeliveryDao> { get<AppDatabase>().deliveryDao() }
@@ -77,8 +83,8 @@ object KoinAppModule {
         single<ProductDao> { get<AppDatabase>().productDao() }
         single<UnitOfMeasureDao> { get<AppDatabase>().unitOfMeasureDao() }
         single<QuedanDao> { get<AppDatabase>().quedanDao() }
+        single<SettingsDao> { get<AppDatabase>().settingsDao() }
 
-        // Repositorios basados en DAOs
         singleOf(::AuthRepositoryImpl).bind<AuthRepository>()
         singleOf(::QuedanRepositoryImpl).bind<QuedanRepository>()
         singleOf(::ProductRepositoryImpl).bind<ProductRepository>()
@@ -86,6 +92,7 @@ object KoinAppModule {
         singleOf(::ProducerRepositoryImpl).bind<ProducerRepository>()
         singleOf(::CommunityRepositoryImpl).bind<CommunityRepository>()
         singleOf(::DeliveryRepositoryImpl).bind<DeliveryRepository>()
+        singleOf(::SettingsRepositoryImpl).bind<SettingsRepository>()
     }
 
     val netWorking = module {
@@ -98,9 +105,9 @@ object KoinAppModule {
         singleOf(::RemoteUnitOfMeasureDataSource).bind<UnitOfMeasureDataSource>()
         singleOf(::RemoteQuedanDataSource).bind<QuedanDataSource>()
         singleOf(::RemoteQuedanLineDataSource).bind<QuedanLineDataSource>()
+        singleOf(::RemoteSettingsDataSource).bind<SettingsDataSource>()
     }
 
-    // Módulo de ViewModels
     val viewModelModule = module {
         viewModelOf(::NavHostViewModel)
         viewModelOf(::AuthViewModel)
@@ -111,5 +118,6 @@ object KoinAppModule {
         viewModelOf(::ProducerViewModel)
         viewModelOf(::CommunityViewModel)
         viewModelOf(::DeliveryViewModel)
+        viewModelOf(::SettingsViewModel)
     }
 }

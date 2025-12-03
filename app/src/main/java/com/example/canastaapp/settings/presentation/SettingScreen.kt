@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Router
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -30,6 +31,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -42,18 +46,33 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun SettingScreen(
     modifier: Modifier = Modifier,
     onBack: () -> Unit = {},
     onSaveSettings: (database: String, ip: String, port: String) -> Unit = { _, _, _ -> },
-    onTestConnection: (ip: String, port: String) -> Unit = { _, _ -> }
+    viewModel: SettingsViewModel = koinViewModel()
 ) {
+    val uiState by viewModel.uiState.collectAsState()
+    
     val databaseState = remember { mutableStateOf(TextFieldValue("")) }
     val ipState = remember { mutableStateOf(TextFieldValue("")) }
     val portState = remember { mutableStateOf(TextFieldValue("")) }
     val scrollState = rememberScrollState()
+
+    LaunchedEffect(uiState) {
+        if (uiState.ip.isNotEmpty() && ipState.value.text.isEmpty()) {
+             ipState.value = TextFieldValue(uiState.ip)
+        }
+        if (uiState.port.isNotEmpty() && portState.value.text.isEmpty()) {
+             portState.value = TextFieldValue(uiState.port)
+        }
+        if (uiState.databaseName.isNotEmpty()) {
+             databaseState.value = TextFieldValue(uiState.databaseName)
+        }
+    }
 
     Column(
         modifier = modifier
@@ -97,10 +116,11 @@ fun SettingScreen(
         ) {
             StyledSettingTextField(
                 value = databaseState.value,
-                onValueChange = { databaseState.value = it },
+                onValueChange = { }, // Read-only
                 label = "Base de datos",
-                placeholder = "Nombre de la base de datos",
-                icon = Icons.Default.Storage
+                placeholder = "Se obtendrá al probar conexión",
+                icon = Icons.Default.Storage,
+                enabled = false // Disable manual input
             )
 
             StyledSettingTextField(
@@ -121,10 +141,20 @@ fun SettingScreen(
                 keyboardType = KeyboardType.Number
             )
         }
+        
+        // Error Message
+        if (uiState.errorMessage != null) {
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                text = uiState.errorMessage ?: "",
+                color = Color.Red,
+                fontSize = 14.sp,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        // Botones de acción
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -132,20 +162,31 @@ fun SettingScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Botón Probar conexión (Verde - Estilo Canasta)
-            ElegantButton(
-                text = "Probar conexión",
-                icon = Icons.Default.Refresh,
-                backgroundColor = Color(0xFF2ECC40),
-                onClick = { onTestConnection(ipState.value.text, portState.value.text) }
-            )
 
-            // Botón Guardar (Ámbar - Estilo Actualización)
+            if (uiState.isLoading) {
+                CircularProgressIndicator(color = Color(0xFF2ECC40))
+            } else {
+                ElegantButton(
+                    text = "Probar conexión",
+                    icon = Icons.Default.Refresh,
+                    backgroundColor = Color(0xFF2ECC40),
+                    onClick = { 
+                        viewModel.testConnection(ipState.value.text, portState.value.text)
+                    }
+                )
+            }
+
             ElegantButton(
                 text = "Guardar",
                 icon = Icons.Default.Check,
                 backgroundColor = Color(0xFFc68a1a),
-                onClick = { onSaveSettings(databaseState.value.text, ipState.value.text, portState.value.text) }
+                onClick = { 
+                    if (databaseState.value.text.isNotEmpty()) {
+                        viewModel.saveSettings(databaseState.value.text, ipState.value.text, portState.value.text) {
+                            onSaveSettings(databaseState.value.text, ipState.value.text, portState.value.text)
+                        }
+                    }
+                }
             )
         }
 
@@ -160,7 +201,8 @@ private fun StyledSettingTextField(
     label: String,
     placeholder: String,
     icon: ImageVector,
-    keyboardType: KeyboardType = KeyboardType.Text
+    keyboardType: KeyboardType = KeyboardType.Text,
+    enabled: Boolean = true
 ) {
     OutlinedTextField(
         value = value,
@@ -171,7 +213,7 @@ private fun StyledSettingTextField(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = Color(0xFF666666)
+                tint = if (enabled) Color(0xFF666666) else Color.LightGray
             )
         },
         modifier = Modifier
@@ -183,14 +225,19 @@ private fun StyledSettingTextField(
             focusedContainerColor = Color(0xFFFAF8F3),
             unfocusedContainerColor = Color(0xFFFAF8F3),
             focusedLabelColor = Color(0xFF2ECC40),
-            cursorColor = Color(0xFF2ECC40)
+            cursorColor = Color(0xFF2ECC40),
+            disabledContainerColor = Color(0xFFF0F0F0),
+            disabledBorderColor = Color(0xFFE0E0E0),
+            disabledLabelColor = Color.Gray,
+            disabledTextColor = Color.Gray
         ),
         keyboardOptions = KeyboardOptions(
             keyboardType = keyboardType,
             imeAction = ImeAction.Next
         ),
         singleLine = true,
-        textStyle = MaterialTheme.typography.bodyMedium
+        textStyle = MaterialTheme.typography.bodyMedium,
+        enabled = enabled
     )
 }
 

@@ -207,16 +207,10 @@ fun NavHost(
                                 }
                             },
                             onSaveSettings = { database, ip, port ->
+                            
                                 Toast.makeText(
                                     context,
-                                    "Configuración guardada: DB=$database, IP=$ip, Port=$port",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            },
-                            onTestConnection = { ip, port ->
-                                Toast.makeText(
-                                    context,
-                                    "Probando conexión a $ip:$port...",
+                                    "Guardando conexión",
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }

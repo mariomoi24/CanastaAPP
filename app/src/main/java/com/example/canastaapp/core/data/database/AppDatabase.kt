@@ -16,6 +16,8 @@ import com.example.canastaapp.quedan.data.database.QuedanDao
 import com.example.canastaapp.quedan.data.database.QuedanEntity
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureDao
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
+import com.example.canastaapp.settings.data.database.SettingsDao
+import com.example.canastaapp.settings.data.database.SettingsEntity
 
 @Database(
     entities = [
@@ -26,11 +28,11 @@ import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
         ProductEntity::class,
         UnitOfMeasureEntity::class,
         QuedanEntity::class,
+        SettingsEntity::class,
     ],
-    version = 1
+    version = 2
 )
 abstract class AppDatabase : RoomDatabase() {
-    // DAOs
     abstract fun authDao(): AuthDao
     abstract fun communityDao(): CommunityDao
     abstract fun deliveryDao(): DeliveryDao
@@ -38,4 +40,5 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun productDao(): ProductDao
     abstract fun unitOfMeasureDao(): UnitOfMeasureDao
     abstract fun quedanDao(): QuedanDao
+    abstract fun settingsDao(): SettingsDao
 }

@@ -8,6 +8,9 @@ object Endpoints {
     // Autenticación
     const val AUTH = "$BASE_PATH/auth"
 
+    // Status
+    const val STATUS = "/monitoring/status"
+
     // Catalogos
     const val PRODUCTS = "$MODELS_PATH/product.template"
     const val PRODUCERS = "$MODELS_PATH/res.partner"
