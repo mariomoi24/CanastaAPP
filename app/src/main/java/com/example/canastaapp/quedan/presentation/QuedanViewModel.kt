@@ -5,6 +5,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.canastaapp.community.data.database.CommunityEntity
+import com.example.canastaapp.community.domain.CommunityRepository
 import com.example.canastaapp.delivery.data.database.DeliveryEntity
 import com.example.canastaapp.delivery.domain.DeliveryRepository
 import com.example.canastaapp.producer.data.database.ProducerEntity
@@ -30,7 +32,8 @@ class QuedanViewModel(
     private val producerRepository: ProducerRepository,
     private val productRepository: ProductRepository,
     private val unitOfMeasureRepository: UnitOfMeasureRepository,
-    private val quedanLineRepository: QuedanLineRepository
+    private val quedanLineRepository: QuedanLineRepository,
+    private val communityRepository: CommunityRepository,
 ) : ViewModel() {
 
     private val _listQuedan: StateFlow<List<QuedanEntity>> = repository.getAll()
@@ -50,6 +53,15 @@ class QuedanViewModel(
             initialValue = emptyList()
         )
     val listDeliveries: StateFlow<List<DeliveryEntity>> = _listDeliveries
+
+    private val _listCommunities: StateFlow<List<CommunityEntity>> = communityRepository.getAll()
+        .distinctUntilChanged()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = emptyList()
+        )
+    val listCommunities: StateFlow<List<CommunityEntity>> = _listCommunities
 
     private val _listProducers: StateFlow<List<ProducerEntity>> = producerRepository.getAll()
         .distinctUntilChanged()

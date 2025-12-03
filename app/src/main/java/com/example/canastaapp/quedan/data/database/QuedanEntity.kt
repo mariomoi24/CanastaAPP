@@ -27,7 +27,8 @@ data class QuedanEntity(
     @ColumnInfo(name = "entrega_id")
     val entregaId: Long,
 
-
+    @ColumnInfo(name = "community_id")
+    val communityId: Long,
 
     @ColumnInfo(name = "is_synced")
     val isSynced: Boolean = false

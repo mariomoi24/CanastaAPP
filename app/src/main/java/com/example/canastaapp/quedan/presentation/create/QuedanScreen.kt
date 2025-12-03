@@ -24,17 +24,16 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.LocalShipping
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Straighten
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -93,6 +92,7 @@ fun QuedanCreateScreen(
     // Colectar listas del ViewModel
     val producers by viewModel.listProducers.collectAsState()
     val deliveries by viewModel.listDeliveries.collectAsState()
+    val communities by viewModel.listCommunities.collectAsState()
     val products by viewModel.listProducts.collectAsState()
     val units by viewModel.listUnits.collectAsState()
     val selectedLines by viewModel.selectedLines.collectAsState()
@@ -112,12 +112,16 @@ fun QuedanCreateScreen(
             ).format(Date())
         )
     }
-    val selectedProducerId = remember(quedanToEdit) { mutableStateOf<Long?>(quedanToEdit?.contactoId) }
-    val selectedDeliveryId = remember(quedanToEdit) { mutableStateOf<Long?>(quedanToEdit?.entregaId) }
+    val selectedProducerId =
+        remember(quedanToEdit) { mutableStateOf<Long?>(quedanToEdit?.contactoId) }
+    val selectedDeliveryId =
+        remember(quedanToEdit) { mutableStateOf<Long?>(quedanToEdit?.entregaId) }
+    val selectedCommunityId =
+        remember(quedanToEdit) { mutableStateOf<Long?>(quedanToEdit?.communityId) }
     val errorState = remember { mutableStateOf<String?>(null) }
-    
+
     val isEditing = quedanToEdit != null
-    
+
     LaunchedEffect(quedanId) {
         if (quedanId != null) {
             viewModel.loadLines(quedanId)
@@ -125,7 +129,7 @@ fun QuedanCreateScreen(
             viewModel.clearSelection()
         }
     }
-    
+
     var showProductDialog by remember { mutableStateOf(false) }
 
     if (showProductDialog) {
@@ -219,7 +223,19 @@ fun QuedanCreateScreen(
                 icon = Icons.Default.LocalShipping,
                 displayText = { it?.name ?: "Seleccione una entrega" }
             )
-            
+
+            // Dropdown para Comunidades
+            StyledDropdown(
+                items = communities,
+                selectedItem = communities.find { it.id == selectedCommunityId.value },
+                onItemSelected = { community ->
+                    selectedCommunityId.value = community.id
+                },
+                label = "Seleccionar Comunidad",
+                icon = Icons.Default.LocationOn,
+                displayText = { it?.name ?: "Seleccione una comunidad" }
+            )
+
             // Sección de Productos
             Text(
                 text = "Productos",
@@ -228,7 +244,7 @@ fun QuedanCreateScreen(
                 color = Color.Black,
                 modifier = Modifier.align(Alignment.Start)
             )
-            
+
             Button(
                 onClick = { showProductDialog = true },
                 modifier = Modifier.fillMaxWidth(),
@@ -289,13 +305,20 @@ fun QuedanCreateScreen(
                     return@Button
                 }
 
+                val communityId = selectedCommunityId.value
+                if (communityId == null) {
+                    errorState.value = "Debe seleccionar una comunidad"
+                    return@Button
+                }
+
                 // Crear entidad QuedanEntity. id será null hasta sincronizar con Odoo.
                 val quedan = QuedanEntity(
                     localId = quedanToEdit?.localId ?: 0,
                     numero = numero,
                     fecha = fecha,
                     contactoId = contactoId,
-                    entregaId = entregaId
+                    entregaId = entregaId,
+                    communityId = communityId
                 )
 
                 // Llamada al ViewModel para persistir localmente
@@ -314,7 +337,11 @@ fun QuedanCreateScreen(
                     viewModel.insertQuedan(
                         quedanEntity = quedan,
                         onSuccess = {
-                            Toast.makeText(context, "Quedan guardado localmente", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(
+                                context,
+                                "Quedan guardado localmente",
+                                Toast.LENGTH_SHORT
+                            ).show()
                             onSaved?.invoke()
                         },
                         onError = { error ->
@@ -379,14 +406,14 @@ fun ProductLineItem(
                     modifier = Modifier.size(32.dp)
                 ) {
                     Icon(
-                        Icons.Default.Delete, 
-                        contentDescription = "Eliminar", 
+                        Icons.Default.Delete,
+                        contentDescription = "Eliminar",
                         tint = Color.Red,
                         modifier = Modifier.size(20.dp)
                     )
                 }
             }
-            
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -394,7 +421,7 @@ fun ProductLineItem(
                 // Cantidad
                 OutlinedTextField(
                     value = if (line.quantity == 0) "" else line.quantity.toString(),
-                    onValueChange = { 
+                    onValueChange = {
                         val qty = it.filter { char -> char.isDigit() }.toIntOrNull() ?: 0
                         onQuantityChange(qty)
                     },
@@ -410,7 +437,7 @@ fun ProductLineItem(
                         unfocusedContainerColor = Color.White
                     )
                 )
-                
+
                 // Unidad de Medida (Bloqueada)
                 OutlinedTextField(
                     value = unitName,
