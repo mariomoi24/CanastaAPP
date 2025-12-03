@@ -12,6 +12,8 @@ import com.example.canastaapp.producer.domain.ProducerRepository
 import com.example.canastaapp.product.data.database.ProductEntity
 import com.example.canastaapp.product.domain.ProductRepository
 import com.example.canastaapp.quedan.data.database.QuedanEntity
+import com.example.canastaapp.quedan.data.database.QuedanLineEntity
+import com.example.canastaapp.quedan.domain.QuedanLineRepository
 import com.example.canastaapp.quedan.domain.QuedanRepository
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
 import com.example.canastaapp.unit_of_measure.domain.UnitOfMeasureRepository
@@ -27,7 +29,8 @@ class QuedanViewModel(
     private val deliveryRepository: DeliveryRepository,
     private val producerRepository: ProducerRepository,
     private val productRepository: ProductRepository,
-    private val unitOfMeasureRepository: UnitOfMeasureRepository
+    private val unitOfMeasureRepository: UnitOfMeasureRepository,
+    private val quedanLineRepository: QuedanLineRepository
 ) : ViewModel() {
 
     private val _listQuedan: StateFlow<List<QuedanEntity>> = repository.getAll()
@@ -114,8 +117,20 @@ class QuedanViewModel(
 
     fun insertQuedan(quedanEntity: QuedanEntity) {
         viewModelScope.launch {
-            repository.insert(quedanEntity)
-            // TODO: Handle saving lines if needed locally or syncing
+            val result = repository.insert(quedanEntity)
+            if (result is com.example.canastaapp.core.domain.ResultDatabase.Success) {
+                val quedanId = result.data
+                val lines = _selectedLines.value.map { uiState ->
+                    QuedanLineEntity(
+                        quedanLocalId = quedanId,
+                        productId = uiState.product.id,
+                        uomId = uiState.uomId,
+                        quantity = uiState.quantity
+                    )
+                }
+                quedanLineRepository.insertAll(lines)
+                _selectedLines.value = emptyList() // Clear after save
+            }
         }
     }
 
@@ -128,7 +143,43 @@ class QuedanViewModel(
     fun updateQuedan(quedanEntity: QuedanEntity) {
         viewModelScope.launch {
             repository.update(quedanEntity)
+            // Replace lines: delete old ones and insert new ones
+            quedanLineRepository.deleteByQuedanId(quedanEntity.localId)
+            val lines = _selectedLines.value.map { uiState ->
+                QuedanLineEntity(
+                    quedanLocalId = quedanEntity.localId,
+                    productId = uiState.product.id,
+                    uomId = uiState.uomId,
+                    quantity = uiState.quantity
+                )
+            }
+            quedanLineRepository.insertAll(lines)
+            _selectedLines.value = emptyList() // Clear after save
         }
+    }
+
+    fun loadLines(quedanId: Long) {
+        viewModelScope.launch {
+            val result = quedanLineRepository.getByQuedanId(quedanId)
+            if (result is com.example.canastaapp.core.domain.ResultDatabase.Success) {
+                val lines = result.data
+                val products = _listProducts.value
+                val uiStates = lines.mapNotNull { line ->
+                    products.find { it.id == line.productId }?.let { product ->
+                        QuedanLineUiState(
+                            product = product,
+                            quantity = line.quantity,
+                            uomId = line.uomId
+                        )
+                    }
+                }
+                _selectedLines.value = uiStates
+            }
+        }
+    }
+    
+    fun clearSelection() {
+        _selectedLines.value = emptyList()
     }
 
     @Composable

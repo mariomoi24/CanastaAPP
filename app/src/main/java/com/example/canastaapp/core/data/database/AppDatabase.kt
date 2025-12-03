@@ -14,6 +14,8 @@ import com.example.canastaapp.product.data.database.ProductDao
 import com.example.canastaapp.product.data.database.ProductEntity
 import com.example.canastaapp.quedan.data.database.QuedanDao
 import com.example.canastaapp.quedan.data.database.QuedanEntity
+import com.example.canastaapp.quedan.data.database.QuedanLineDao
+import com.example.canastaapp.quedan.data.database.QuedanLineEntity
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureDao
 import com.example.canastaapp.unit_of_measure.data.database.UnitOfMeasureEntity
 import com.example.canastaapp.settings.data.database.SettingsDao
@@ -28,9 +30,10 @@ import com.example.canastaapp.settings.data.database.SettingsEntity
         ProductEntity::class,
         UnitOfMeasureEntity::class,
         QuedanEntity::class,
+        QuedanLineEntity::class,
         SettingsEntity::class,
     ],
-    version = 3
+    version = 4
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun authDao(): AuthDao
@@ -40,5 +43,6 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun productDao(): ProductDao
     abstract fun unitOfMeasureDao(): UnitOfMeasureDao
     abstract fun quedanDao(): QuedanDao
+    abstract fun quedanLineDao(): QuedanLineDao
     abstract fun settingsDao(): SettingsDao
 }

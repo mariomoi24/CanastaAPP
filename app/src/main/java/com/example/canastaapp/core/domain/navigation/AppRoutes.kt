@@ -13,4 +13,5 @@ object AppRoutes {
     const val COMUNITY = "Community"
     const val DELIVERY = "Delivery"
     const val UNIT_OF_MEASURE = "UnitOfMeasure"
+    const val EDIT = "Edit/{quedanId}"
 }

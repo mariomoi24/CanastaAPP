@@ -84,7 +84,8 @@ fun QuedanCreateScreen(
     modifier: Modifier = Modifier,
     viewModel: QuedanViewModel,
     onBack: (() -> Unit)? = null,
-    onSaved: (() -> Unit)? = null
+    onSaved: (() -> Unit)? = null,
+    quedanId: Long? = null
 ) {
     val context = LocalContext.current
     val scrollState = rememberScrollState()
@@ -95,21 +96,36 @@ fun QuedanCreateScreen(
     val products by viewModel.listProducts.collectAsState()
     val units by viewModel.listUnits.collectAsState()
     val selectedLines by viewModel.selectedLines.collectAsState()
+    val quedanList by viewModel.listQuedan.collectAsState()
 
-    val numeroState = remember { mutableStateOf("") }
+    val quedanToEdit = remember(quedanId, quedanList) {
+        quedanList.find { it.localId == quedanId }
+    }
+
+    val numeroState = remember(quedanToEdit) { mutableStateOf(quedanToEdit?.numero ?: "") }
     // Usar Date + SimpleDateFormat para compatibilidad con minSdk 24
-    val fechaState = remember {
+    val fechaState = remember(quedanToEdit) {
         mutableStateOf(
-            SimpleDateFormat(
+            quedanToEdit?.fecha ?: SimpleDateFormat(
                 "yyyy-MM-dd",
                 Locale.getDefault()
             ).format(Date())
         )
     }
-    val selectedProducerId = remember { mutableStateOf<Long?>(null) }
-    val selectedDeliveryId = remember { mutableStateOf<Long?>(null) }
-    val totalState = remember { mutableStateOf("") }
+    val selectedProducerId = remember(quedanToEdit) { mutableStateOf<Long?>(quedanToEdit?.contactoId) }
+    val selectedDeliveryId = remember(quedanToEdit) { mutableStateOf<Long?>(quedanToEdit?.entregaId) }
+    val totalState = remember(quedanToEdit) { mutableStateOf(quedanToEdit?.total?.toString() ?: "") }
     val errorState = remember { mutableStateOf<String?>(null) }
+    
+    val isEditing = quedanToEdit != null
+    
+    LaunchedEffect(quedanId) {
+        if (quedanId != null) {
+            viewModel.loadLines(quedanId)
+        } else {
+            viewModel.clearSelection()
+        }
+    }
     
     var showProductDialog by remember { mutableStateOf(false) }
 
@@ -138,7 +154,7 @@ fun QuedanCreateScreen(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                text = "Crear Quedan",
+                text = if (isEditing) "Editar Quedan" else "Crear Quedan",
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Black,
@@ -286,6 +302,7 @@ fun QuedanCreateScreen(
 
                 // Crear entidad QuedanEntity. id será null hasta sincronizar con Odoo.
                 val quedan = QuedanEntity(
+                    localId = quedanToEdit?.localId ?: 0,
                     numero = numero,
                     fecha = fecha,
                     contactoId = contactoId,
@@ -294,9 +311,14 @@ fun QuedanCreateScreen(
                 )
 
                 // Llamada al ViewModel para persistir localmente
-                viewModel.insertQuedan(quedan)
-
-                Toast.makeText(context, "Quedan guardado localmente", Toast.LENGTH_SHORT).show()
+                if (isEditing) {
+                    viewModel.updateQuedan(quedan)
+                    Toast.makeText(context, "Quedan actualizado", Toast.LENGTH_SHORT).show()
+                } else {
+                    viewModel.insertQuedan(quedan)
+                    Toast.makeText(context, "Quedan guardado localmente", Toast.LENGTH_SHORT).show()
+                }
+                
                 onSaved?.invoke()
             },
             modifier = Modifier
@@ -314,7 +336,7 @@ fun QuedanCreateScreen(
             )
             Spacer(modifier = Modifier.size(8.dp))
             Text(
-                text = "Guardar",
+                text = if (isEditing) "Actualizar" else "Guardar",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.Black

@@ -58,7 +58,8 @@ fun ListQuedanScreen(
     onItemClick: (QuedanEntity) -> Unit = {},
     token: String?,
     onBack: () -> Unit = {},
-    goToCreateQuedan : () -> Unit = {}
+    goToCreateQuedan : () -> Unit = {},
+    onEditQuedan: (Long) -> Unit = {}
 ) {
     val quedanList by viewModel.listQuedan.collectAsState()
     var showDeleteDialog by remember { mutableStateOf<QuedanEntity?>(null) }
@@ -188,7 +189,7 @@ fun ListQuedanScreen(
                             viewModel = viewModel,
                             onClick = { onItemClick(quedan) },
                             onDelete = { showDeleteDialog = quedan },
-                            onEdit = { onItemClick(quedan) }
+                            onEdit = { onEditQuedan(quedan.localId) }
                         )
                     }
                 }

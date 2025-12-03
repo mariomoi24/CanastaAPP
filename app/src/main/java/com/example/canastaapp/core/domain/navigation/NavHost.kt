@@ -179,7 +179,35 @@ fun NavHost(
                                         inclusive = true
                                     }
                                 }
+                            },
+                            onEditQuedan = { quedanId ->
+                                navController.navigate(AppRoutes.EDIT.replace("{quedanId}", quedanId.toString()))
                             }
+                        )
+                    }
+                    composable(AppRoutes.EDIT) { backStackEntry ->
+                        val quedanId = backStackEntry.arguments?.getString("quedanId")?.toLongOrNull()
+                        QuedanCreateScreen(
+                            modifier = Modifier
+                                .background(Color.White)
+                                .padding(innerPadding)
+                                .fillMaxSize(),
+                            viewModel = quedanViewModel,
+                            onBack = {
+                                navController.navigate(AppRoutes.LIST) {
+                                    popUpTo(AppRoutes.EDIT) {
+                                        inclusive = true
+                                    }
+                                }
+                            },
+                            onSaved = {
+                                navController.navigate(AppRoutes.LIST) {
+                                    popUpTo(AppRoutes.EDIT) {
+                                        inclusive = true
+                                    }
+                                }
+                            },
+                            quedanId = quedanId
                         )
                     }
                     composable(AppRoutes.CATALOG) { backStackEntry ->

@@ -37,8 +37,11 @@ import com.example.canastaapp.product.domain.ProductRepositoryImpl
 import com.example.canastaapp.product.domain.RemoteProductDataSource
 import com.example.canastaapp.product.presentation.ProductViewModel
 import com.example.canastaapp.quedan.data.database.QuedanDao
+import com.example.canastaapp.quedan.data.database.QuedanLineDao
 import com.example.canastaapp.quedan.domain.QuedanDataSource
 import com.example.canastaapp.quedan.domain.QuedanLineDataSource
+import com.example.canastaapp.quedan.domain.QuedanLineRepository
+import com.example.canastaapp.quedan.domain.QuedanLineRepositoryImpl
 import com.example.canastaapp.quedan.domain.QuedanRepository
 import com.example.canastaapp.quedan.domain.QuedanRepositoryImpl
 import com.example.canastaapp.quedan.domain.RemoteQuedanDataSource
@@ -84,6 +87,7 @@ object KoinAppModule {
         single<ProductDao> { get<AppDatabase>().productDao() }
         single<UnitOfMeasureDao> { get<AppDatabase>().unitOfMeasureDao() }
         single<QuedanDao> { get<AppDatabase>().quedanDao() }
+        single<QuedanLineDao> { get<AppDatabase>().quedanLineDao() }
         single<SettingsDao> { get<AppDatabase>().settingsDao() }
 
         singleOf(::AuthRepositoryImpl).bind<AuthRepository>()
@@ -94,6 +98,7 @@ object KoinAppModule {
         singleOf(::CommunityRepositoryImpl).bind<CommunityRepository>()
         singleOf(::DeliveryRepositoryImpl).bind<DeliveryRepository>()
         singleOf(::SettingsRepositoryImpl).bind<SettingsRepository>()
+        singleOf(::QuedanLineRepositoryImpl).bind<QuedanLineRepository>()
     }
 
     val netWorking = module {
