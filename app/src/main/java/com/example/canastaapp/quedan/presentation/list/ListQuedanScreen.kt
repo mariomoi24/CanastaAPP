@@ -20,6 +20,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Card
@@ -189,13 +191,26 @@ private fun QuedanCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "Quedan #${quedan.numero}",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 22.sp,
-                    color = Color(0xFF2ECC40)
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = "Quedan #${quedan.numero}",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 22.sp,
+                        color = Color(0xFF2ECC40)
+                    )
+
+                    // Indicador de sincronización
+                    Icon(
+                        imageVector = if (quedan.isSynced) Icons.Default.CheckCircle else Icons.Default.CloudOff,
+                        contentDescription = if (quedan.isSynced) "Sincronizado" else "No sincronizado",
+                        tint = if (quedan.isSynced) Color(0xFF4CAF50) else Color(0xFFFF9800),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
 
                 // Badge con total
                 Box(

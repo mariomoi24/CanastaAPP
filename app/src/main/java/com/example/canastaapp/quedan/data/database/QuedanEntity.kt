@@ -28,5 +28,8 @@ data class QuedanEntity(
     val entregaId: Long,
 
     @ColumnInfo(name = "total")
-    val total: Double
+    val total: Double,
+
+    @ColumnInfo(name = "is_synced")
+    val isSynced: Boolean = false
 )
