@@ -1,5 +1,8 @@
 package com.example.canastaapp.quedan.presentation
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.canastaapp.delivery.data.database.DeliveryEntity
@@ -53,21 +56,16 @@ class QuedanViewModel(
 
     val listProducers: StateFlow<List<ProducerEntity>> = _listProducers
 
-    /**
-     * Obtiene el nombre del productor por su ID
-     * @param id ID del productor
-     * @return Nombre del productor o "Desconocido" si no se encuentra
-     */
+    @Composable
     fun getProducerName(id: Long): String {
-        return _listProducers.value.find { it.id == id }?.name ?: "Productor Desconocido"
+        val producers by _listProducers.collectAsState()
+        return producers.find { it.id == id }?.name ?: "Productor Desconocido"
     }
 
-    /**
-     * Obtiene el nombre de la ruta por su ID
-     * @param id ID de la ruta
-     * @return Nombre de la ruta o "Desconocido" si no se encuentra
-     */
+
+    @Composable
     fun getDeliveryName(id: Long): String {
-        return _listDeliveries.value.find { it.id == id }?.name ?: "Ruta Desconocida"
+        val deliveries by _listDeliveries.collectAsState()
+        return deliveries.find { it.id == id }?.name ?: "Ruta Desconocida"
     }
 }
