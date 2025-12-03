@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.LocalShipping
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.AlertDialog
@@ -247,6 +248,7 @@ private fun QuedanCard(
 ) {
     val producerName = viewModel.getProducerName(quedan.contactoId)
     val deliveryName = viewModel.getDeliveryName(quedan.entregaId)
+    val communityName = viewModel.getCommunityName(quedan.communityId)
 
     Card(
         modifier = Modifier
@@ -318,7 +320,16 @@ private fun QuedanCard(
                 value = deliveryName,
                 iconTint = Color(0xFFFF9800)
             )
-            
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            InfoRow(
+                icon = Icons.Default.LocationOn,
+                label = "Comunidad",
+                value = communityName,
+                iconTint = Color(0xFF00BCD4)
+            )
+
             Spacer(modifier = Modifier.height(16.dp))
             
             // Acciones

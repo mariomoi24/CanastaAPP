@@ -241,6 +241,12 @@ class QuedanViewModel(
         val deliveries by _listDeliveries.collectAsState()
         return deliveries.find { it.id == id }?.name ?: "Ruta Desconocida"
     }
+
+    @Composable
+    fun getCommunityName(id: Long): String {
+        val communities by _listCommunities.collectAsState()
+        return communities.find { it.id == id }?.name ?: "Comunidad Desconocida"
+    }
 }
 
 data class QuedanLineUiState(
