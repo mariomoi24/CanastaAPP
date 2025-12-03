@@ -8,7 +8,8 @@ data class QuedanRequest(
     val numero: String,
     val fecha: String,
     @SerialName("contacto_id") val contactoId: Long,
-    @SerialName("entrega_id") val entregaId: Long
+    @SerialName("entrega_id") val entregaId: Long,
+    @SerialName("comunidad_id") val communityId: Long
 )
 
 @Serializable

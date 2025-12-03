@@ -78,7 +78,8 @@ class QuedanRepositoryImpl(
                     numero = quedan.numero,
                     fecha = quedan.fecha,
                     contactoId = quedan.contactoId,
-                    entregaId = quedan.entregaId
+                    entregaId = quedan.entregaId,
+                    communityId = quedan.communityId
                 )
                 when (val result = remoteDataSource.create(request, token)) {
                     is Result.Error -> return Result.Error(SyncError.Network("Error creating Quedan ${quedan.numero}"))
