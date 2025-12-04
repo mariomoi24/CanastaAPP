@@ -36,6 +36,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -173,63 +175,113 @@ fun ListQuedanScreen(
                 }
             } else {
                 // Lista con estilo mejorado
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "Quedanes Creados",
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-
-                    val context = LocalContext.current
-                    var isSyncing by remember { mutableStateOf(false) }
-
-                    IconButton(
-                        onClick = {
-                            isSyncing = true
-                            viewModel.syncQuedans(
-                                onSuccess = {
-                                    isSyncing = false
-                                    Toast.makeText(context, "Sincronización exitosa", Toast.LENGTH_SHORT).show()
-                                },
-                                onError = { error ->
-                                    isSyncing = false
-                                    Toast.makeText(context, "Error: $error", Toast.LENGTH_LONG).show()
-                                }
-                            )
-                        },
-                        enabled = !isSyncing
+                Column {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 4.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        if (isSyncing) {
-                            androidx.compose.material3.CircularProgressIndicator(modifier = Modifier.size(24.dp))
-                        } else {
-                            Icon(
-                                imageVector = Icons.Default.CloudUpload,
-                                contentDescription = "Sincronizar",
-                                tint = Color(0xFF2196F3)
-                            )
+                        Text(
+                            text = "Quedanes Creados",
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        val context = LocalContext.current
+                        var isSyncing by remember { mutableStateOf(false) }
+
+                        IconButton(
+                            onClick = {
+                                isSyncing = true
+                                viewModel.syncQuedans(
+                                    onSuccess = {
+                                        isSyncing = false
+                                        Toast.makeText(context, "Sincronización exitosa", Toast.LENGTH_SHORT).show()
+                                    },
+                                    onError = { error ->
+                                        isSyncing = false
+                                        Toast.makeText(context, "Error: $error", Toast.LENGTH_LONG).show()
+                                    }
+                                )
+                            },
+                            enabled = !isSyncing
+                        ) {
+                            if (isSyncing) {
+                                androidx.compose.material3.CircularProgressIndicator(modifier = Modifier.size(24.dp))
+                            } else {
+                                Icon(
+                                    imageVector = Icons.Default.CloudUpload,
+                                    contentDescription = "Sincronizar",
+                                    tint = Color(0xFF2196F3)
+                                )
+                            }
                         }
                     }
-                }
 
-                LazyColumn(
-                    modifier = Modifier.fillMaxWidth(),
-                    contentPadding = PaddingValues(vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    items(quedanList, key = { it.localId }) { quedan ->
-                        QuedanCard(
-                            quedan = quedan,
-                            viewModel = viewModel,
-                            onClick = { onItemClick(quedan) },
-                            onDelete = { showDeleteDialog = quedan },
-                            onEdit = { onEditQuedan(quedan.localId) }
+                    // Filtros
+                    var currentFilter by remember { mutableStateOf(QuedanFilter.ALL) }
+                    
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FilterChip(
+                            selected = currentFilter == QuedanFilter.ALL,
+                            onClick = { currentFilter = QuedanFilter.ALL },
+                            label = { Text("Todos") }
                         )
+                        FilterChip(
+                            selected = currentFilter == QuedanFilter.SYNCED,
+                            onClick = { currentFilter = QuedanFilter.SYNCED },
+                            label = { Text("Enviados") }
+                        )
+                        FilterChip(
+                            selected = currentFilter == QuedanFilter.NOT_SYNCED,
+                            onClick = { currentFilter = QuedanFilter.NOT_SYNCED },
+                            label = { Text("Pendientes") }
+                        )
+                    }
+
+                    val filteredList = remember(quedanList, currentFilter) {
+                        when (currentFilter) {
+                            QuedanFilter.ALL -> quedanList
+                            QuedanFilter.SYNCED -> quedanList.filter { it.isSynced }
+                            QuedanFilter.NOT_SYNCED -> quedanList.filter { !it.isSynced }
+                        }
+                    }
+
+                    if (filteredList.isEmpty()) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(32.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "No hay resultados para este filtro",
+                                color = Color.Gray
+                            )
+                        }
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentPadding = PaddingValues(vertical = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            items(filteredList, key = { it.localId }) { quedan ->
+                                QuedanCard(
+                                    quedan = quedan,
+                                    viewModel = viewModel,
+                                    onClick = { onItemClick(quedan) },
+                                    onDelete = { showDeleteDialog = quedan },
+                                    onEdit = { onEditQuedan(quedan.localId) }
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -253,7 +305,7 @@ private fun QuedanCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onClick() },
+            .clickable { onEdit() },
         colors = CardDefaults.cardColors(containerColor = Color.White),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         shape = RoundedCornerShape(12.dp)
@@ -290,61 +342,6 @@ private fun QuedanCard(
                     )
                 }
 
-
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Información detallada con íconos
-            InfoRow(
-                icon = Icons.Default.CalendarToday,
-                label = "Fecha",
-                value = quedan.fecha,
-                iconTint = Color(0xFF2196F3)
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            InfoRow(
-                icon = Icons.Default.Person,
-                label = "Productor",
-                value = producerName,
-                iconTint = Color(0xFF9C27B0)
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            InfoRow(
-                icon = Icons.Default.LocalShipping,
-                label = "Ruta",
-                value = deliveryName,
-                iconTint = Color(0xFFFF9800)
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            InfoRow(
-                icon = Icons.Default.LocationOn,
-                label = "Comunidad",
-                value = communityName,
-                iconTint = Color(0xFF00BCD4)
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-            
-            // Acciones
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                IconButton(onClick = onEdit) {
-                    Icon(
-                        imageVector = Icons.Default.Edit,
-                        contentDescription = "Editar",
-                        tint = Color(0xFF2196F3)
-                    )
-                }
                 IconButton(onClick = onDelete) {
                     Icon(
                         imageVector = Icons.Default.Delete,
@@ -352,6 +349,51 @@ private fun QuedanCard(
                         tint = Color.Red
                     )
                 }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Información detallada con íconos
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                InfoRow(
+                    modifier = Modifier.weight(1f),
+                    icon = Icons.Default.CalendarToday,
+                    label = "Fecha",
+                    value = quedan.fecha,
+                    iconTint = Color(0xFF2196F3)
+                )
+                InfoRow(
+                    modifier = Modifier.weight(1f),
+                    icon = Icons.Default.Person,
+                    label = "Productor",
+                    value = producerName,
+                    iconTint = Color(0xFF9C27B0)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                InfoRow(
+                    modifier = Modifier.weight(1f),
+                    icon = Icons.Default.LocalShipping,
+                    label = "Ruta",
+                    value = deliveryName,
+                    iconTint = Color(0xFFFF9800)
+                )
+                InfoRow(
+                    modifier = Modifier.weight(1f),
+                    icon = Icons.Default.LocationOn,
+                    label = "Comunidad",
+                    value = communityName,
+                    iconTint = Color(0xFF00BCD4)
+                )
             }
         }
     }
@@ -362,6 +404,7 @@ private fun QuedanCard(
  */
 @Composable
 private fun InfoRow(
+    modifier: Modifier = Modifier,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     label: String,
     value: String,
@@ -369,7 +412,7 @@ private fun InfoRow(
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth()
+        modifier = modifier
     ) {
         Box(
             modifier = Modifier
@@ -388,22 +431,28 @@ private fun InfoRow(
             )
         }
 
-        Spacer(modifier = Modifier.padding(horizontal = 8.dp))
+        Spacer(modifier = Modifier.padding(horizontal = 4.dp))
 
         Column {
             Text(
                 text = label,
                 style = MaterialTheme.typography.bodySmall,
                 color = Color(0xFF999999),
-                fontSize = 12.sp
+                fontSize = 11.sp
             )
             Text(
                 text = value,
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.bodyMedium,
                 color = Color(0xFF333333),
-                fontWeight = FontWeight.Medium,
-                fontSize = 15.sp
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
             )
         }
     }
+}
+
+enum class QuedanFilter {
+    ALL, SYNCED, NOT_SYNCED
 }
