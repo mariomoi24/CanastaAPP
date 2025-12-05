@@ -1,6 +1,7 @@
 package com.example.canastaapp.quedan.domain
 
 import com.example.canastaapp.auth.domain.AuthRepository
+import com.example.canastaapp.core.domain.NetworkError
 import com.example.canastaapp.core.domain.Result
 import com.example.canastaapp.core.domain.ResultDatabase
 import com.example.canastaapp.quedan.data.database.QuedanDao
@@ -63,7 +64,14 @@ class QuedanRepositoryImpl(
 
             val numbers = unsynced.map { it.numero }
             when (val validation = remoteDataSource.validateNumbers(numbers, token)) {
-                is Result.Error -> return Result.Error(SyncError.Network("Error validating numbers"))
+                is Result.Error -> {
+                    val message = if (validation.error == NetworkError.NO_INTERNET) {
+                        "No estás conectado a internet"
+                    } else {
+                        "Error validando números"
+                    }
+                    return Result.Error(SyncError.Network(message))
+                }
                 is Result.Success -> {
                     if (validation.data.content.isNotEmpty()) {
                         val existing = validation.data.content.joinToString { it.numero }
@@ -82,7 +90,14 @@ class QuedanRepositoryImpl(
                     communityId = quedan.communityId
                 )
                 when (val result = remoteDataSource.create(request, token)) {
-                    is Result.Error -> return Result.Error(SyncError.Network("Error creating Quedan ${quedan.numero}"))
+                    is Result.Error -> {
+                        val message = if (result.error == NetworkError.NO_INTERNET) {
+                            "No estás conectado a internet"
+                        } else {
+                            "Error creando Quedan ${quedan.numero}"
+                        }
+                        return Result.Error(SyncError.Network(message))
+                    }
                     is Result.Success -> {
                         val serverId = result.data.id
                         // Update local

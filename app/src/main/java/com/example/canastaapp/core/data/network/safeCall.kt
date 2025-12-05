@@ -15,6 +15,14 @@ suspend inline fun <reified T> safeCall(
         execute()
     } catch (e: UnresolvedAddressException) {
         return Result.Error(NetworkError.NO_INTERNET)
+    } catch (e: java.net.UnknownHostException) {
+        return Result.Error(NetworkError.NO_INTERNET)
+    } catch (e: java.net.ConnectException) {
+        return Result.Error(NetworkError.NO_INTERNET)
+    } catch (e: io.ktor.client.network.sockets.ConnectTimeoutException) {
+        return Result.Error(NetworkError.REQUEST_TIMEOUT)
+    } catch (e: io.ktor.client.network.sockets.SocketTimeoutException) {
+        return Result.Error(NetworkError.REQUEST_TIMEOUT)
     } catch (e: SerializationException) {
         return Result.Error(NetworkError.SERIALIZATION)
     } catch (e: Exception) {
