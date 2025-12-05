@@ -1,123 +1,91 @@
-# Canasta Campesina — Flujo Operacional
+# Canasta Campesina — Aplicación Móvil
 
-Descripción: Documento técnico que explica el flujo operacional completo de la aplicación móvil Canasta Campesina, incluyendo autenticación, trabajo offline, creación de "Quedan" y sincronización con Odoo. Este README sirve como referencia para desarrolladores y QA.
+Descripción: Aplicación móvil nativa Android desarrollada en **Kotlin** y **Jetpack Compose** para la gestión operativa de "Canasta Campesina". Permite la recolección de datos en campo (offline-first), gestión de "Quedanes" y sincronización con un backend Odoo.
 
-## Tecnologías principales
-- Kotlin, Java
-- Gradle
-- Room (Base de datos local)
-- Retrofit / OkHttp (API hacia Odoo)
-- Coroutines / Flow
-- Hilt (DI)
-- JWT para autenticación
+## 🛠 Tecnologías y Stack
 
-## Objetivo
-Proveer una aplicación móvil que funcione offline en campo y permita recopilar, validar y sincronizar registros de recepción de producto ("Quedanes") con un backend Odoo mediante JWT. El proceso debe ser robusto ante mala conectividad, asegurar integridad de datos y manejo claro de errores.
+El proyecto utiliza un stack moderno de desarrollo Android:
 
----
+*   **Lenguaje**: [Kotlin](https://kotlinlang.org/) (100%)
+*   **UI Toolkit**: [Jetpack Compose](https://developer.android.com/jetpack/compose) (Material Design 3)
+*   **Inyección de Dependencias**: [Koin](https://insert-koin.io/)
+*   **Networking**: [Ktor Client](https://ktor.io/)
+*   **Base de Datos Local**: [Room](https://developer.android.com/training/data-storage/room)
+*   **Asincronismo**: Coroutines y Flow
+*   **Arquitectura**: MVVM con estructura por características (Feature-based)
+*   **Navegación**: Compose Navigation
+*   **Serialización**: Kotlinx Serialization
 
-## 1. Inicio y Acceso Seguro (Login)
-- Al iniciar la app se verifica si existe un Token JWT válido almacenado localmente.
-    - Si existe y es válido: navegar directamente al Menú Principal.
-    - Si no existe o es inválido/expirado: mostrar `AuthScreen` para ingreso de credenciales de Odoo (usuario, contraseña, base de datos).
-- Login exitoso:
-    - Se recibe Token JWT desde Odoo.
-    - Almacenar Token de forma segura (preferible SharedPreferences encriptado o DataStore con cifrado).
-    - Redirigir al Menú Principal.
-- Errores de autenticación deben mostrar mensajes claros y no permitir avanzar.
+## ✨ Funcionalidades Principales
 
----
+### 1. Autenticación y Seguridad
+*   Login contra backend Odoo.
+*   Manejo de sesiones mediante **JWT**.
+*   Persistencia segura de tokens y datos de usuario.
 
-## 2. Menú Principal y Preparación Offline
-- Menú principal con tres funcionalidades claves:
-    1. Crear Quedan (CreateQuedanScreen)
-    2. Listar Quedanes (QuedanListScreen) — para sincronizar/gestionar pendientes
-    3. Catálogos — gestión y actualización de datos maestros
-- Sincronización de Datos Maestros (Catálogos):
-    - Antes de salir al campo, el usuario debe pulsar "Actualizar" en Catálogos.
-    - Esto descarga desde Odoo y persiste en Room: Productores, Productos, UoM, Entregas, Precios, etc.
-    - Operación idempotente: sobrescribir/actualizar registros locales según timestamp o id.
-    - Debe soportar reintentos, progreso y logging de errores de red.
-- Resultado: toda la navegación de creación del Quedan se realiza con datos locales sin depender de conexión.
+### 2. Funcionamiento Offline-First
+*   La aplicación está diseñada para operar sin conexión a internet.
+*   **Sincronización de Catálogos**: Descarga y almacenamiento local de Productores, Productos, Unidades de Medida, Comunidades, etc.
+*   **Persistencia Local**: Todos los "Quedanes" creados se guardan primero en la base de datos local (Room).
 
----
+### 3. Gestión de Quedanes
+*   **Creación**: Formulario dinámico para registrar recepciones de producto.
+    *   Selección de Productor, Ruta, Comunidad.
+    *   Agregar múltiples líneas de productos con validación de precios y cantidades.
+*   **Listado**: Visualización del historial de Quedanes locales y sus estados (Pendiente, Sincronizado).
+*   **Sincronización**: Envío por lotes de Quedanes pendientes al servidor cuando hay conexión.
 
-## 3. Flujo Crítico: Creación del "Quedan" (CreateQuedanScreen)
-- El "Quedan" es el registro de recepción (cabecera + líneas).
-- Cabecera del Quedan (seleccionado desde catálogos locales):
-    - Productor (select)
-    - Entrega / Ruta / Centro de acopio (select)
-    - Fecha (por defecto la fecha actual, editable)
-    - Otros metadatos (observaciones, responsable)
-- Líneas del Quedan:
-    - Una línea por tipo de producto entregado.
-    - Campos por línea: Producto (select), Unidad de Medida (UoM), Cantidad, Precio Unitario.
-    - Validaciones en UI: cantidades > 0, precio >= 0, campos obligatorios.
-- Guardado Local ("Guardar Local"):
-    - Validar campos obligatorios (guard clauses y mensajes de error).
-    - Persistir Cabecera y Líneas en Room en una transacción local.
-    - Estado inicial del quedan: `PENDING` (pendiente de sincronizar).
-    - Registrar metadatos: localId, createdAt, updatedAt, odooId (nullable).
-- La experiencia offline debe ser fluida: confirmación de guardado y posibilidad de editar antes de enviar.
+### 4. Configuración Dinámica
+*   Pantalla de **Configuración** (`Settings`) que permite definir la URL del backend (IP y Puerto) dinámicamente, facilitando el despliegue en diferentes entornos (Dev, Prod, Local) sin recompilar la app.
 
----
+## 📂 Estructura del Proyecto
 
-## 4. Flujo de Sincronización (Del Móvil a Odoo)
-- Pantalla `QuedanListScreen`:
-    - Muestra todos los quedanes locales con estado `PENDING` o `FAILED`.
-    - Permite abrir `QuedanDetailScreen` para editar antes del envío.
-    - Botón "Enviar Registros a la BD" para iniciar sincronización en lote.
-- Proceso de envío (push) — por cada quedan pendiente:
-    1. Tomar el siguiente quedan en estado `PENDING`.
-    2. Marcar como `IN_PROGRESS` localmente para evitar duplicados concurrentes.
-    3. Realizar petición API a Odoo para crear la Cabecera del Quedan usando JWT.
-        - Si la respuesta es exitosa: Odoo devuelve `odooId` del quedan.
-        - Persistir `odooId` en la cabecera local.
-    4. Enviar las Líneas del quedan una a una vinculadas al `odooId`.
-        - Si todas las líneas se envían correctamente → marcar quedan como `SYNCED`.
-        - En caso de error por datos (400/422): marcar como `FAILED` y adjuntar mensaje de error para que el usuario revise en `QuedanDetailScreen`.
-        - En caso de fallo de autorización (401/403): notificar al usuario y forzar re-login (navegar a `AuthScreen`).
-        - En caso de error transitorio (timeout, 5xx): reintentar con backoff; si excede reintentos permitidos, dejar en `PENDING` o `FAILED` según política.
-    5. Continuar con el siguiente quedan.
-- Estados locales recomendados:
-    - `PENDING` — creado localmente, sin intentar enviar.
-    - `IN_PROGRESS` — en proceso de envío.
-    - `SYNCED` — enviado y confirmado por Odoo.
-    - `FAILED` — enviado pero Odoo devolvió error de datos o validación.
-- Reglas y buenas prácticas:
-    - Envíos idempotentes: usar `localId`/UUID para evitar duplicados en servidor si la petición se reintenta.
-    - Transaccionalidad: sólo marcar `SYNCED` si cabecera y todas las líneas se confirmaron.
-    - Manejar expiración de JWT detectando 401 y provocando re-login antes de continuar.
-    - Registrar logs y errores para diagnóstico (preferible con niveles y almacenamiento local para soporte).
-    - Mostrar progreso al usuario y resumen final (n enviados, n fallidos).
-    - Permitir reintento manual en `QuedanDetailScreen` tras la corrección.
+El código fuente se organiza por **features** (funcionalidades) para mejor escalabilidad:
 
----
+```
+com.example.canastaapp
+├── auth/           # Login y gestión de sesión
+├── catalog/        # Lógica de sincronización de catálogos
+├── community/      # Gestión de Comunidades
+├── core/           # Componentes compartidos, Utilerías, Base de datos global
+├── delivery/       # Gestión de Entregas
+├── home/           # Pantalla principal
+├── producer/       # Gestión de Productores
+├── product/        # Gestión de Productos
+├── quedan/         # Lógica central de Quedanes (Lista, Creación, Sync)
+├── settings/       # Configuración de la app (URL, puerto)
+├── unit_of_measure/# Unidades de medida
+├── CanastaApp.kt   # Clase de Aplicación + Config de Koin
+└── MainActivity.kt # Entry point
+```
 
-## Consideraciones técnicas y de calidad
-- Arquitectura: Clean Architecture (UI → ViewModel → UseCase → Repository → DataSource).
-- Resultados y estados: usar `sealed class Result<T>` y `UiState<T>` con Coroutines/Flow.
-- DB local: Room con DAOs para CabeceraQuedan y LineaQuedan; índices por estado y localId.
-- Seguridad: almacenar JWT en DataStore encriptado y eliminar al logout.
-- Concurrencia: evitar envíos concurrentes del mismo quedan (marcar `IN_PROGRESS`).
-- Tests: unitarios para UseCases y DAOs; integrados para repositorios con fakes.
-- Manejo de errores: mostrar mensajes amigables; documentar códigos Odoo esperados.
+## 🚀 Configuración y Ejecución
 
----
+1.  **Requisitos**:
+    *   Android Studio Ladybug o superior recomendado.
+    *   JDK 11 o 17.
+    *   Dispositivo Android con minSdk 24+ (Android 7.0).
 
-## Casos de error y respuestas esperadas
-- 401 / 403: token inválido/expirado → forzar login.
-- 400 / 422: datos inválidos → marcar `FAILED` y mostrar motivo para editar.
-- 5xx / timeouts: reintento con backoff; si persiste, dejar como `PENDING` y notificar.
-- Conflictos (duplicados): usar idempotencia y validar servidor para evitar duplicación.
+2.  **Instalación**:
+    ```bash
+    git clone https://github.com/nema4dev/CanastaApp.git
+    cd CanastaApp
+    ```
 
----
+3.  **Configuración de Entorno**:
+    *   El proyecto usa `kapt/ksp` para Room. Asegúrate de hacer un "Gradle Sync" al abrirlo.
+    *   Para desarrollo local, asegúrate de que tu backend Odoo esté corriendo y sea accesible desde el dispositivo/emulador (recuerda que `localhost` en emulador es `10.0.2.2`).
+    *   Puedes configurar la IP del servidor directamente en la pantalla de Login -> Configuración (ícono de engranaje).
 
-## Resumen rápido (pasos usuario)
-1. Abrir app → si JWT válido → Menú Principal; si no → Login.
-2. Ir a Catálogos → pulsar "Actualizar" (descarga datos maestros a Room).
-3. Crear Quedan en CreateQuedanScreen → llenar cabecera y líneas → "Guardar Local".
-4. En campo sin conexión: guardar tantos quedanes como necesite.
-5. Con conexión: en QuedanListScreen pulsar "Enviar Registros a la BD" → confirmar resultados; corregir errores en detalle y reintentar.
+## 🔄 Flujo de Trabajo Típico
 
----
+1.  **Login**: Ingresar credenciales. Si es la primera vez, configurar la URL del servidor.
+2.  **Sincronizar Catálogos**: Ir a "Catálogos" y descargar la data maestra.
+3.  **Operación en Campo**: Crear Quedanes. Estos se guardan con estado `PENDING`.
+4.  **Sincronización**: Al recuperar conexión, ir a la lista de Quedanes y pulsar el botón de envió para subir la información a Odoo.
+
+## 🤝 Contribución
+
+*   Seguir los lineamientos de Material Design 3.
+*   Mantener la separación de responsabilidades (ViewModel no debe tener referencias a Context/View).
+*   Utilizar Inyección de Dependencias vía Koin para cualquier nueva clase de servicio o repositorio.
