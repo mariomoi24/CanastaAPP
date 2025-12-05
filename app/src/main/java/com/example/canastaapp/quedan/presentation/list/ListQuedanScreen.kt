@@ -337,7 +337,7 @@ private fun QuedanCard(
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         fontSize = 22.sp,
-                        color = Color(0xFF2ECC40)
+                        color = Color(0xFF528832)
                     )
 
                     // Indicador de sincronización

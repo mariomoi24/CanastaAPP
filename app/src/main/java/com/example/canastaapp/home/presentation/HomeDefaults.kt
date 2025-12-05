@@ -26,19 +26,19 @@ fun defaultHomeItems(actions: HomeActions, authStateProvider: (() -> Boolean)?):
         HomeActionItem(
             label = "Crear quedan",
             icon = Icons.Filled.Add,
-            color = Color(0xFF5FE400),
+            color = Color(0xFF528832),
             action = actions.onCreateQuedan
         ),
         HomeActionItem(
             label = "Quedan creados",
             icon = Icons.AutoMirrored.Filled.List,
-            color = Color(0xFF5FE400),
+            color = Color(0xFF528832),
             action = actions.onQuedansCreated
         ),
         HomeActionItem(
             label = "Catálogos",
             icon = Icons.Filled.Book,
-            color = Color(0xFF5FE400),
+            color = Color(0xFF528832),
             action = actions.onCatalogs
         ),
         HomeActionItem(

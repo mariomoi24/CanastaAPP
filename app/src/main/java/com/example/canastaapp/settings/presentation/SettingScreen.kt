@@ -164,12 +164,12 @@ fun SettingScreen(
         ) {
 
             if (uiState.isLoading) {
-                CircularProgressIndicator(color = Color(0xFF2ECC40))
+                CircularProgressIndicator(color = Color(0xFF528832))
             } else {
                 ElegantButton(
                     text = "Probar conexión",
                     icon = Icons.Default.Refresh,
-                    backgroundColor = Color(0xFF2ECC40),
+                    backgroundColor = Color(0xFF528832),
                     onClick = { 
                         viewModel.testConnection(ipState.value.text, portState.value.text)
                     }
@@ -220,12 +220,12 @@ private fun StyledSettingTextField(
             .fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = Color(0xFF2ECC40),
+            focusedBorderColor = Color(0xFF528832),
             unfocusedBorderColor = Color(0xFFE0E0E0),
             focusedContainerColor = Color(0xFFFAF8F3),
             unfocusedContainerColor = Color(0xFFFAF8F3),
-            focusedLabelColor = Color(0xFF2ECC40),
-            cursorColor = Color(0xFF2ECC40),
+            focusedLabelColor = Color(0xFF528832),
+            cursorColor = Color(0xFF528832),
             disabledContainerColor = Color(0xFFF0F0F0),
             disabledBorderColor = Color(0xFFE0E0E0),
             disabledLabelColor = Color.Gray,

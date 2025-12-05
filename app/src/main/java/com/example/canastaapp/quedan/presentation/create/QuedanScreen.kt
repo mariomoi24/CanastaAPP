@@ -354,7 +354,7 @@ fun QuedanCreateScreen(
                 .fillMaxWidth()
                 .height(52.dp),
             shape = RoundedCornerShape(8.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2ECC40)),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF528832)),
             elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
         ) {
             Icon(
@@ -431,7 +431,7 @@ fun ProductLineItem(
                     singleLine = true,
                     textStyle = androidx.compose.ui.text.TextStyle(fontSize = 14.sp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Color(0xFF2ECC40),
+                        focusedBorderColor = Color(0xFF528832),
                         unfocusedBorderColor = Color(0xFFE0E0E0),
                         focusedContainerColor = Color.White,
                         unfocusedContainerColor = Color.White
@@ -562,12 +562,12 @@ private fun StyledTextField(
             .fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = Color(0xFF2ECC40),
+            focusedBorderColor = Color(0xFF528832),
             unfocusedBorderColor = Color(0xFFE0E0E0),
             focusedContainerColor = Color(0xFFFAF8F3),
             unfocusedContainerColor = Color(0xFFFAF8F3),
-            focusedLabelColor = Color(0xFF2ECC40),
-            cursorColor = Color(0xFF2ECC40)
+            focusedLabelColor = Color(0xFF528832),
+            cursorColor = Color(0xFF528832)
         ),
         keyboardOptions = KeyboardOptions(
             keyboardType = keyboardType,
@@ -650,12 +650,12 @@ private fun <T> StyledDropdown(
                 ),
             shape = RoundedCornerShape(12.dp),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = Color(0xFF2ECC40),
+                focusedBorderColor = Color(0xFF528832),
                 unfocusedBorderColor = Color(0xFFE0E0E0),
                 focusedContainerColor = Color(0xFFFAF8F3),
                 unfocusedContainerColor = Color(0xFFFAF8F3),
-                focusedLabelColor = Color(0xFF2ECC40),
-                cursorColor = Color(0xFF2ECC40)
+                focusedLabelColor = Color(0xFF528832),
+                cursorColor = Color(0xFF528832)
             ),
             singleLine = true
         )
@@ -696,7 +696,7 @@ private fun <T> StyledDropdown(
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 shape = RoundedCornerShape(8.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF2ECC40),
+                    focusedBorderColor = Color(0xFF528832),
                     unfocusedBorderColor = Color(0xFFE0E0E0),
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White
@@ -771,12 +771,12 @@ private fun DatePickerField(
             .clickable { showDialog = true },
         shape = RoundedCornerShape(12.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = Color(0xFF2ECC40),
+            focusedBorderColor = Color(0xFF528832),
             unfocusedBorderColor = Color(0xFFE0E0E0),
             focusedContainerColor = Color(0xFFFAF8F3),
             unfocusedContainerColor = Color(0xFFFAF8F3),
-            focusedLabelColor = Color(0xFF2ECC40),
-            cursorColor = Color(0xFF2ECC40),
+            focusedLabelColor = Color(0xFF528832),
+            cursorColor = Color(0xFF528832),
             disabledTextColor = Color.Black,
             disabledBorderColor = Color(0xFFE0E0E0),
             disabledContainerColor = Color(0xFFFAF8F3),

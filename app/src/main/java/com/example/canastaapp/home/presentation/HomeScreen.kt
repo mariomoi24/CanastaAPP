@@ -172,13 +172,13 @@ private fun ProfileHeader(
                     text = authData.username.take(1).uppercase(),
                     fontSize = 28.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF2ECC40) // Brand Green
+                    color = Color(0xFF528832) // Brand Green
                 )
             } else {
                 Icon(
                     imageVector = Icons.Default.Person,
                     contentDescription = "Guest",
-                    tint = Color(0xFF2ECC40),
+                    tint = Color(0xFF528832),
                     modifier = Modifier.size(32.dp)
                 )
             }
@@ -205,7 +205,7 @@ private fun ProfileHeader(
                 Text(
                     text = "Inicia sesión para continuar",
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFF2ECC40), // Green to indicate action
+                    color = Color(0xFF528832), // Green to indicate action
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
                         .clickable { onLoginClick() }

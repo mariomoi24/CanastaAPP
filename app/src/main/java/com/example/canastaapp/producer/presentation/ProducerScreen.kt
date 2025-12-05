@@ -169,7 +169,7 @@ private fun ProducerCard(
                 Box(
                     modifier = Modifier
                         .background(
-                            color = Color(0xFF2ECC40),
+                            color = Color(0xFF528832),
                             shape = RoundedCornerShape(8.dp)
                         )
                         .padding(horizontal = 10.dp, vertical = 4.dp)

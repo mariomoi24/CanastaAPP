@@ -134,7 +134,7 @@ fun AuthScreen(
         ElegantButton(
             text = "Ingresar",
             icon = Icons.AutoMirrored.Filled.Login,
-            backgroundColor = Color(0xFF2ECC40),
+            backgroundColor = Color(0xFF528832),
             isLoading = state.isLoading,
             onClick = {
                 val entity = AuthEntity(
@@ -205,12 +205,12 @@ private fun StyledAuthTextField(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = Color(0xFF2ECC40),
+            focusedBorderColor = Color(0xFF528832),
             unfocusedBorderColor = Color(0xFFE0E0E0),
             focusedContainerColor = Color(0xFFFAF8F3),
             unfocusedContainerColor = Color(0xFFFAF8F3),
-            focusedLabelColor = Color(0xFF2ECC40),
-            cursorColor = Color(0xFF2ECC40)
+            focusedLabelColor = Color(0xFF528832),
+            cursorColor = Color(0xFF528832)
         ),
         keyboardOptions = KeyboardOptions(
             keyboardType = keyboardType,
