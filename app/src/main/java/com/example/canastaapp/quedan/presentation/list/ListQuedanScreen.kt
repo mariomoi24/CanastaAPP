@@ -301,11 +301,18 @@ private fun QuedanCard(
     val producerName = viewModel.getProducerName(quedan.contactoId)
     val deliveryName = viewModel.getDeliveryName(quedan.entregaId)
     val communityName = viewModel.getCommunityName(quedan.communityId)
+    val context = LocalContext.current
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onEdit() },
+            .clickable {
+                if (quedan.isSynced) {
+                    Toast.makeText(context, "No se puede editar un quedan enviado", Toast.LENGTH_SHORT).show()
+                } else {
+                    onEdit()
+                }
+            },
         colors = CardDefaults.cardColors(containerColor = Color.White),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
         shape = RoundedCornerShape(12.dp)
