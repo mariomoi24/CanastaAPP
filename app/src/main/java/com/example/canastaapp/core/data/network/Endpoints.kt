@@ -31,7 +31,7 @@ object Endpoints {
         const val PRODUCT_FIELDS = BASE + "id,name,uom_id"
 
         // Productores
-        const val PRODUCER_FIELDS = BASE + "id,name,comunidad_id"
+        const val PRODUCER_FIELDS = BASE + "id,name,comunidad_id&is_productor=true"
 
         // Comunidades
         const val COMMUNITY_FIELDS = BASE + "id,nombre"
