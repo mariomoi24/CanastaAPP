@@ -68,7 +68,7 @@ com.example.canastaapp
 
 2.  **Instalación**:
     ```bash
-    git clone https://github.com/nema4dev/CanastaApp.git
+    git clone https://github.com/mariomoi24/CanastaAPP.git
     cd CanastaApp
     ```
 
